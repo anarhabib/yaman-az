@@ -4,9 +4,15 @@ export type Locale = (typeof locales)[number];
 
 export type LocalizedText = Record<Locale, string>;
 
-export type Region = 'azerbaijan' | 'turkey' | 'world';
+export const regions = ['azerbaijan', 'turkey', 'world'] as const;
 
-export type Currency = 'AZN' | 'USD' | 'EUR';
+export type Region = (typeof regions)[number];
+
+export const currencies = ['AZN', 'USD', 'EUR'] as const;
+
+export type Currency = (typeof currencies)[number];
+
+export type Rates = Record<Currency, number>;
 
 export type Departure = {
   startDate: string;
@@ -18,9 +24,9 @@ export type Departure = {
 export type Tour = {
   slug: string;
   region: Region;
-  countryCode: 'AZ' | 'TR' | 'AE' | 'IT';
+  countryCode: string;
   hotelName: string;
-  hotelStars: 3 | 4 | 5;
+  hotelStars: number;
   isFeatured: boolean;
   images: string[];
   title: LocalizedText;

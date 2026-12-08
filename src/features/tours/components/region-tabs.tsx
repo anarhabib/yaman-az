@@ -1,9 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
-import type { Region } from '@/types/tour';
-
-const regions = ['azerbaijan', 'turkey', 'world'] as const;
+import { type Region, regions } from '@/types/tour';
 
 const tabClass =
   'button-secondary aria-current:bg-brand-ink aria-current:text-white';

@@ -28,7 +28,6 @@ export function SiteFooter() {
         <FooterContacts />
       </div>
       <div className="wrap text-muted mt-8 text-base">
-        <p>{translate('footer.sampleNotice')}</p>
         <PhotoCredits />
       </div>
     </footer>

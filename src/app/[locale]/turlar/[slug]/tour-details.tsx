@@ -5,6 +5,7 @@ import { Gallery } from '@/features/tours/components/gallery';
 import { Inclusions } from '@/features/tours/components/inclusions';
 import { InquiryForm } from '@/features/tours/components/inquiry-form';
 import type { Locale, Tour } from '@/types/tour';
+import { getCountryName } from '@/utils/country-name';
 import { formatDate } from '@/utils/format';
 
 export function TourDetails({ tour, locale }: { tour: Tour; locale: Locale }) {
@@ -18,9 +19,8 @@ export function TourDetails({ tour, locale }: { tour: Tour; locale: Locale }) {
     <div className="wrap pt-8">
       <h1 className="text-4xl">{title}</h1>
       <p className="text-muted mt-2 mb-5">
-        {translate('tours.sample')} ·{' '}
-        {translate(`countries.${tour.countryCode}`)} · {translate('tour.hotel')}
-        : {tour.hotelName}, {tour.hotelStars}★
+        {getCountryName(tour.countryCode, locale)} · {translate('tour.hotel')}:{' '}
+        {tour.hotelName}, {tour.hotelStars}★
       </p>
       <div className="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
         <div className="flex min-w-0 flex-col gap-8">

@@ -37,7 +37,7 @@ export function Lightbox({ image, title, onClose }: LightboxProps) {
       </form>
       {image && (
         <Image
-          src={`/photos/${image}`}
+          src={image}
           alt={title}
           width={960}
           height={640}

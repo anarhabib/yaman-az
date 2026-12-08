@@ -1,13 +1,18 @@
 import { SectionHeading } from '@/components/ui/section-heading';
 import { NewsList } from '@/features/news/news-list';
-import { sampleNews } from '@/features/news/sample-news';
+import { getNews } from '@/features/news/news-repository';
 import { TourGrid } from '@/features/tours/components/tour-grid';
+import { getRates } from '@/features/tours/rates-repository';
 import { getFeaturedTours } from '@/features/tours/tour-repository';
 
 type Titles = Record<'featured' | 'allTours' | 'news' | 'allNews', string>;
 
 export async function HomeHighlights({ titles }: { titles: Titles }) {
-  const tours = await getFeaturedTours();
+  const [tours, rates, news] = await Promise.all([
+    getFeaturedTours(),
+    getRates(),
+    getNews(3),
+  ]);
 
   return (
     <>
@@ -17,7 +22,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
           href="/turlar"
           linkLabel={titles.allTours}
         />
-        <TourGrid tours={tours} />
+        <TourGrid tours={tours} rates={rates} />
       </section>
       <section className="wrap mt-14">
         <SectionHeading
@@ -25,7 +30,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
           href="/xeberler"
           linkLabel={titles.allNews}
         />
-        <NewsList items={sampleNews} />
+        <NewsList items={news} />
       </section>
     </>
   );

@@ -1,16 +1,17 @@
+import { createPublicClient } from '@/lib/supabase/public-client';
 import type { Tour } from '@/types/tour';
 import { getBakuToday } from '@/utils/baku-date';
 
 import { getAvailableTours } from './availability';
-import { azerbaijanTours } from './data/azerbaijan-tours';
-import { turkeyTours } from './data/turkey-tours';
-import { worldTours } from './data/world-tours';
+import { mapTour } from './tour-mapper';
+import { selectTours } from './tour-query';
 
-// Stage (b) replaces this sample data with Supabase queries.
-const sampleTours = [...azerbaijanTours, ...turkeyTours, ...worldTours];
-
+// The database already hides drafts and past departures from visitors.
 export async function getTours(): Promise<Tour[]> {
-  return getAvailableTours(sampleTours, getBakuToday());
+  const { data, error } = await selectTours(createPublicClient());
+  if (error) throw new Error(`Tours could not be loaded: ${error.message}`);
+
+  return getAvailableTours(data.map(mapTour), getBakuToday());
 }
 
 export async function getFeaturedTours(): Promise<Tour[]> {

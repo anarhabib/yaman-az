@@ -5,21 +5,23 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/types/tour';
 import { formatDate } from '@/utils/format';
 
-import type { NewsItem } from './sample-news';
+import type { NewsItem } from './news-repository';
 
 export function NewsCard({ item }: { item: NewsItem }) {
   const locale = useLocale() as Locale;
 
   return (
     <>
-      <div className="relative aspect-3/2 overflow-hidden rounded-xl">
-        <Image
-          src={`/photos/${item.image}`}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none"
-        />
+      <div className="bg-surface relative aspect-3/2 overflow-hidden rounded-xl">
+        {item.image && (
+          <Image
+            src={item.image}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none"
+          />
+        )}
       </div>
       <p className="text-muted mt-3 text-base">
         {formatDate(item.publishedAt, locale)}

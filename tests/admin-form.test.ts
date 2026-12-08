@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+
+import { parseNews } from '@/features/admin/form/parse-content';
+import { parseTour } from '@/features/admin/form/parse-tour';
+import { slugify } from '@/features/admin/form/slug';
+
+function buildForm(fields: Record<string, string>) {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) form.append(name, value);
+
+  return form;
+}
+
+const tourFields = {
+  'title.az': 'Şəki gəzintisi',
+  'included.az': 'Otel\n\n Səhər yeməyi ',
+  countryCode: 'AZ',
+  hotelName: 'Karvansaray',
+  hotelStars: '4',
+  departureStart: '2027-03-01',
+  departureEnd: '2027-03-03',
+  departurePrice: '220',
+  departureCurrency: 'AZN',
+};
+
+describe('slugify', () => {
+  it('turns Azerbaijani letters into Latin ones', () => {
+    expect(slugify('Şəki, İçərişəhər & Göygöl!')).toBe(
+      'seki-iceriseher-goygol',
+    );
+  });
+
+  it('returns nothing when no Latin letters remain', () => {
+    expect(slugify('Тур')).toBe('');
+  });
+});
+
+describe('parseTour', () => {
+  it('builds the payload and skips empty languages', () => {
+    const result = parseTour(buildForm(tourFields));
+
+    expect(result).toMatchObject({
+      ok: true,
+      payload: {
+        id: null,
+        slug: 'seki-gezintisi',
+        status: 'draft',
+        translations: [{ locale: 'az', included: ['Otel', 'Səhər yeməyi'] }],
+        departures: [{ price: 220, currency: 'AZN' }],
+        images: [],
+      },
+    });
+  });
+
+  it.each([
+    ['title.az', ''],
+    ['hotelName', ''],
+    ['hotelStars', '6'],
+    ['departureEnd', '2027-02-28'],
+    ['departurePrice', '0'],
+    ['departureCurrency', 'GBP'],
+  ])('rejects a wrong %s', (name, value) => {
+    const result = parseTour(buildForm({ ...tourFields, [name]: value }));
+
+    expect(result.ok).toBe(false);
+  });
+});
+
+describe('parseNews', () => {
+  const fields = { 'title.az': 'Yeni xəbər', publishedAt: '2027-01-05' };
+
+  it('builds the payload', () => {
+    expect(parseNews(buildForm(fields))).toMatchObject({
+      ok: true,
+      payload: {
+        slug: 'yeni-xeber',
+        published_at: '2027-01-05',
+        image_path: null,
+      },
+    });
+  });
+
+  it('requires a publish date', () => {
+    const result = parseNews(buildForm({ 'title.az': 'Yeni xəbər' }));
+
+    expect(result.ok).toBe(false);
+  });
+});

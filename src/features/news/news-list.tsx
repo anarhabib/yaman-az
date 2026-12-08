@@ -1,4 +1,4 @@
-import type { NewsItem } from './sample-news';
+import type { NewsItem } from './news-repository';
 import { NewsCard } from './news-card';
 
 export function NewsList({ items }: { items: NewsItem[] }) {

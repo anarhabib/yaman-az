@@ -40,19 +40,12 @@
     "turkey": "Türkiyə",
     "world": "Dünya"
   },
-  "countries": {
-    "AZ": "Azərbaycan",
-    "TR": "Türkiyə",
-    "AE": "BƏƏ",
-    "IT": "İtaliya"
-  },
   "tours": {
     "title": "Tur kataloqu",
     "found": "{count} tur tapıldı",
     "empty": "Bu şərtlərə uyğun tur yoxdur. Filtri dəyişin və ya bizə yazın.",
     "priceFrom": "Ən aşağı: {price}",
-    "stars": "{count} ulduzlu otel",
-    "sample": "Nümunə"
+    "stars": "{count} ulduzlu otel"
   },
   "tour": {
     "dates": "Tarixlər və qiymətlər",
@@ -76,13 +69,7 @@
     "title": "Xəbərlər"
   },
   "info": {
-    "title": "Turist üçün məlumat",
-    "bookingQ": "Turu necə sifariş edim?",
-    "bookingA": "Tur səhifəsində tarixi seçib sorğu göndərin və ya bizə zəng edin. Menecer yer və qiyməti təsdiqləyir.",
-    "payQ": "Onlayn ödəniş var?",
-    "payA": "Hazırda yoxdur. Ödəniş qaydasını menecer izah edir.",
-    "visaQ": "Viza lazımdır?",
-    "visaA": "Ölkədən və pasportunuzdan asılıdır. Güncəl tələbləri sifarişdən əvvəl bizdən soruşun."
+    "title": "Turist üçün məlumat"
   },
   "contact": {
     "title": "Əlaqə",
@@ -94,7 +81,6 @@
     "greeting": "Salam! Tur haqqında məlumat almaq istəyirəm."
   },
   "footer": {
-    "sampleNotice": "Saytdakı turlar və xəbərlər sınaq üçün nümunədir.",
     "photos": "Şəkillər: Wikimedia Commons"
   },
   "notFound": {

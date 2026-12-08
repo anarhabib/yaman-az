@@ -40,19 +40,12 @@
     "turkey": "Turkey",
     "world": "World"
   },
-  "countries": {
-    "AZ": "Azerbaijan",
-    "TR": "Turkey",
-    "AE": "UAE",
-    "IT": "Italy"
-  },
   "tours": {
     "title": "Tour catalogue",
     "found": "{count, plural, one {# tour} other {# tours}} found",
     "empty": "No tours match. Change the filters or message us.",
     "priceFrom": "from {price}",
-    "stars": "{count}-star hotel",
-    "sample": "Sample"
+    "stars": "{count}-star hotel"
   },
   "tour": {
     "dates": "Dates and prices",
@@ -76,13 +69,7 @@
     "title": "News"
   },
   "info": {
-    "title": "Information for travellers",
-    "bookingQ": "How do I book a tour?",
-    "bookingA": "Choose a date on the tour page and send a request, or call us. A manager confirms availability and price.",
-    "payQ": "Can I pay online?",
-    "payA": "Not yet. A manager explains how to pay.",
-    "visaQ": "Do I need a visa?",
-    "visaA": "It depends on the country and your passport. Ask us for the current rules before booking."
+    "title": "Information for travellers"
   },
   "contact": {
     "title": "Contact",
@@ -94,7 +81,6 @@
     "greeting": "Hello, I would like to ask about a tour."
   },
   "footer": {
-    "sampleNotice": "Tours and news on this site are test samples.",
     "photos": "Photos: Wikimedia Commons"
   },
   "notFound": {
