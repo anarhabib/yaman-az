@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 
+import { adminText } from '../admin-text';
 import { signOut } from '../actions/session';
 import { adminSections } from './admin-sections';
 
@@ -29,7 +30,7 @@ export function AdminNav({ isAdmin }: { isAdmin: boolean }) {
           ))}
         </nav>
         <form action={signOut} className="ml-auto">
-          <Button variant="secondary">Çıxış</Button>
+          <Button variant="secondary">{adminText.common.signOut}</Button>
         </form>
       </div>
     </header>

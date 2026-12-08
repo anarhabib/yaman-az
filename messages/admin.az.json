@@ -1,0 +1,118 @@
+{
+  "common": {
+    "signOut": "Çıxış",
+    "save": "Yadda saxla",
+    "wait": "Gözləyin…",
+    "loading": "Yüklənir…",
+    "delete": "Sil",
+    "addNew": "Yeni əlavə et"
+  },
+  "sections": {
+    "tours": "Turlar",
+    "news": "Xəbərlər",
+    "info": "Info",
+    "rates": "Məzənnə",
+    "audit": "Jurnal"
+  },
+  "signIn": {
+    "title": "Admin panelə giriş",
+    "email": "E-poçt",
+    "password": "Parol",
+    "submit": "Daxil ol",
+    "wrongCredentials": "E-poçt və ya parol səhvdir.",
+    "notStaff": "Bu hesabın admin panelə icazəsi yoxdur."
+  },
+  "dashboard": {
+    "title": "Xoş gəldiniz",
+    "signedInAs": "{email} kimi daxil olmusunuz."
+  },
+  "status": {
+    "label": "Status",
+    "draft": "Qaralama",
+    "draftHint": "Qaralama (saytda görünmür)",
+    "published": "Dərc edilib"
+  },
+  "confirmDelete": {
+    "title": "Silinsin?",
+    "text": "Bu geri qaytarılmır.",
+    "cancel": "Ləğv et"
+  },
+  "audit": {
+    "title": "Əməliyyat jurnalı (son 100)",
+    "adminOnly": "Jurnalı yalnız admin görə bilər.",
+    "time": "Vaxt",
+    "actor": "Kim",
+    "action": "Əməliyyat",
+    "table": "Cədvəl",
+    "system": "sistem"
+  },
+  "fields": {
+    "slug": "Ünvan (slug)",
+    "title": "Başlıq"
+  },
+  "info": {
+    "edit": "Sualı redaktə et",
+    "create": "Yeni sual",
+    "question": "Sual",
+    "answer": "Cavab",
+    "sortOrder": "Sıra"
+  },
+  "news": {
+    "edit": "Xəbəri redaktə et",
+    "create": "Yeni xəbər",
+    "body": "Mətn",
+    "publishedAt": "Dərc tarixi"
+  },
+  "tour": {
+    "edit": "Turu redaktə et",
+    "create": "Yeni tur",
+    "hidden": "gələcək tarix yoxdur, saytda gizlidir",
+    "country": "Ölkə",
+    "hotelName": "Otelin adı",
+    "hotelStars": "Ulduz (1-5)",
+    "slugAuto": "Ünvan (slug), boş qalsa başlıqdan yaranır",
+    "featured": "Ana səhifədə seçilmiş tur",
+    "summary": "Qısa təsvir",
+    "included": "Qiymətə daxildir (hər sətirdə bir bənd)",
+    "excluded": "Daxil deyil (hər sətirdə bir bənd)"
+  },
+  "departures": {
+    "title": "Tarixlər və qiymətlər",
+    "add": "Tarix əlavə et",
+    "start": "Başlama",
+    "end": "Bitmə",
+    "price": "Qiymət",
+    "currency": "Valyuta"
+  },
+  "images": {
+    "title": "Şəkillər",
+    "upload": "Şəkil yüklə",
+    "remove": "Çıxar",
+    "failed": "Şəkil yüklənmədi. JPG, PNG və ya WebP, ən çox 5 MB."
+  },
+  "languages": {
+    "az": "Azərbaycanca",
+    "ru": "Rusca",
+    "en": "İngiliscə",
+    "fallback": "Rus və ingilis mətni boş qalsa, saytda Azərbaycanca göstərilir."
+  },
+  "rates": {
+    "title": "Məzənnə",
+    "text": "Kataloqdakı qiymət filtri bu məzənnə ilə hesablanır.",
+    "positive": "Məzənnə müsbət ədəd olmalıdır."
+  },
+  "errors": {
+    "duplicateSlug": "Bu ünvan (slug) artıq istifadə olunub.",
+    "linked": "Bu yazıya bağlı məlumat var, silmək olmur.",
+    "constraint": "Daxil edilən dəyərlərdən biri qaydaya uyğun deyil.",
+    "forbidden": "Bu əməliyyat üçün icazəniz yoxdur.",
+    "notSaved": "Yadda saxlanmadı: {reason}",
+    "titleRequired": "Azərbaycanca başlıq yazılmalıdır.",
+    "slugLatin": "Ünvan (slug) latın hərfləri ilə olmalıdır.",
+    "publishedAtRequired": "Dərc tarixi seçilməlidir.",
+    "sortOrderInteger": "Sıra tam ədəd olmalıdır.",
+    "departure": "{number}-ci tarix: tarixləri və qiyməti yoxlayın.",
+    "hotelRequired": "Otelin adı yazılmalıdır.",
+    "starsRange": "Ulduz sayı 1-5 olmalıdır."
+  }
+}

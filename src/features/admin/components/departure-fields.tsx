@@ -1,5 +1,6 @@
 'use client';
 
+import { adminText } from '../admin-text';
 import { CurrencyField } from './currency-field';
 import { TextField } from './inputs';
 
@@ -12,8 +13,12 @@ export type DepartureValue = {
 };
 
 const dateFields = [
-  { name: 'departureStart', label: 'Başlama', key: 'start_date' },
-  { name: 'departureEnd', label: 'Bitmə', key: 'end_date' },
+  {
+    name: 'departureStart',
+    label: adminText.departures.start,
+    key: 'start_date',
+  },
+  { name: 'departureEnd', label: adminText.departures.end, key: 'end_date' },
 ] as const;
 
 export function DepartureFields({ value }: { value: DepartureValue }) {
@@ -31,7 +36,7 @@ export function DepartureFields({ value }: { value: DepartureValue }) {
         />
       ))}
       <TextField
-        label="Qiymət"
+        label={adminText.departures.price}
         type="number"
         name="departurePrice"
         min="0.01"

@@ -1,3 +1,4 @@
+import { adminText } from '../admin-text';
 import { parseIdentity, parseTranslations } from './parse-common';
 import { toResult } from './parse-result';
 import { readText } from './read-form';
@@ -14,7 +15,7 @@ export function parseNews(form: FormData) {
   const { errors, ...article } = parseArticle(form);
   const publishedAt = readText(form, 'publishedAt');
 
-  if (!publishedAt) errors.push('Dərc tarixi seçilməlidir.');
+  if (!publishedAt) errors.push(adminText.errors.publishedAtRequired);
 
   const payload = {
     ...article,
@@ -29,7 +30,8 @@ export function parseInfoPage(form: FormData) {
   const { errors, ...article } = parseArticle(form);
   const sortOrder = Number(readText(form, 'sortOrder') || 0);
 
-  if (!Number.isInteger(sortOrder)) errors.push('Sıra tam ədəd olmalıdır.');
+  if (!Number.isInteger(sortOrder))
+    errors.push(adminText.errors.sortOrderInteger);
 
   return toResult({ ...article, sort_order: sortOrder }, errors);
 }

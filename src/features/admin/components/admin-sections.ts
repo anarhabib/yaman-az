@@ -1,7 +1,9 @@
+import { adminText } from '../admin-text';
+
 export const adminSections = [
-  { href: '/admin/turlar', label: 'Turlar', adminOnly: false },
-  { href: '/admin/xeberler', label: 'Xəbərlər', adminOnly: false },
-  { href: '/admin/info', label: 'Info', adminOnly: false },
-  { href: '/admin/mezenne', label: 'Məzənnə', adminOnly: false },
-  { href: '/admin/audit', label: 'Jurnal', adminOnly: true },
+  { href: '/admin/tours', label: adminText.sections.tours, adminOnly: false },
+  { href: '/admin/news', label: adminText.sections.news, adminOnly: false },
+  { href: '/admin/info', label: adminText.sections.info, adminOnly: false },
+  { href: '/admin/rates', label: adminText.sections.rates, adminOnly: false },
+  { href: '/admin/audit', label: adminText.sections.audit, adminOnly: true },
 ];

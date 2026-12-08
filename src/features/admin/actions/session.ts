@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { createSessionClient } from '@/lib/supabase/server-client';
 
+import { adminText } from '../admin-text';
 import { getStaff } from '../auth';
 import { readText } from '../form/read-form';
 import type { FormState } from './save';
@@ -17,12 +18,13 @@ export async function signIn(
     email: readText(form, 'email'),
     password: String(form.get('password') ?? ''),
   });
-  if (error) return { errors: ['E-poçt və ya parol səhvdir.'] };
+  if (error) return { errors: [adminText.signIn.wrongCredentials] };
 
   if (!(await getStaff())) {
-    await supabase.auth.signOut();
+    // Customers keep their sessions on other devices.
+    await supabase.auth.signOut({ scope: 'local' });
 
-    return { errors: ['Bu hesabın admin panelə icazəsi yoxdur.'] };
+    return { errors: [adminText.signIn.notStaff] };
   }
 
   redirect('/admin');
@@ -32,5 +34,5 @@ export async function signOut() {
   const supabase = await createSessionClient();
   await supabase.auth.signOut();
 
-  redirect('/admin/giris');
+  redirect('/admin/login');
 }

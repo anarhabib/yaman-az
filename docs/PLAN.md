@@ -22,7 +22,7 @@ Status: **təsdiq edilib (2026-12-08)**, 9-cu bölmədəki təkliflər qəbul ol
 | Test | Vitest, pgTAP (DB qaydaları), paralel sorğu testi, Playwright (əsas axınlar) |
 | Hosting | Vercel |
 
-Rənglər (01a, sifarişçinin referansı üzrə): lime (hərəkət düymələri), tünd şam yaşılı (mətn və tünd panellər), açıq adaçayı (fon). Loqo firuzəyi qalır, tünd şüşə paneldə ağ göstərilir. Dizayn qaydaları: `docs/DIZAYN.md`.
+Rənglər (01a, sifarişçinin referansı üzrə): lime (hərəkət düymələri), tünd şam yaşılı (mətn və tünd panellər), açıq adaçayı (fon). Loqo firuzəyi qalır, tünd şüşə paneldə ağ göstərilir. Dizayn qaydaları: `docs/DESIGN.md`.
 
 Skillərin istifadəsi:
 - `readable-code-style`: bütün TS/JS kodu (fayl ≤200, funksiya ≤30 sətir). Avtomatik generasiya olunan Supabase tipləri və shadcn komponentləri (`src/components/ui/`) istisnadır.
@@ -34,8 +34,8 @@ Skillərin istifadəsi:
 
 | Zona | Yollar |
 |---|---|
-| Açıq | `/[locale]`, `/turlar`, `/turlar/[slug]`, `/xeberler`, `/xeberler/[slug]`, `/info`, `/elaqe` |
-| Hesab | `/giris`, `/qeydiyyat`, `/kabinet` (profil, sifarişlər, bonus, tarixçə, QR) |
+| Açıq | `/[locale]`, `/tours`, `/tours/[slug]`, `/news`, `/news/[slug]`, `/info`, `/contact` |
+| Hesab | `/login`, `/register`, `/confirm`, `/forgot-password`, `/new-password`, `/account` (profil, sifarişlər, bonus, tarixçə, QR) |
 | Tərəfdaş | `/partner` (QR oxutma, məbləğ, kod, hesabat) |
 | Admin | `/admin` (turlar, xəbərlər, info, sifarişlər, müştərilər, tərəfdaşlar, bonus qaydaları, əl ilə düzəliş, audit) |
 

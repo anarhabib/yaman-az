@@ -1,10 +1,11 @@
+import { adminText } from '@/features/admin/admin-text';
 import { requireStaff } from '@/features/admin/auth';
 
 import { AuditTable } from './audit-table';
 
 export default async function AuditPage() {
   const { supabase, role } = await requireStaff();
-  if (role !== 'admin') return <p>Jurnalı yalnız admin görə bilər.</p>;
+  if (role !== 'admin') return <p>{adminText.audit.adminOnly}</p>;
 
   const { data, error } = await supabase
     .from('admin_audit_log')
@@ -15,7 +16,7 @@ export default async function AuditPage() {
 
   return (
     <>
-      <h1 className="mb-5 text-3xl">Əməliyyat jurnalı (son 100)</h1>
+      <h1 className="mb-5 text-3xl">{adminText.audit.title}</h1>
       <AuditTable rows={data} />
     </>
   );

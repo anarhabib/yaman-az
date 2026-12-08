@@ -8,6 +8,8 @@ import {
 } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
 
+import { adminText } from '../admin-text';
+
 type TextFieldProps = ComponentProps<'input'> & { label: string };
 
 export function TextField({ label, ...input }: TextFieldProps) {
@@ -30,12 +32,14 @@ export function TextArea({ label, ...input }: TextAreaProps) {
 
 export function StatusField({ value }: { value?: string }) {
   return (
-    <Labelled label="Status">
+    <Labelled label={adminText.status.label}>
       <NativeSelect name="status" defaultValue={value ?? 'draft'}>
         <NativeSelectOption value="draft">
-          Qaralama (saytda görünmür)
+          {adminText.status.draftHint}
         </NativeSelectOption>
-        <NativeSelectOption value="published">Dərc edilib</NativeSelectOption>
+        <NativeSelectOption value="published">
+          {adminText.status.published}
+        </NativeSelectOption>
       </NativeSelect>
     </Labelled>
   );

@@ -7,9 +7,11 @@ import {
 } from '@/components/ui/native-select';
 import { currencies } from '@/types/tour';
 
+import { adminText } from '../admin-text';
+
 export function CurrencyField({ value }: { value?: string }) {
   return (
-    <Labelled label="Valyuta">
+    <Labelled label={adminText.departures.currency}>
       <NativeSelect name="departureCurrency" defaultValue={value}>
         {currencies.map((currency) => (
           <NativeSelectOption key={currency}>{currency}</NativeSelectOption>

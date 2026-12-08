@@ -14,7 +14,9 @@ export async function createSessionClient() {
       getAll: () => cookieStore.getAll(),
       setAll: (list) => {
         try {
-          list.forEach((cookie) => cookieStore.set(cookie));
+          list.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options),
+          );
         } catch {
           // Server Components cannot set cookies; the proxy refreshes them.
         }

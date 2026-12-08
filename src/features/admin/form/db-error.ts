@@ -1,10 +1,14 @@
+import { adminText } from '../admin-text';
+
 const messages: Record<string, string> = {
-  '23505': 'Bu ünvan (slug) artıq istifadə olunub.',
-  '23503': 'Bu yazıya bağlı məlumat var, silmək olmur.',
-  '23514': 'Daxil edilən dəyərlərdən biri qaydaya uyğun deyil.',
-  '42501': 'Bu əməliyyat üçün icazəniz yoxdur.',
+  '23505': adminText.errors.duplicateSlug,
+  '23503': adminText.errors.linked,
+  '23514': adminText.errors.constraint,
+  '42501': adminText.errors.forbidden,
 };
 
 export function describeDbError(error: { code?: string; message: string }) {
-  return messages[error.code ?? ''] ?? `Yadda saxlanmadı: ${error.message}`;
+  const fallback = adminText.errors.notSaved.replace('{reason}', error.message);
+
+  return messages[error.code ?? ''] ?? fallback;
 }

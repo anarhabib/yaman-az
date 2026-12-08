@@ -17,7 +17,7 @@ export function HeroTourCard({ tour }: { tour: Tour }) {
       <div className="flex items-center justify-between gap-3 px-2 pb-1">
         <p className="text-lg leading-tight font-medium">
           <IntentLink
-            href={`/turlar/${tour.slug}`}
+            href={`/tours/${tour.slug}`}
             className="after:absolute after:inset-0"
           >
             {tour.title[locale]}

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { getImageUrl } from '@/lib/supabase/image-url';
 
+import { adminText } from '../admin-text';
+
 type PreviewProps = { path: string; onRemove: () => void };
 
 export function ImagePreview({ path, onRemove }: PreviewProps) {
@@ -19,7 +21,7 @@ export function ImagePreview({ path, onRemove }: PreviewProps) {
         className="h-27 w-40 rounded-xl object-cover"
       />
       <Button type="button" variant="ghost" onClick={onRemove}>
-        Çıxar
+        {adminText.images.remove}
       </Button>
     </div>
   );

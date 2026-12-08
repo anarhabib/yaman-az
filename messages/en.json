@@ -14,7 +14,8 @@
     "language": "Language",
     "book": "Book now",
     "close": "Close",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "account": "My account"
   },
   "home": {
     "title": "From Baku to mountains, sea and beyond.",
@@ -92,5 +93,71 @@
   "notFound": {
     "title": "Page not found",
     "text": "The tour may have passed, or the address is wrong."
+  },
+  "account": {
+    "titles": {
+      "signIn": "Sign in",
+      "signUp": "Create an account",
+      "reset": "Reset your password",
+      "newPassword": "New password",
+      "email": "Confirm your email",
+      "recovery": "Reset your password",
+      "cabinet": "My account"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone (optional)",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password (at least 8 characters)",
+      "showPassword": "Show password",
+      "locale": "Language of our emails"
+    },
+    "actions": {
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "signOut": "Sign out",
+      "sendReset": "Send the link",
+      "savePassword": "Save password",
+      "email": "Confirm email",
+      "recovery": "Continue",
+      "save": "Save",
+      "wait": "Please wait…"
+    },
+    "links": {
+      "forgot": "Forgot your password?",
+      "toSignUp": "No account? Register",
+      "toSignIn": "Go to sign in",
+      "toCabinet": "Back to my account",
+      "changePassword": "Change password"
+    },
+    "texts": {
+      "reset": "Enter your email and we will send a link for a new password.",
+      "email": "Press the button to finish your registration.",
+      "recovery": "Press the button to set a new password."
+    },
+    "errors": {
+      "name": "Enter your full name (2–80 characters).",
+      "phone": "The phone number is not valid.",
+      "email": "The email address is not valid.",
+      "password": "The password must be 8–72 characters.",
+      "credentials": "Wrong email or password.",
+      "unconfirmed": "Your email is not confirmed yet. Check your inbox.",
+      "samePassword": "The new password must differ from the old one.",
+      "link": "The link is invalid or has expired. Ask for a new one.",
+      "tooMany": "Too many attempts. Try again a little later.",
+      "failed": "That did not work. Try again a little later."
+    },
+    "notices": {
+      "confirmationSent": "We sent a confirmation link to your email. Check your inbox and spam folder.",
+      "resetSent": "If this address has an account, the link is on its way.",
+      "passwordChanged": "Your password has been changed.",
+      "profileSaved": "Your details are saved."
+    },
+    "languages": {
+      "az": "Azərbaycan dili",
+      "ru": "Русский",
+      "en": "English"
+    }
   }
 }

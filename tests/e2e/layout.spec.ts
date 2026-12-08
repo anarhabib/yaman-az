@@ -2,12 +2,17 @@ import { expect, test } from '@playwright/test';
 
 const paths = [
   '/',
-  '/turlar',
-  '/turlar/istanbul-4-gece',
-  '/xeberler',
+  '/tours',
+  '/tours/istanbul-4-gece',
+  '/news',
   '/info',
-  '/elaqe',
-  '/ru/turlar',
+  '/contact',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/confirm?token_hash=x&type=email',
+  '/ru/register',
+  '/ru/tours',
   '/en',
 ];
 

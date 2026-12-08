@@ -1,3 +1,4 @@
+import { adminText } from '../admin-text';
 import { parseIdentity, parseTranslations } from './parse-common';
 import { checkDepartures, parseDepartures } from './parse-departures';
 import { toResult } from './parse-result';
@@ -14,8 +15,8 @@ export function parseTour(form: FormData) {
   const hotelName = readText(form, 'hotelName');
   const stars = Number(readText(form, 'hotelStars'));
 
-  if (!hotelName) errors.push('Otelin adı yazılmalıdır.');
-  if (!(stars >= 1 && stars <= 5)) errors.push('Ulduz sayı 1-5 olmalıdır.');
+  if (!hotelName) errors.push(adminText.errors.hotelRequired);
+  if (!(stars >= 1 && stars <= 5)) errors.push(adminText.errors.starsRange);
   errors.push(...checkDepartures(departures));
 
   const payload = {

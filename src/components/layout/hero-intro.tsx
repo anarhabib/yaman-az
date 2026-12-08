@@ -14,7 +14,7 @@ export function HeroIntro() {
         {translate('lead')}
       </p>
       <div className="motion-safe:animate-rise mt-7 [animation-delay:160ms]">
-        <ArrowLink href="/turlar">{translate('explore')}</ArrowLink>
+        <ArrowLink href="/tours">{translate('explore')}</ArrowLink>
       </div>
     </div>
   );

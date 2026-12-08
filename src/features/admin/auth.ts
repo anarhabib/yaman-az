@@ -23,7 +23,7 @@ export async function getStaff() {
 // Called by every admin page and action. RLS is the final check behind it.
 export async function requireStaff() {
   const staff = await getStaff();
-  if (!staff) redirect('/admin/giris');
+  if (!staff) redirect('/admin/login');
 
   return staff;
 }

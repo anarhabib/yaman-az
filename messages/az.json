@@ -14,7 +14,8 @@
     "language": "Dil",
     "book": "Tur seç",
     "close": "Bağla",
-    "loading": "Yüklənir…"
+    "loading": "Yüklənir…",
+    "account": "Hesabım"
   },
   "home": {
     "title": "Bakıdan dağa, dənizə, dünyaya.",
@@ -92,5 +93,71 @@
   "notFound": {
     "title": "Səhifə tapılmadı",
     "text": "Turun vaxtı keçmiş və ya ünvan səhv ola bilər."
+  },
+  "account": {
+    "titles": {
+      "signIn": "Hesaba giriş",
+      "signUp": "Qeydiyyat",
+      "reset": "Parolun bərpası",
+      "newPassword": "Yeni parol",
+      "email": "E-poçt təsdiqi",
+      "recovery": "Parolun bərpası",
+      "cabinet": "Kabinet"
+    },
+    "fields": {
+      "fullName": "Ad və soyad",
+      "phone": "Telefon (istəyə görə)",
+      "email": "E-poçt",
+      "password": "Parol",
+      "newPassword": "Yeni parol (ən azı 8 simvol)",
+      "showPassword": "Parolu göstər",
+      "locale": "Məktubların dili"
+    },
+    "actions": {
+      "signIn": "Daxil ol",
+      "signUp": "Hesab yarat",
+      "signOut": "Çıxış",
+      "sendReset": "Link göndər",
+      "savePassword": "Parolu yadda saxla",
+      "email": "E-poçtu təsdiqlə",
+      "recovery": "Davam et",
+      "save": "Yadda saxla",
+      "wait": "Gözləyin…"
+    },
+    "links": {
+      "forgot": "Parolu unutmusunuz?",
+      "toSignUp": "Hesabınız yoxdur? Qeydiyyatdan keçin",
+      "toSignIn": "Giriş səhifəsinə keç",
+      "toCabinet": "Kabinetə qayıt",
+      "changePassword": "Parolu dəyiş"
+    },
+    "texts": {
+      "reset": "E-poçtunuzu yazın, parolu yeniləmək üçün link göndərək.",
+      "email": "Qeydiyyatı tamamlamaq üçün düyməni basın.",
+      "recovery": "Yeni parol təyin etmək üçün düyməni basın."
+    },
+    "errors": {
+      "name": "Adı və soyadı yazın (2–80 simvol).",
+      "phone": "Telefon nömrəsi düzgün deyil.",
+      "email": "E-poçt ünvanı düzgün deyil.",
+      "password": "Parol 8–72 simvol olmalıdır.",
+      "credentials": "E-poçt və ya parol səhvdir.",
+      "unconfirmed": "E-poçt hələ təsdiqlənməyib. Gələn qutunu yoxlayın.",
+      "samePassword": "Yeni parol köhnəsindən fərqli olmalıdır.",
+      "link": "Link yararsızdır və ya vaxtı keçib. Yenisini istəyin.",
+      "tooMany": "Çox cəhd edildi. Bir az sonra yenidən yoxlayın.",
+      "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+    },
+    "notices": {
+      "confirmationSent": "Təsdiq linkini e-poçtunuza göndərdik. Gələn qutunu və spam qovluğunu yoxlayın.",
+      "resetSent": "Bu ünvanda hesab varsa, link göndərildi.",
+      "passwordChanged": "Parol yeniləndi.",
+      "profileSaved": "Məlumatlar yadda saxlandı."
+    },
+    "languages": {
+      "az": "Azərbaycan dili",
+      "ru": "Русский",
+      "en": "English"
+    }
   }
 }

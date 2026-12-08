@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
+import { adminText } from '@/features/admin/admin-text';
 import { Card, CardContent } from '@/components/ui/card';
 import { requireStaff } from '@/features/admin/auth';
 import { adminSections } from '@/features/admin/components/admin-sections';
@@ -13,9 +14,9 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <h1 className="mb-2 text-3xl">Xoş gəldiniz</h1>
+      <h1 className="mb-2 text-3xl">{adminText.dashboard.title}</h1>
       <p className="text-muted-foreground mb-6">
-        {user.email} kimi daxil olmusunuz.
+        {adminText.dashboard.signedInAs.replace('{email}', user.email ?? '')}
       </p>
       <ul className="grid gap-3 sm:grid-cols-3">
         {sections.map((section) => (

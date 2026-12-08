@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { createClientInBrowser } from '@/lib/supabase/browser-client';
 import { imageBucket } from '@/lib/supabase/image-url';
 
+import { adminText } from '../admin-text';
+
 // The file goes straight to storage with the signed-in user's own rights.
 async function upload(file: File): Promise<string> {
   const extension = file.type.split('/')[1];
@@ -29,7 +31,7 @@ export function useImageUpload(initial: string[], isSingle: boolean) {
       const added = await Promise.all(files.map(upload));
       setPaths((current) => (isSingle ? added : [...current, ...added]));
     } catch {
-      setError('Şəkil yüklənmədi. JPG, PNG və ya WebP, ən çox 5 MB.');
+      setError(adminText.images.failed);
     }
     setUploading(false);
   }

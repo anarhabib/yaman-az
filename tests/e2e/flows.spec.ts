@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+import az from '../../messages/az.json';
+
 test('home search leads to a filtered catalogue', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('İstiqamət').selectOption('turkey');
-  await page.getByRole('button', { name: 'Turları göstər' }).click();
+  await page.getByLabel(az.search.region).selectOption('turkey');
+  await page.getByRole('button', { name: az.search.submit }).click();
 
   await expect(page).toHaveURL(/region=turkey/);
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3);
@@ -17,10 +19,10 @@ test('inquiry form opens WhatsApp with the tour name', async ({
   await context.route('https://wa.me/**', (route) =>
     route.fulfill({ body: 'stub' }),
   );
-  await page.goto('/turlar/roma');
-  await page.getByLabel('Adınız').fill('Test');
+  await page.goto('/tours/roma');
+  await page.getByLabel(az.form.name).fill('Test');
   const popup = page.waitForEvent('popup');
-  await page.getByRole('button', { name: 'WhatsApp-da göndər' }).click();
+  await page.getByRole('button', { name: az.form.submit }).click();
   const opened = await popup;
   await opened.waitForURL(/wa.me/);
 
@@ -28,13 +30,13 @@ test('inquiry form opens WhatsApp with the tour name', async ({
 });
 
 test('gallery opens and closes', async ({ page }) => {
-  await page.goto('/turlar/dubay');
+  await page.goto('/tours/dubay');
   await page
-    .getByRole('button', { name: /Şəkli böyüt/ })
+    .getByRole('button', { name: new RegExp(az.tour.openPhoto) })
     .first()
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Bağla' }).click();
+  await page.getByRole('button', { name: az.tour.close }).click();
 
   await expect(page.getByRole('dialog')).toBeHidden();
 });
@@ -49,8 +51,10 @@ test('language switch keeps the page', async ({ page, isMobile }) => {
 });
 
 test('region tabs filter the catalogue', async ({ page }) => {
-  await page.goto('/turlar');
-  await page.getByRole('link', { name: 'Azərbaycan', exact: true }).click();
+  await page.goto('/tours');
+  await page
+    .getByRole('link', { name: az.regions.azerbaijan, exact: true })
+    .click();
 
   await expect(page).toHaveURL(/region=azerbaijan/);
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3);

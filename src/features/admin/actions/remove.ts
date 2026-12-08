@@ -5,8 +5,8 @@ import { redirect } from 'next/navigation';
 import { requireStaff } from '../auth';
 
 const lists = {
-  tours: '/admin/turlar',
-  news: '/admin/xeberler',
+  tours: '/admin/tours',
+  news: '/admin/news',
   info_pages: '/admin/info',
 } as const;
 

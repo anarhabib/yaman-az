@@ -14,7 +14,7 @@ type SearchFormProps = { filters: TourFilters; countries: string[] };
 export function SearchForm({ filters, countries }: SearchFormProps) {
   const locale = useLocale();
   const translate = useTranslations('search');
-  const action = getPathname({ href: '/turlar', locale });
+  const action = getPathname({ href: '/tours', locale });
 
   // The key resets the fields when the filters in the address change.
   return (

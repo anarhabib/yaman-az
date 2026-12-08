@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
+import { adminText } from '../admin-text';
 import { DepartureFields, type DepartureValue } from './departure-fields';
 
 export type { DepartureValue };
@@ -15,7 +16,7 @@ export function DepartureRow({ value, onRemove }: RowProps) {
       <CardContent className="grid items-end gap-3 sm:grid-cols-5">
         <DepartureFields value={value} />
         <Button type="button" variant="outline" onClick={onRemove}>
-          Sil
+          {adminText.common.delete}
         </Button>
       </CardContent>
     </Card>

@@ -12,8 +12,8 @@ function buildForm(fields: Record<string, string>) {
 }
 
 const tourFields = {
-  'title.az': 'Şəki gəzintisi',
-  'included.az': 'Otel\n\n Səhər yeməyi ',
+  'title.az': 'Sheki walk',
+  'included.az': 'Hotel\n\n Breakfast ',
   countryCode: 'AZ',
   hotelName: 'Karvansaray',
   hotelStars: '4',
@@ -43,9 +43,9 @@ describe('parseTour', () => {
       ok: true,
       payload: {
         id: null,
-        slug: 'seki-gezintisi',
+        slug: 'sheki-walk',
         status: 'draft',
-        translations: [{ locale: 'az', included: ['Otel', 'Səhər yeməyi'] }],
+        translations: [{ locale: 'az', included: ['Hotel', 'Breakfast'] }],
         departures: [{ price: 220, currency: 'AZN' }],
         images: [],
       },
@@ -67,13 +67,13 @@ describe('parseTour', () => {
 });
 
 describe('parseNews', () => {
-  const fields = { 'title.az': 'Yeni xəbər', publishedAt: '2027-01-05' };
+  const fields = { 'title.az': 'Fresh news', publishedAt: '2027-01-05' };
 
   it('builds the payload', () => {
     expect(parseNews(buildForm(fields))).toMatchObject({
       ok: true,
       payload: {
-        slug: 'yeni-xeber',
+        slug: 'fresh-news',
         published_at: '2027-01-05',
         image_path: null,
       },
@@ -81,7 +81,7 @@ describe('parseNews', () => {
   });
 
   it('requires a publish date', () => {
-    const result = parseNews(buildForm({ 'title.az': 'Yeni xəbər' }));
+    const result = parseNews(buildForm({ 'title.az': 'Fresh news' }));
 
     expect(result.ok).toBe(false);
   });
