@@ -8,6 +8,11 @@ const messages: Record<string, string> = {
 };
 
 export function describeDbError(error: { code?: string; message: string }) {
+  // Raised when saving drops such a departure, or when the tour is deleted.
+  if (error.message.includes('orders_departure_id_fkey')) {
+    return adminText.errors.departureHasOrders;
+  }
+
   const fallback = adminText.errors.notSaved.replace('{reason}', error.message);
 
   return messages[error.code ?? ''] ?? fallback;

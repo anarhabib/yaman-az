@@ -11,7 +11,7 @@ test('home search leads to a filtered catalogue', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3);
 });
 
-test('inquiry form opens WhatsApp with the tour name', async ({
+test('order form opens WhatsApp with the tour name', async ({
   page,
   context,
 }) => {
@@ -22,7 +22,7 @@ test('inquiry form opens WhatsApp with the tour name', async ({
   await page.goto('/tours/roma');
   await page.getByLabel(az.form.name).fill('Test');
   const popup = page.waitForEvent('popup');
-  await page.getByRole('button', { name: az.form.submit }).click();
+  await page.getByRole('button', { name: az.form.whatsapp }).click();
   const opened = await popup;
   await opened.waitForURL(/wa.me/);
 
@@ -42,12 +42,15 @@ test('gallery opens and closes', async ({ page }) => {
 });
 
 test('language switch keeps the page', async ({ page, isMobile }) => {
-  await page.goto('/info');
+  await page.goto('/info?from=test');
+  // Gone after a reload, so it proves the switch happened in place.
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
   if (isMobile) await page.getByRole('button', { name: 'Menyu' }).click();
   await page.locator('a[hreflang="ru"]:visible').click();
 
-  await expect(page).toHaveURL(/\/ru\/info$/);
+  await expect(page).toHaveURL(/\/ru\/info\?from=test$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true);
 });
 
 test('region tabs filter the catalogue', async ({ page }) => {

@@ -32,8 +32,10 @@ Faylın yeri:
 
 | Səhifə | Qovluq | Nə alır |
 |---|---|---|
-| `notFound()` çağırmayan (siyahı, forma, kabinet) | `src/app/[locale]/(sections)/` | yükləmə animasiyası və keçid |
-| `notFound()` çağıran (tək tur, tək xəbər) | `src/app/[locale]/` | yalnız keçid; `loading.tsx` altında 404 əvəzinə 200 qayıdardı |
+| `notFound()` çağırmayan (siyahı, forma, kabinet) | `src/app/[locale]/(sections)/` | keçid |
+| `notFound()` çağıran (tək tur, tək xəbər) | `src/app/[locale]/` | keçid |
+
+Açıq saytda tam ekran yükləmə yoxdur, `loading.tsx` əlavə etmə: yeni səhifə hazır olana qədər köhnəsi ekranda qalır. Gözləmə yalnız həqiqi olanda, kliklənən yerin yanında göstərilir (`NavPending`, `CardPending`, `LocalePending`). Dil keçidi də səhifəni yeniləmir.
 
 Mətnlər üç dildə yazılır: `messages/az.json`, `ru.json`, `en.json`. Qovluq adı ingiliscə olur, çünki o, həm də səhifənin ünvanıdır.
 
@@ -57,6 +59,8 @@ Mətnlər üç dildə yazılır: `messages/az.json`, `ru.json`, `en.json`. Qovlu
 | Bölmə başlığı və "hamısı" linki | `SectionHeading` |
 | Oxlu əsas düymə-link | `ArrowLink` |
 | Yükləmə animasiyası | `TravelLoader` (`src/components/motion/`) |
+| Uğur bildirişi | `toast.success` (`sonner`), özü itir. Xəta və oxunmalı göstəriş formanın yanında qalır |
+| Eyni səhifədə bölmələr | `Tabs` |
 
 Admin səhifəsi `src/app/admin/(panel)/` altında yazılır: navbar və yükləmə animasiyası hazır gəlir, forma üçün `EditForm` var. Admin mətnləri `messages/admin.az.json`-a yazılır və `adminText` ilə oxunur.
 

@@ -64,13 +64,31 @@
     "hotel": "Otel"
   },
   "form": {
-    "title": "Sifariş sorğusu",
-    "note": "Düyməni basanda hazır mesaj WhatsApp-da açılır. Göndərməzdən əvvəl yoxlaya bilərsiniz.",
+    "title": "Sifariş",
+    "note": "\"Sifariş et\" sorğunu bizə göndərir, ödəniş tələb olunmur. WhatsApp-da birbaşa yaza da bilərsiniz.",
     "name": "Adınız",
+    "phone": "Telefon",
+    "email": "E-poçt",
     "date": "Tarix",
     "persons": "Nəfər sayı",
-    "submit": "WhatsApp-da göndər",
-    "message": "Salam! Adım {name}. \"{tour}\" turu ilə maraqlanıram. Tarix: {date}. Nəfər sayı: {persons}."
+    "submit": "Sifariş et",
+    "wait": "Göndərilir…",
+    "whatsapp": "WhatsApp-da yaz",
+    "message": "Salam! Adım {name}. \"{tour}\" turu ilə maraqlanıram. Tarix: {date}. Nəfər sayı: {persons}.",
+    "contactHint": "Telefon və ya e-poçtdan ən azı birini yazın.",
+    "sentTitle": "Sifarişiniz qəbul edildi",
+    "sent": "Menecerimiz sizinlə əlaqə saxlayacaq.",
+    "myOrders": "Sifarişlərim",
+    "errors": {
+      "name": "Adınızı yazın (2–80 simvol).",
+      "phone": "Telefon nömrəsini düzgün yazın.",
+      "contact": "Telefon nömrəsi və ya e-poçt yazın.",
+      "email": "E-poçt ünvanı düzgün deyil.",
+      "persons": "Nəfər sayı 1–30 olmalıdır.",
+      "departure": "Bu tarix artıq mövcud deyil. Səhifəni yeniləyin.",
+      "tooMany": "Çox sifariş göndərildi. Bir az sonra yoxlayın və ya WhatsApp-da yazın.",
+      "failed": "Göndərilmədi. Yenidən yoxlayın və ya WhatsApp-da yazın."
+    }
   },
   "news": {
     "title": "Xəbərlər"
@@ -158,6 +176,24 @@
       "az": "Azərbaycan dili",
       "ru": "Русский",
       "en": "English"
+    },
+    "tabs": {
+      "details": "Məlumatlar"
     }
+  },
+  "orders": {
+    "title": "Sifarişlərim",
+    "empty": "Hələ sifarişiniz yoxdur.",
+    "browse": "Turlara bax",
+    "persons": "{count} nəfər",
+    "status": {
+      "new": "Yeni",
+      "confirmed": "Təsdiqlənib",
+      "completed": "Tamamlanıb",
+      "cancelled": "Ləğv edilib"
+    }
+  },
+  "toast": {
+    "region": "Bildirişlər"
   }
 }

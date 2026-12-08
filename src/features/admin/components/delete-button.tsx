@@ -1,7 +1,7 @@
 'use client';
 
 import { Trash2 } from 'lucide-react';
-import { useTransition } from 'react';
+import { startTransition, useActionState } from 'react';
 
 import {
   AlertDialog,
@@ -13,15 +13,20 @@ import { Button } from '@/components/ui/button';
 import { adminText } from '../admin-text';
 import { type RemovableTable, removeRow } from '../actions/remove';
 import { DeleteConfirmation } from './delete-confirmation';
+import { FormErrors } from './form-errors';
 
 type DeleteButtonProps = { table: RemovableTable; id: string };
 
 export function DeleteButton({ table, id }: DeleteButtonProps) {
-  const [isPending, startTransition] = useTransition();
-  const remove = () => startTransition(() => removeRow(table, id));
+  const [error, remove, isPending] = useActionState(
+    () => removeRow(table, id),
+    '',
+  );
+  const confirm = () => startTransition(remove);
 
   return (
     <AlertDialog>
+      {error && <FormErrors errors={[error]} />}
       <AlertDialogTrigger asChild>
         <Button variant="destructive" disabled={isPending}>
           <Trash2 />
@@ -29,7 +34,7 @@ export function DeleteButton({ table, id }: DeleteButtonProps) {
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
-        <DeleteConfirmation onConfirm={remove} />
+        <DeleteConfirmation onConfirm={confirm} />
       </AlertDialogContent>
     </AlertDialog>
   );

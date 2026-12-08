@@ -64,13 +64,31 @@
     "hotel": "Hotel"
   },
   "form": {
-    "title": "Booking request",
-    "note": "The button opens a ready message in WhatsApp. You can check it before sending.",
+    "title": "Book this tour",
+    "note": "\"Place order\" sends us your request, no payment is needed. You can also write to us on WhatsApp.",
     "name": "Your name",
+    "phone": "Phone",
+    "email": "Email",
     "date": "Date",
     "persons": "Number of people",
-    "submit": "Send on WhatsApp",
-    "message": "Hello, my name is {name}. I am interested in \"{tour}\". Date: {date}. People: {persons}."
+    "submit": "Place order",
+    "wait": "Sending…",
+    "whatsapp": "Write on WhatsApp",
+    "message": "Hello, my name is {name}. I am interested in \"{tour}\". Date: {date}. People: {persons}.",
+    "contactHint": "Give at least a phone number or an email.",
+    "sentTitle": "Your order has been received",
+    "sent": "Our manager will contact you.",
+    "myOrders": "My orders",
+    "errors": {
+      "name": "Enter your name (2–80 characters).",
+      "phone": "Enter a valid phone number.",
+      "contact": "Enter a phone number or an email.",
+      "email": "This email address is not valid.",
+      "persons": "The number of people must be 1–30.",
+      "departure": "This date is no longer available. Reload the page.",
+      "tooMany": "Too many orders were sent. Try later or write on WhatsApp.",
+      "failed": "The order was not sent. Try again or write on WhatsApp."
+    }
   },
   "news": {
     "title": "News"
@@ -158,6 +176,24 @@
       "az": "Azərbaycan dili",
       "ru": "Русский",
       "en": "English"
+    },
+    "tabs": {
+      "details": "Details"
     }
+  },
+  "orders": {
+    "title": "My orders",
+    "empty": "You have no orders yet.",
+    "browse": "Browse tours",
+    "persons": "{count, plural, one {# person} other {# people}}",
+    "status": {
+      "new": "New",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "toast": {
+    "region": "Notifications"
   }
 }

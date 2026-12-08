@@ -1,26 +1,32 @@
 import { getTranslations } from 'next-intl/server';
 
-import { Button } from '@/components/ui/button';
-import { signOut } from '@/features/auth/actions/session';
-import { AccountLink } from '@/features/auth/components/account-link';
 import { AccountPage } from '@/features/auth/components/account-page';
+import { AccountTabs } from '@/features/auth/components/account-tabs';
+import { MyOrders } from '@/features/orders/components/my-orders';
 
-import { ProfileSection } from './profile-section';
+import { DetailsTab } from './details-tab';
 
-export default async function CabinetPage() {
+export default async function CabinetPage({
+  searchParams,
+}: PageProps<'/[locale]/account'>) {
+  const { tab } = await searchParams;
   const translate = await getTranslations('account');
+  const orders = await getTranslations('orders');
+  const tabs = [
+    {
+      value: 'details',
+      label: translate('tabs.details'),
+      content: <DetailsTab />,
+    },
+    { value: 'orders', label: orders('title'), content: <MyOrders /> },
+  ];
 
   return (
     <AccountPage title={translate('titles.cabinet')}>
-      <ProfileSection />
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-        <AccountLink href="/new-password">
-          {translate('links.changePassword')}
-        </AccountLink>
-        <form action={signOut}>
-          <Button variant="outline">{translate('actions.signOut')}</Button>
-        </form>
-      </div>
+      <AccountTabs
+        tabs={tabs}
+        initial={tab === 'orders' ? 'orders' : 'details'}
+      />
     </AccountPage>
   );
 }

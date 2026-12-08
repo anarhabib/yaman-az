@@ -9,6 +9,7 @@ import { getBakuToday } from '@/utils/baku-date';
 import { buildTour } from './tour-factory';
 
 const departure = (startDate: string, price = 100) => ({
+  id: startDate,
   startDate,
   endDate: startDate,
   price,

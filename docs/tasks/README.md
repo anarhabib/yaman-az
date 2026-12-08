@@ -9,7 +9,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | 01 | [01-finish-stage-b.md](01-finish-stage-b.md) | (b) turlar və admin: testlər və təhvil | hazır (2026-12-08) |
 | 01a | [01a-design.md](01a-design.md) | dizaynın yenilənməsi (shadcn/ui, animasiyalar) | hazır (2026-12-08) |
 | 02 | [02-accounts.md](02-accounts.md) | (c) qeydiyyat, giriş, profil | hazır (2026-12-08) |
-| 03 | [03-orders.md](03-orders.md) | (c) sifarişin bazaya yazılması | gözləyir |
+| 03 | [03-orders.md](03-orders.md) | (c) sifarişin bazaya yazılması | hazır (2026-12-09) |
 | 04 | [04-admin-orders.md](04-admin-orders.md) | (c) admin: sifarişlər və müştərilər | gözləyir |
 | 05 | [05-bonus-core.md](05-bonus-core.md) | (d) bonus jurnalı və funksiyaları | gözləyir |
 | 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | gözləyir |
@@ -24,6 +24,8 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 - **01a:** açıq səhifələr və admin panel yeni dizayna keçib; 17 vahid, 18 baza və 36 brauzer testi keçir. Silmə təsdiqi artıq shadcn dialoqudur. Navbar sabitdir, səhifə keçidləri və yükləmə animasiyaları əlavə olunub (qaydalar `docs/DESIGN.md`-dədir).
 - **02:** qeydiyyat, e-poçt təsdiqi, giriş, çıxış, parol bərpası və kabinetdə profil hazırdır (AZ, RU, EN); 24 vahid, 28 baza və 58 brauzer testi keçir. Məktubdakı link `/confirm` səhifəsini açır, təsdiq yalnız düymə basılanda olur. Proxy sessiyanı bütün səhifələrdə yeniləyir; sessiya cookie-lərinin ömrünü itirən köhnə səhv də düzəlib. 03 üçün: daxil olmuş müştərini `src/features/auth/current-account.ts` verir. Açıq qalan: admin giriş forması JavaScript yüklənməmiş göndərilsə, parol ünvan sətrinə düşər.
 - **02 (əlavə):** sifarişçinin tələbi ilə bütün fayl adları və səhifə ünvanları ingiliscə oldu (`/tours`, `/login`, `/account`, `/admin/rates`), admin panelin mətnləri koddan `messages/admin.az.json`-a köçdü. Qayda `CLAUDE.md`-yə yazılıb.
+- **03:** tur səhifəsindəki forma sifarişi bazaya yazır, WhatsApp düyməsi ayrıca qalır, kabinetdə "Sifarişlərim" var; 35 vahid, 56 baza və 70 brauzer testi keçir. Sifarişçinin rəyi ilə: telefon və ya e-poçtdan biri kifayətdir, uğur bildirişi 3,5 saniyəlik toast-dur, kabinet iki tabdır, eyni sifarişin təkrarı bazada bağlanıb. Sayt serveri indi `SUPABASE_SECRET_KEY` istifadə edir (Vercel-ə də yazılmalıdır). 04 üçün: status dəyişəndə tarixçə trigger ilə özü yazılır; xarici valyutada `exchange_rate`, `subtotal_azn`, `amount_due` boşdur. Açıq qalan: yeni sifariş barədə menecerə bildiriş getmir, sifarişlər admin paneldə 04-dən sonra görünəcək.
+- **03 (əlavə):** sifarişçinin tələbi ilə dil səhifə yenilənmədən dəyişir, açıq saytda tam ekran yükləmə çıxarılıb (admin paneldə qalır). Dil dəyişəndə formada yazılıb göndərilməmiş mətn itir.
 
 ## Hər tapşırıqda
 

@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 
 import type { AccountAction } from '../form-state';
 import { FormMessages } from './form-messages';
+import { useSavedToast } from './use-saved-toast';
 
 type AccountFormProps = {
   action: AccountAction;
@@ -24,6 +25,8 @@ type AccountFormProps = {
 export function AccountForm(props: AccountFormProps) {
   const translate = useTranslations('account');
   const [state, send, isPending] = useActionState(props.action, { errors: [] });
+
+  useSavedToast(state, props.keepAfterSuccess);
 
   // Submitting by hand keeps what was typed when the server reports an error.
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -40,7 +43,7 @@ export function AccountForm(props: AccountFormProps) {
   return (
     <form action={send} onSubmit={submit} className="flex flex-col gap-5">
       {props.children}
-      <FormMessages {...state} />
+      <FormMessages errors={state.errors} />
       <Button disabled={isPending} size="lg" className="self-start">
         {isPending && <LoaderCircle className="motion-safe:animate-spin" />}
         {isPending ? translate('actions.wait') : props.submitLabel}

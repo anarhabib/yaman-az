@@ -56,7 +56,7 @@ tests/              Vitest, paralel xərcləmə, Playwright
 
 ## 5. Verilənlər bazası sxemi
 
-Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; `customer_qr`, sifariş, bonus və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; `customer_qr`, bonus və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
 
 ### İstifadəçilər
 
@@ -89,9 +89,13 @@ Vaxtı keçmiş turlar silinmir. Açıq sorğular yalnız gələcək tarixi olan
 
 | Cədvəl | Əsas sahələr |
 |---|---|
-| `orders` | customer_id (boş ola bilər), contact_name, phone, email, departure_id, persons, status: new / confirmed / completed / cancelled, currency, subtotal, exchange_rate, subtotal_azn, bonus_applied, amount_due, payment_status, idempotency_key (unikal) |
-| `order_status_history` | order_id, from, to, actor_id |
+| `orders` | customer_id (boş ola bilər), contact_name, phone, email, departure_id, persons, status: new / confirmed / completed / cancelled, currency, subtotal, exchange_rate, subtotal_azn, bonus_applied, amount_due, payment_status, idempotency_key (unikal), client_hash, tour_titles, start_date, end_date |
+| `order_status_history` | order_id, from_status, to_status, actor_id |
 | `payments` | order_id, provider, provider_ref (unikal), amount, status. Hələlik boş |
+
+Sifarişi `create_order` funksiyası yaradır. Onu yalnız Next.js serveri gizli açarla çağıra bilir. Qiymət və valyuta tarixdən (`departure_id`) götürülür. Spam qoruması: gizli sahə, saatda bir ziyarətçidən 10 və bir əlaqə vasitəsindən (telefon, yoxdursa e-poçt) 5 sifariş. Eyni ziyarətçinin eyni sifarişi 2 dəqiqə içində təkrar gəlsə, yenisi yaranmır. Ziyarətçinin IP ünvanı saxlanmır, yalnız açarlı hash-i (`client_hash`). Telefon və e-poçtdan ən azı biri tələb olunur (`phone` boş ola bilər).
+
+Turun adı və tarixləri sifarişin özündə də saxlanır, çünki müştəri keçmiş tarixləri oxuya bilmir. Sifarişi olan tarix və tur silinmir.
 
 ### Bonus
 

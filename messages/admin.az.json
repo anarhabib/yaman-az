@@ -113,6 +113,7 @@
     "sortOrderInteger": "Sıra tam ədəd olmalıdır.",
     "departure": "{number}-ci tarix: tarixləri və qiyməti yoxlayın.",
     "hotelRequired": "Otelin adı yazılmalıdır.",
-    "starsRange": "Ulduz sayı 1-5 olmalıdır."
+    "starsRange": "Ulduz sayı 1-5 olmalıdır.",
+    "departureHasOrders": "Bu tarixə sifariş var, ona görə tarixi və ya turu silmək olmur. Turu gizlətmək üçün statusunu qaralama edin."
   }
 }

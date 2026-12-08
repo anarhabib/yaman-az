@@ -33,9 +33,7 @@ test('register, confirm, sign in and edit the profile', async ({ page }) => {
 
   await page.getByLabel(az.account.fields.phone).fill('+994 50 123 45 67');
   await page.getByRole('button', { name: az.account.actions.save }).click();
-  await expect(page.getByRole('status')).toContainText(
-    az.account.notices.profileSaved,
-  );
+  await expect(page.getByText(az.account.notices.profileSaved)).toBeVisible();
   await page.reload();
   await expect(page.getByLabel(az.account.fields.phone)).toHaveValue(
     '+994 50 123 45 67',

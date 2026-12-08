@@ -6,6 +6,7 @@ import type { TourRow } from './tour-query';
 
 function mapDepartures(rows: TourRow['tour_departures']): Departure[] {
   return rows.map((row) => ({
+    id: row.id,
     startDate: row.start_date,
     endDate: row.end_date,
     price: Number(row.price),

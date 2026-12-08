@@ -78,7 +78,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Full page loads, such as a language switch, cross-fade too. */
+  /* Full page loads cross-fade too. */
   @view-transition {
     navigation: auto;
   }
