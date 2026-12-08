@@ -1,16 +1,20 @@
 'use client';
 
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
 import { currencies } from '@/types/tour';
 
 export function CurrencyField({ value }: { value?: string }) {
   return (
     <Labelled label="Valyuta">
-      <select name="departureCurrency" defaultValue={value} className="field">
+      <NativeSelect name="departureCurrency" defaultValue={value}>
         {currencies.map((currency) => (
-          <option key={currency}>{currency}</option>
+          <NativeSelectOption key={currency}>{currency}</NativeSelectOption>
         ))}
-      </select>
+      </NativeSelect>
     </Labelled>
   );
 }

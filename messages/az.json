@@ -11,15 +11,21 @@
     "news": "Xəbərlər",
     "info": "Info",
     "contact": "Əlaqə",
-    "language": "Dil"
+    "language": "Dil",
+    "book": "Tur seç",
+    "close": "Bağla",
+    "loading": "Yüklənir…"
   },
   "home": {
-    "title": "Bakıdan turlar",
+    "title": "Bakıdan dağa, dənizə, dünyaya.",
     "lead": "Azərbaycan, Türkiyə və dünya üzrə turlar. Tarixi seçin, qalanını WhatsApp-da dəqiqləşdirək.",
     "featured": "Seçilmiş turlar",
     "allTours": "Bütün turlar",
     "news": "Xəbərlər",
-    "allNews": "Bütün xəbərlər"
+    "allNews": "Bütün xəbərlər",
+    "explore": "Turlara bax",
+    "statsLabel": "açıq tur",
+    "statsText": "Ölkə sayı: {countries}. Sualınız varsa, WhatsApp-da yazın."
   },
   "search": {
     "title": "Tur axtarışı",

@@ -1,40 +1,32 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/i18n/navigation';
-
-import { LocaleSwitcher } from './locale-switcher';
+import { DesktopNav } from './desktop-nav';
+import { HeaderBar } from './header-bar';
+import { HeaderLogo } from './header-logo';
 import { MobileMenu } from './mobile-menu';
-import { navItems } from './nav-items';
 
 export function SiteHeader() {
   const translate = useTranslations('nav');
 
   return (
-    <header className="border-line border-b bg-white">
-      <a href="#content" className="text-link sr-only focus:not-sr-only">
+    <HeaderBar>
+      <a
+        href="#content"
+        className="bg-card pointer-events-auto sr-only rounded-full px-4 py-2 focus:not-sr-only focus:absolute focus:top-1 focus:left-4"
+      >
         {translate('skip')}
       </a>
-      <div className="wrap flex h-20 items-center justify-between gap-4">
-        <Link href="/" aria-label={translate('home')}>
-          <Image
-            src="/brand/logo.png"
-            alt="Yaman Shop & Travel"
-            width={103}
-            height={64}
-            loading="eager"
-          />
-        </Link>
-        <nav className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-link">
-              {translate(item.key)}
-            </Link>
-          ))}
-          <LocaleSwitcher />
-        </nav>
-        <MobileMenu />
+      <div className="wrap">
+        {/* Named, so page transitions leave the navbar where it is. */}
+        <div
+          style={{ viewTransitionName: 'site-header' }}
+          className="glass group-data-scrolled/header:bg-ink/60 backdrop-saturate-150 group-data-scrolled/header:shadow-lg group-data-scrolled/header:backdrop-blur-2xl pointer-events-auto flex h-16 items-center justify-between gap-4 rounded-full pr-2.5 pl-5 transition-[background-color,box-shadow] duration-300"
+        >
+          <HeaderLogo />
+          <DesktopNav />
+          <MobileMenu />
+        </div>
       </div>
-    </header>
+    </HeaderBar>
   );
 }

@@ -1,13 +1,19 @@
 import type { ComponentProps } from 'react';
 
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import { Input } from '@/components/ui/input';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
 
 type TextFieldProps = ComponentProps<'input'> & { label: string };
 
 export function TextField({ label, ...input }: TextFieldProps) {
   return (
     <Labelled label={label}>
-      <input {...input} className="field" />
+      <Input {...input} />
     </Labelled>
   );
 }
@@ -17,7 +23,7 @@ type TextAreaProps = ComponentProps<'textarea'> & { label: string };
 export function TextArea({ label, ...input }: TextAreaProps) {
   return (
     <Labelled label={label}>
-      <textarea rows={4} {...input} className="field py-2" />
+      <Textarea rows={4} {...input} className="field-sizing-fixed" />
     </Labelled>
   );
 }
@@ -25,10 +31,12 @@ export function TextArea({ label, ...input }: TextAreaProps) {
 export function StatusField({ value }: { value?: string }) {
   return (
     <Labelled label="Status">
-      <select name="status" defaultValue={value ?? 'draft'} className="field">
-        <option value="draft">Qaralama (saytda görünmür)</option>
-        <option value="published">Dərc edilib</option>
-      </select>
+      <NativeSelect name="status" defaultValue={value ?? 'draft'}>
+        <NativeSelectOption value="draft">
+          Qaralama (saytda görünmür)
+        </NativeSelectOption>
+        <NativeSelectOption value="published">Dərc edilib</NativeSelectOption>
+      </NativeSelect>
     </Labelled>
   );
 }

@@ -1,35 +1,28 @@
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/i18n/navigation';
 import { type Region, regions } from '@/types/tour';
 
-const tabClass =
-  'button-secondary aria-current:bg-brand-ink aria-current:text-white';
+import { RegionTab } from './region-tab';
 
 export function RegionTabs({ active }: { active?: Region }) {
   const translate = useTranslations();
 
   return (
     <nav aria-label={translate('search.region')} className="mb-4">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="bg-card inline-flex flex-wrap gap-1 rounded-3xl p-1">
         <li>
-          <Link
-            href="/turlar"
-            aria-current={active ? undefined : 'page'}
-            className={tabClass}
-          >
+          <RegionTab href="/turlar" isActive={!active}>
             {translate('search.anyRegion')}
-          </Link>
+          </RegionTab>
         </li>
         {regions.map((region) => (
           <li key={region}>
-            <Link
+            <RegionTab
               href={`/turlar?region=${region}`}
-              aria-current={region === active ? 'page' : undefined}
-              className={tabClass}
+              isActive={region === active}
             >
               {translate(`regions.${region}`)}
-            </Link>
+            </RegionTab>
           </li>
         ))}
       </ul>

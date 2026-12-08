@@ -15,17 +15,17 @@ Status: **təsdiq edilib (2026-12-08)**, 9-cu bölmədəki təkliflər qəbul ol
 | Sahə | Seçim |
 |---|---|
 | Framework | Next.js 16 (App Router, TypeScript strict), server render. Statik export yox |
-| Stil | Tailwind CSS 4 (`@theme` token-ləri), mobile-first |
+| Stil | Tailwind CSS 4 (`@theme` token-ləri), shadcn/ui (Radix), mobile-first |
 | Backend | Supabase: Postgres, Auth, Storage, RLS |
 | Dillər | next-intl 4: `az` (əsas), `ru`, `en` |
 | Routing | Tək `src/proxy.ts`: dil yönləndirməsi və Supabase sessiya yenilənməsi |
 | Test | Vitest, pgTAP (DB qaydaları), paralel sorğu testi, Playwright (əsas axınlar) |
 | Hosting | Vercel |
 
-Rənglər: firuzəyi (əsas) və qırmızı-çəhrayı (hərəkət düymələri). Dəqiq tonlar (a) mərhələsində kontrast yoxlanışı ilə seçilir.
+Rənglər (01a, sifarişçinin referansı üzrə): lime (hərəkət düymələri), tünd şam yaşılı (mətn və tünd panellər), açıq adaçayı (fon). Loqo firuzəyi qalır, tünd şüşə paneldə ağ göstərilir. Dizayn qaydaları: `docs/DIZAYN.md`.
 
 Skillərin istifadəsi:
-- `readable-code-style`: bütün TS/JS kodu (fayl ≤200, funksiya ≤30 sətir). Avtomatik generasiya olunan Supabase tipləri istisnadır.
+- `readable-code-style`: bütün TS/JS kodu (fayl ≤200, funksiya ≤30 sətir). Avtomatik generasiya olunan Supabase tipləri və shadcn komponentləri (`src/components/ui/`) istisnadır.
 - `design-taste-frontend`: yalnız açıq səhifələr üçün dizayn prinsipləri və lisenziyalı şəkil axtarışı. Onun öz CSS dəsti və avtomatik yoxlaması istifadə olunmur, çünki stack Tailwind-dir. Əvəzinə Playwright testləri var.
 - `ui-ux-pro-max`: kabinet, panellər, formalar və accessibility üçün arayış.
 - `modern-web-guidance`, `design-motion-principles`: HTML/CSS və animasiya.

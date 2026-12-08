@@ -2,48 +2,48 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { type MouseEvent, useEffect, useRef } from 'react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 type LightboxProps = {
-  image: string | null;
+  image?: string;
   title: string;
-  onClose: () => void;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
 };
 
-// Safari has no closedby="any", so close on a backdrop click ourselves.
-function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
-  if (event.target === event.currentTarget) event.currentTarget.close();
-}
-
-export function Lightbox({ image, title, onClose }: LightboxProps) {
+export function Lightbox(props: LightboxProps) {
   const translate = useTranslations('tour');
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    if (image) dialogRef.current?.showModal();
-  }, [image]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-label={title}
-      onClose={onClose}
-      onClick={closeOnBackdrop}
-      {...{ closedby: 'any' }}
-      className="m-auto w-[min(60rem,94vw)] rounded-xl backdrop:bg-black/80"
-    >
-      <form method="dialog" className="flex justify-end p-2">
-        <button className="button-secondary">{translate('close')}</button>
-      </form>
-      {image && (
-        <Image
-          src={image}
-          alt={title}
-          width={960}
-          height={640}
-          className="h-auto w-full"
-        />
-      )}
-    </dialog>
+    <Dialog open={props.isOpen} onOpenChange={props.onOpenChange}>
+      <DialogContent
+        showCloseButton={false}
+        aria-describedby={undefined}
+        className="rounded-3xl p-2 sm:max-w-[min(60rem,94vw)]"
+      >
+        <div className="flex items-center justify-between gap-3 pl-3">
+          <DialogTitle>{props.title}</DialogTitle>
+          <DialogClose asChild>
+            <Button variant="outline">{translate('close')}</Button>
+          </DialogClose>
+        </div>
+        {props.image && (
+          <Image
+            src={props.image}
+            alt={props.title}
+            width={960}
+            height={640}
+            className="max-h-[75svh] w-full rounded-2xl object-contain"
+          />
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,41 +1,32 @@
-type AuditRow = {
-  id: number;
-  created_at: string;
-  actor_id: string | null;
-  action: string;
-  entity: string;
-  entity_id: string | null;
-};
+import { Card } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
-const timeFormat = new Intl.DateTimeFormat('az', {
-  timeZone: 'Asia/Baku',
-  dateStyle: 'short',
-  timeStyle: 'medium',
-});
+import { type AuditRow, AuditTableRow } from './audit-table-row';
 
 export function AuditTable({ rows }: { rows: AuditRow[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-base [&_td]:p-2 [&_th]:p-2">
-        <thead>
-          <tr>
-            <th>Vaxt</th>
-            <th>Kim</th>
-            <th>Əməliyyat</th>
-            <th>Cədvəl</th>
-          </tr>
-        </thead>
-        <tbody>
+    <Card className="px-3 py-2">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Vaxt</TableHead>
+            <TableHead>Kim</TableHead>
+            <TableHead>Əməliyyat</TableHead>
+            <TableHead>Cədvəl</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((row) => (
-            <tr key={row.id} className="border-line border-t">
-              <td>{timeFormat.format(new Date(row.created_at))}</td>
-              <td>{row.actor_id?.slice(0, 8) ?? 'sistem'}</td>
-              <td>{row.action}</td>
-              <td>{row.entity}</td>
-            </tr>
+            <AuditTableRow key={row.id} row={row} />
           ))}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
+    </Card>
   );
 }

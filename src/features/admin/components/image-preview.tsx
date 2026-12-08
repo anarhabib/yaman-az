@@ -2,24 +2,25 @@
 
 import Image from 'next/image';
 
+import { Button } from '@/components/ui/button';
 import { getImageUrl } from '@/lib/supabase/image-url';
 
 type PreviewProps = { path: string; onRemove: () => void };
 
 export function ImagePreview({ path, onRemove }: PreviewProps) {
   return (
-    <div className="flex flex-col items-center">
+    <div className="animate-in fade-in-0 zoom-in-95 flex flex-col items-center gap-1 duration-300 motion-reduce:animate-none">
       <input type="hidden" name="image" value={path} />
       <Image
         src={getImageUrl(path)}
         alt=""
         width={160}
         height={107}
-        className="h-27 w-40 rounded-lg object-cover"
+        className="h-27 w-40 rounded-xl object-cover"
       />
-      <button type="button" onClick={onRemove} className="text-link">
+      <Button type="button" variant="ghost" onClick={onRemove}>
         Çıxar
-      </button>
+      </Button>
     </div>
   );
 }

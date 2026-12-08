@@ -1,13 +1,8 @@
-import { Montserrat, Source_Sans_3 } from 'next/font/google';
+import { Inter_Tight } from 'next/font/google';
 
-const heading = Montserrat({
+const interTight = Inter_Tight({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
-  variable: '--font-heading',
+  variable: '--font-inter-tight',
 });
 
-const body = Source_Sans_3({
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
-  variable: '--font-body',
-});
-
-export const fontClasses = `${heading.variable} ${body.variable}`;
+export const fontClasses = interTight.variable;

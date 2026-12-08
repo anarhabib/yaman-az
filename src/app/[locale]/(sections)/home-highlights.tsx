@@ -1,4 +1,4 @@
-import { SectionHeading } from '@/components/ui/section-heading';
+import { SectionHeading } from '@/components/common/section-heading';
 import { NewsList } from '@/features/news/news-list';
 import { getNews } from '@/features/news/news-repository';
 import { TourGrid } from '@/features/tours/components/tour-grid';
@@ -16,7 +16,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
 
   return (
     <>
-      <section className="wrap mt-14">
+      <section className="wrap mt-20">
         <SectionHeading
           title={titles.featured}
           href="/turlar"
@@ -24,7 +24,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
         />
         <TourGrid tours={tours} rates={rates} />
       </section>
-      <section className="wrap mt-14">
+      <section className="wrap mt-20">
         <SectionHeading
           title={titles.news}
           href="/xeberler"

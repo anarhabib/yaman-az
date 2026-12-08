@@ -2,7 +2,12 @@
 
 import { useTranslations } from 'next-intl';
 
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import { Input } from '@/components/ui/input';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
 
 import { PersonsField } from './persons-field';
 
@@ -12,20 +17,14 @@ export function InquiryFields({ dates }: { dates: string[] }) {
   return (
     <>
       <Labelled label={translate('name')}>
-        <input
-          name="name"
-          required
-          autoComplete="name"
-          maxLength={80}
-          className="field"
-        />
+        <Input name="name" required autoComplete="name" maxLength={80} />
       </Labelled>
       <Labelled label={translate('date')}>
-        <select name="date" className="field">
+        <NativeSelect name="date">
           {dates.map((date) => (
-            <option key={date}>{date}</option>
+            <NativeSelectOption key={date}>{date}</NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
       </Labelled>
       <PersonsField />
     </>

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { expect, type Page, test } from '@playwright/test';
 
+import { confirmDelete } from './support/confirm-delete';
 import { signIn } from './support/sign-in';
 import {
   createTestUser,
@@ -43,8 +44,8 @@ async function publish(page: Page, path: string, title: string) {
 async function remove(page: Page, path: string, title: string) {
   await page.goto(path);
   await page.getByRole('link', { name: title }).click();
-  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Sil' }).click();
+  await confirmDelete(page);
   await expect(page).toHaveURL(new RegExp(`${path}$`));
 }
 

@@ -1,7 +1,9 @@
+import { cache } from 'react';
+
 import { createPublicClient } from '@/lib/supabase/public-client';
 import type { Rates } from '@/types/tour';
 
-export async function getRates(): Promise<Rates> {
+async function loadRates(): Promise<Rates> {
   const { data, error } = await createPublicClient()
     .from('exchange_rates')
     .select('currency, rate_to_azn');
@@ -11,3 +13,5 @@ export async function getRates(): Promise<Rates> {
 
   return { AZN: 1, ...Object.fromEntries(entries) } as Rates;
 }
+
+export const getRates = cache(loadRates);

@@ -1,6 +1,7 @@
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
+import { PageHero } from '@/components/common/page-hero';
+import { Card, CardContent } from '@/components/ui/card';
 import { getNews } from '@/features/news/news-repository';
 import type { Locale } from '@/types/tour';
 import { formatDate } from '@/utils/format';
@@ -15,21 +16,19 @@ export default async function ArticlePage({
   if (!item) notFound();
 
   return (
-    <article className="wrap max-w-3xl pt-8">
-      <p className="text-muted text-base">
-        {formatDate(item.publishedAt, locale)}
-      </p>
-      <h1 className="mb-5 text-4xl">{item.title[locale]}</h1>
-      {item.image && (
-        <Image
-          src={item.image}
-          alt=""
-          width={960}
-          height={640}
-          className="mb-5 h-auto w-full rounded-xl"
-        />
-      )}
-      <p className="whitespace-pre-line">{item.body[locale]}</p>
+    <article>
+      <PageHero
+        title={item.title[locale]}
+        image={item.image ?? undefined}
+        lead={<p>{formatDate(item.publishedAt, locale)}</p>}
+      />
+      <div className="wrap mt-8 max-w-3xl">
+        <Card>
+          <CardContent className="text-lg whitespace-pre-line">
+            {item.body[locale]}
+          </CardContent>
+        </Card>
+      </div>
     </article>
   );
 }

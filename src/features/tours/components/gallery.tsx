@@ -5,33 +5,35 @@ import { useState } from 'react';
 import { GalleryThumbnail } from './gallery-thumbnail';
 import { Lightbox } from './lightbox';
 
-export function Gallery({
-  images,
-  title,
-}: {
-  images: string[];
-  title: string;
-}) {
-  const [openImage, setOpenImage] = useState<string | null>(null);
+type GalleryProps = { images: string[]; title: string };
+
+export function Gallery({ images, title }: GalleryProps) {
+  const [image, setImage] = useState(images[0]);
+  // Kept apart from the image, so the dialog can fade out with its photo.
+  const [isOpen, setIsOpen] = useState(false);
+  const open = (next: string) => {
+    setImage(next);
+    setIsOpen(true);
+  };
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-2">
-        {images.map((image, index) => (
-          <li key={image} className={index === 0 ? 'col-span-2' : ''}>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {images.map((file, index) => (
+          <li key={file}>
             <GalleryThumbnail
-              file={image}
+              file={file}
               label={`${title} ${index + 1}`}
-              isFirst={index === 0}
-              onOpen={() => setOpenImage(image)}
+              onOpen={() => open(file)}
             />
           </li>
         ))}
       </ul>
       <Lightbox
-        image={openImage}
+        image={image}
         title={title}
-        onClose={() => setOpenImage(null)}
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
       />
     </>
   );

@@ -6,8 +6,12 @@ import {
   startTransition,
   useActionState,
 } from 'react';
+import { LoaderCircle } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
 
 import type { FormState } from '../actions/save';
+import { FormErrors } from './form-errors';
 
 type EditFormProps = {
   action: (state: FormState, form: FormData) => Promise<FormState>;
@@ -31,14 +35,11 @@ export function EditForm({ action, submitLabel, children }: EditFormProps) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {children}
-      <ul role="alert" className="text-accent-dark font-semibold">
-        {state.errors.map((error) => (
-          <li key={error}>{error}</li>
-        ))}
-      </ul>
-      <button disabled={isPending} className="button-primary self-start">
+      <FormErrors errors={state.errors} />
+      <Button disabled={isPending} size="lg" className="self-start">
+        {isPending && <LoaderCircle className="motion-safe:animate-spin" />}
         {isPending ? 'Gözləyin…' : (submitLabel ?? 'Yadda saxla')}
-      </button>
+      </Button>
     </form>
   );
 }

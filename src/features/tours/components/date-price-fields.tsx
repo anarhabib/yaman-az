@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import { Input } from '@/components/ui/input';
 
 import type { TourFilters } from '../filters';
 import { PriceField } from './price-field';
@@ -12,20 +13,10 @@ export function DateAndPriceFields({ filters }: { filters: TourFilters }) {
   return (
     <>
       <Labelled label={translate('from')}>
-        <input
-          type="date"
-          name="from"
-          defaultValue={filters.from}
-          className="field"
-        />
+        <Input type="date" name="from" defaultValue={filters.from} />
       </Labelled>
       <Labelled label={translate('to')}>
-        <input
-          type="date"
-          name="to"
-          defaultValue={filters.to}
-          className="field"
-        />
+        <Input type="date" name="to" defaultValue={filters.to} />
       </Labelled>
       <PriceField value={filters.maxPrice} />
       <StarsField value={filters.stars} />

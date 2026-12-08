@@ -1,43 +1,39 @@
 'use client';
 
+import { Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/i18n/navigation';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 import { LocaleSwitcher } from './locale-switcher';
-import { navItems } from './nav-items';
-
-const menuId = 'mobile-menu';
-
-function closeMenu() {
-  document.getElementById(menuId)?.hidePopover();
-}
+import { MobileMenuHeader } from './mobile-menu-header';
+import { MobileMenuLinks } from './mobile-menu-links';
 
 export function MobileMenu() {
   const translate = useTranslations('nav');
 
   return (
-    <div className="md:hidden">
-      <button popoverTarget={menuId} className="button-secondary">
-        {translate('menu')}
-      </button>
-      <nav
-        id={menuId}
-        popover="auto"
-        className="border-line fixed inset-x-4 top-20 m-0 w-auto flex-col rounded-xl border bg-white p-4 shadow-xl open:flex"
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          variant="secondary"
+          size="icon"
+          aria-label={translate('menu')}
+          className="lg:hidden"
+        >
+          <Menu />
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        showCloseButton={false}
+        aria-describedby={undefined}
+        className="bg-ink border-none p-4 text-white"
       >
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={closeMenu}
-            className="text-link min-h-12"
-          >
-            {translate(item.key)}
-          </Link>
-        ))}
+        <MobileMenuHeader />
+        <MobileMenuLinks />
         <LocaleSwitcher />
-      </nav>
-    </div>
+      </SheetContent>
+    </Sheet>
   );
 }

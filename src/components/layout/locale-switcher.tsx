@@ -2,8 +2,15 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import { buttonVariants } from '@/components/ui/button';
 import { getPathname, usePathname } from '@/i18n/navigation';
+import { cn } from '@/lib/utils';
 import { locales } from '@/types/tour';
+
+const linkClass = cn(
+  buttonVariants({ variant: 'ghost', size: 'icon' }),
+  'uppercase hover:bg-white/15 hover:text-white aria-current:bg-white aria-current:text-ink',
+);
 
 export function LocaleSwitcher() {
   const translate = useTranslations('nav');
@@ -19,7 +26,7 @@ export function LocaleSwitcher() {
             href={getPathname({ href: pathname, locale })}
             hrefLang={locale}
             aria-current={locale === activeLocale ? 'true' : undefined}
-            className="text-muted aria-current:bg-brand-soft aria-current:text-brand-ink grid size-11 place-items-center rounded-lg text-base font-semibold uppercase"
+            className={linkClass}
           >
             {locale}
           </a>

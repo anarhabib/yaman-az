@@ -1,17 +1,18 @@
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/i18n/navigation';
+import { ArrowLink } from '@/components/common/arrow-link';
+import { PageHero } from '@/components/common/page-hero';
 
 export default function NotFound() {
   const translate = useTranslations();
 
   return (
-    <div className="wrap max-w-3xl pt-8">
-      <h1 className="mb-3 text-4xl">{translate('notFound.title')}</h1>
-      <p className="text-muted mb-5">{translate('notFound.text')}</p>
-      <Link href="/turlar" className="button-primary">
-        {translate('nav.tours')}
-      </Link>
-    </div>
+    <PageHero
+      title={translate('notFound.title')}
+      image="/photos/balaken.jpg"
+      lead={<p>{translate('notFound.text')}</p>}
+    >
+      <ArrowLink href="/turlar">{translate('nav.tours')}</ArrowLink>
+    </PageHero>
   );
 }
