@@ -5,9 +5,14 @@
     "wait": "Gözləyin…",
     "loading": "Yüklənir…",
     "delete": "Sil",
-    "addNew": "Yeni əlavə et"
+    "addNew": "Yeni əlavə et",
+    "previous": "Əvvəlki",
+    "next": "Növbəti",
+    "search": "Axtar"
   },
   "sections": {
+    "orders": "Sifarişlər",
+    "customers": "Müştərilər",
     "tours": "Turlar",
     "news": "Xəbərlər",
     "info": "Info",
@@ -114,6 +119,59 @@
     "departure": "{number}-ci tarix: tarixləri və qiyməti yoxlayın.",
     "hotelRequired": "Otelin adı yazılmalıdır.",
     "starsRange": "Ulduz sayı 1-5 olmalıdır.",
-    "departureHasOrders": "Bu tarixə sifariş var, ona görə tarixi və ya turu silmək olmur. Turu gizlətmək üçün statusunu qaralama edin."
+    "departureHasOrders": "Bu tarixə sifariş var, ona görə tarixi və ya turu silmək olmur. Turu gizlətmək üçün statusunu qaralama edin.",
+    "orderChanged": "Sifarişin statusu artıq dəyişib. Səhifəni yeniləyin.",
+    "rateRequired": "Məzənnə müsbət ədəd olmalıdır."
+  },
+  "orderStatus": {
+    "new": "Yeni",
+    "confirmed": "Təsdiqlənib",
+    "completed": "Tamamlanıb",
+    "cancelled": "Ləğv edilib"
+  },
+  "orders": {
+    "all": "Hamısı",
+    "empty": "Sifariş yoxdur.",
+    "oneCustomer": "Yalnız bir müştərinin sifarişləri göstərilir.",
+    "showAll": "Bütün sifarişlər",
+    "persons": "{count} nəfər",
+    "name": "Ad",
+    "phone": "Telefon",
+    "email": "E-poçt",
+    "account": "Hesab",
+    "registered": "Qeydiyyatlı müştəri",
+    "guest": "Qeydiyyatsız",
+    "dates": "Tarixlər",
+    "travellers": "Nəfər sayı",
+    "price": "Qiymət",
+    "rate": "Məzənnə",
+    "priceAzn": "AZN ilə",
+    "amountDue": "Ödənilməli",
+    "created": "Göndərilib",
+    "confirm": "Təsdiqlə",
+    "rateLabel": "1 {currency} neçə AZN-dir?",
+    "rateHint": "Təsdiqdən sonra məzənnə dəyişdirilmir.",
+    "complete": "Tamamlandı",
+    "cancel": "Sifarişi ləğv et",
+    "cancelTitle": "Sifariş ləğv edilsin?",
+    "cancelText": "Ləğv edilmiş sifariş geri qaytarılmır.",
+    "keep": "Geri",
+    "history": "Status tarixçəsi",
+    "received": "Sifariş daxil oldu",
+    "site": "sayt"
+  },
+  "customers": {
+    "search": "Ad, telefon və ya e-poçt",
+    "empty": "Müştəri tapılmadı.",
+    "noName": "Adsız",
+    "orders": "Sifariş: {count}",
+    "role": "Rol",
+    "you": "öz rolunuzu dəyişə bilməzsiniz"
+  },
+  "roles": {
+    "customer": "Müştəri",
+    "partner": "Tərəfdaş",
+    "manager": "Menecer",
+    "admin": "Admin"
   }
 }

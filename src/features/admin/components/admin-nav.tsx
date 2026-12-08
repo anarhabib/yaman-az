@@ -17,13 +17,14 @@ export function AdminNav({ isAdmin }: { isAdmin: boolean }) {
         <Link href="/admin" className="text-lg font-semibold">
           Yaman Admin
         </Link>
-        <nav className="flex flex-wrap gap-1">
+        {/* One scrolling row on phones, so the sticky bar stays low. */}
+        <nav className="order-last flex w-full gap-1 overflow-x-auto lg:order-none lg:w-auto">
           {visible.map((section) => (
             <Button
               key={section.href}
               asChild
               variant="ghost"
-              className="hover:bg-white/15 hover:text-white"
+              className="shrink-0 hover:bg-white/15 hover:text-white"
             >
               <Link href={section.href}>{section.label}</Link>
             </Button>

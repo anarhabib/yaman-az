@@ -10,7 +10,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | 01a | [01a-design.md](01a-design.md) | dizaynın yenilənməsi (shadcn/ui, animasiyalar) | hazır (2026-12-08) |
 | 02 | [02-accounts.md](02-accounts.md) | (c) qeydiyyat, giriş, profil | hazır (2026-12-08) |
 | 03 | [03-orders.md](03-orders.md) | (c) sifarişin bazaya yazılması | hazır (2026-12-09) |
-| 04 | [04-admin-orders.md](04-admin-orders.md) | (c) admin: sifarişlər və müştərilər | gözləyir |
+| 04 | [04-admin-orders.md](04-admin-orders.md) | (c) admin: sifarişlər və müştərilər | hazır (2026-12-09) |
 | 05 | [05-bonus-core.md](05-bonus-core.md) | (d) bonus jurnalı və funksiyaları | gözləyir |
 | 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | gözləyir |
 | 07 | [07-partner-panel.md](07-partner-panel.md) | (d) tərəfdaş paneli və hesabat | gözləyir |
@@ -26,6 +26,7 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 - **02 (əlavə):** sifarişçinin tələbi ilə bütün fayl adları və səhifə ünvanları ingiliscə oldu (`/tours`, `/login`, `/account`, `/admin/rates`), admin panelin mətnləri koddan `messages/admin.az.json`-a köçdü. Qayda `CLAUDE.md`-yə yazılıb.
 - **03:** tur səhifəsindəki forma sifarişi bazaya yazır, WhatsApp düyməsi ayrıca qalır, kabinetdə "Sifarişlərim" var; 35 vahid, 56 baza və 70 brauzer testi keçir. Sifarişçinin rəyi ilə: telefon və ya e-poçtdan biri kifayətdir, uğur bildirişi 3,5 saniyəlik toast-dur, kabinet iki tabdır, eyni sifarişin təkrarı bazada bağlanıb. Sayt serveri indi `SUPABASE_SECRET_KEY` istifadə edir (Vercel-ə də yazılmalıdır). 04 üçün: status dəyişəndə tarixçə trigger ilə özü yazılır; xarici valyutada `exchange_rate`, `subtotal_azn`, `amount_due` boşdur. Açıq qalan: yeni sifariş barədə menecerə bildiriş getmir, sifarişlər admin paneldə 04-dən sonra görünəcək.
 - **03 (əlavə):** sifarişçinin tələbi ilə dil səhifə yenilənmədən dəyişir, açıq saytda tam ekran yükləmə çıxarılıb (admin paneldə qalır). Dil dəyişəndə formada yazılıb göndərilməmiş mətn itir.
+- **04:** admin paneldə `/admin/orders` (status filtri, sifariş səhifəsi, tarixçə) və `/admin/customers` (axtarış, rolun dəyişdirilməsi) hazırdır; 35 vahid, 82 baza və 74 brauzer testi keçir. Tamamlanmış sifarişi də ləğv etmək olur (PLAN 9.4), heç kim öz rolunu dəyişə bilmir. Telefonda admin menyusu bir sürüşən sətirdir. 05 üçün: `confirm_order`, `complete_order`, `cancel_order` yalnız server açarı ilə çağırılır və icraçını içəridə yoxlayır; bonus məntiqi onları `create or replace` ilə genişləndirsin. `orders` üzərində birbaşa UPDATE server açarı üçün də bağlıdır. Açıq qalan: yeni sifariş barədə menecerə bildiriş getmir; müştəri siyahısında yalnız qeydiyyatlılar var, qeydiyyatsız sifarişçi sifarişin özündə görünür.
 
 ## Hər tapşırıqda
 

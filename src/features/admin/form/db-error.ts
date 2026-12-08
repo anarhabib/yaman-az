@@ -5,6 +5,8 @@ const messages: Record<string, string> = {
   '23503': adminText.errors.linked,
   '23514': adminText.errors.constraint,
   '42501': adminText.errors.forbidden,
+  YM003: adminText.errors.orderChanged,
+  YM004: adminText.errors.rateRequired,
 };
 
 export function describeDbError(error: { code?: string; message: string }) {

@@ -38,7 +38,7 @@ export async function removeOrders(column: string, value: string) {
   );
 }
 
-async function insertDeparture(tourId: string) {
+async function insertDeparture(tourId: string, currency: string) {
   const nextYear = new Date().getFullYear() + 1;
   const departure = await database
     .from('tour_departures')
@@ -47,7 +47,7 @@ async function insertDeparture(tourId: string) {
       start_date: `${nextYear}-06-10`,
       end_date: `${nextYear}-06-15`,
       price: 450,
-      currency: 'AZN',
+      currency,
     })
     .select('id')
     .single();
@@ -56,7 +56,7 @@ async function insertDeparture(tourId: string) {
 }
 
 // A published tour of its own, so that no other test depends on it.
-export async function createBookableTour(slug: string) {
+export async function createBookableTour(slug: string, currency = 'AZN') {
   const tour = await database
     .from('tours')
     .insert({
@@ -75,7 +75,7 @@ export async function createBookableTour(slug: string) {
     'insert title',
   );
 
-  return { tourId, departureId: await insertDeparture(tourId) };
+  return { tourId, departureId: await insertDeparture(tourId, currency) };
 }
 
 export function sendOrder(departureId: string, key: string, name: string) {
