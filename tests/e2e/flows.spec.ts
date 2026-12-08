@@ -42,12 +42,15 @@ test('gallery opens and closes', async ({ page }) => {
 });
 
 test('language switch keeps the page', async ({ page, isMobile }) => {
-  await page.goto('/info');
+  await page.goto('/info?from=test');
+  // Gone after a reload, so it proves the switch happened in place.
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
   if (isMobile) await page.getByRole('button', { name: 'Menyu' }).click();
   await page.locator('a[hreflang="ru"]:visible').click();
 
-  await expect(page).toHaveURL(/\/ru\/info$/);
+  await expect(page).toHaveURL(/\/ru\/info\?from=test$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true);
 });
 
 test('region tabs filter the catalogue', async ({ page }) => {
