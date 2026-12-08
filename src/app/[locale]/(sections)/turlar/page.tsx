@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { PageHero } from '@/components/common/page-hero';
 import { RegionTabs } from '@/features/tours/components/region-tabs';
 import { SearchForm } from '@/features/tours/components/search-form';
 import { TourGrid } from '@/features/tours/components/tour-grid';
@@ -22,14 +23,16 @@ export default async function ToursPage({
       : translate('empty');
 
   return (
-    <div className="wrap pt-8">
-      <h1 className="mb-5 text-4xl">{translate('title')}</h1>
-      <RegionTabs active={filters.region} />
-      <SearchForm filters={filters} countries={getCountryCodes(allTours)} />
-      <h2 className="text-muted my-5 font-sans text-lg font-normal">
-        {status}
-      </h2>
-      <TourGrid tours={tours} rates={rates} />
-    </div>
+    <>
+      <PageHero title={translate('title')} image="/photos/cappadocia.jpg" />
+      <div className="wrap mt-6">
+        <RegionTabs active={filters.region} />
+        <SearchForm filters={filters} countries={getCountryCodes(allTours)} />
+        <h2 className="text-muted-foreground my-6 text-lg font-normal">
+          {status}
+        </h2>
+        <TourGrid tours={tours} rates={rates} />
+      </div>
+    </>
   );
 }

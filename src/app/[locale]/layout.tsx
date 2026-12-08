@@ -27,7 +27,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={fontClasses}>
+    <html lang={locale} className={fontClasses} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider>
           <SiteHeader />

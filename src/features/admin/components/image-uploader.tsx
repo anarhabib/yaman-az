@@ -1,5 +1,7 @@
 'use client';
 
+import { Input } from '@/components/ui/input';
+
 import { ImagePreview } from './image-preview';
 import { useImageUpload } from './use-image-upload';
 
@@ -13,7 +15,7 @@ export function ImageUploader({ initial, isSingle = false }: UploaderProps) {
       data-uploading={images.isUploading}
       className="flex flex-col gap-3"
     >
-      <legend className="mb-2 text-xl font-bold">Şəkillər</legend>
+      <legend className="mb-2 text-xl font-semibold">Şəkillər</legend>
       <ul className="flex flex-wrap gap-3">
         {images.paths.map((path) => (
           <li key={path}>
@@ -21,7 +23,7 @@ export function ImageUploader({ initial, isSingle = false }: UploaderProps) {
           </li>
         ))}
       </ul>
-      <input
+      <Input
         type="file"
         aria-label="Şəkil yüklə"
         accept="image/jpeg,image/png,image/webp"

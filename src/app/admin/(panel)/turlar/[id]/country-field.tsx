@@ -1,4 +1,8 @@
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
 import { getCountryName } from '@/utils/country-name';
 
 type CountryFieldProps = { value?: string; countries: { code: string }[] };
@@ -6,13 +10,13 @@ type CountryFieldProps = { value?: string; countries: { code: string }[] };
 export function CountryField({ value, countries }: CountryFieldProps) {
   return (
     <Labelled label="Ölkə">
-      <select name="countryCode" defaultValue={value ?? 'AZ'} className="field">
+      <NativeSelect name="countryCode" defaultValue={value ?? 'AZ'}>
         {countries.map(({ code }) => (
-          <option key={code} value={code}>
+          <NativeSelectOption key={code} value={code}>
             {getCountryName(code, 'az')}
-          </option>
+          </NativeSelectOption>
         ))}
-      </select>
+      </NativeSelect>
     </Labelled>
   );
 }

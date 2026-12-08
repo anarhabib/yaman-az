@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 import { assertOk } from '../../../scripts/admin-client.mjs';
+import { confirmDelete } from './confirm-delete';
 import { database } from './test-users';
 
 async function fillDeparture(page: Page) {
@@ -12,6 +13,16 @@ async function fillDeparture(page: Page) {
   await page.getByLabel('Qiymət', { exact: true }).fill('450');
 }
 
+// Fills the title, then closes the panel again before saving.
+async function fillRussianTitle(page: Page, title: string) {
+  const toggle = page.getByRole('button', { name: 'Rusca' });
+
+  await toggle.click();
+  await page.locator('[name="title.ru"]').fill(title);
+  await toggle.click();
+  await expect(page.locator('[name="title.ru"]')).toBeHidden();
+}
+
 // A "world" country, so the other tests' region counts stay the same.
 export async function createTour(page: Page, title: string) {
   await page.goto('/admin/turlar/yeni');
@@ -19,6 +30,7 @@ export async function createTour(page: Page, title: string) {
   await page.getByLabel('Otelin adı').fill('Test Hotel');
   await page.getByLabel('Status').selectOption('published');
   await page.getByLabel('Başlıq', { exact: true }).first().fill(title);
+  await fillRussianTitle(page, `${title} ru`);
   await fillDeparture(page);
   await page.getByLabel('Şəkil yüklə').setInputFiles('public/photos/rome.jpg');
   await expect(page.getByRole('button', { name: 'Çıxar' })).toBeVisible();
@@ -50,9 +62,9 @@ export async function renameTour(page: Page, from: string, to: string) {
 export async function deleteTour(page: Page, title: string) {
   await page.goto('/admin/turlar');
   await page.getByRole('link', { name: title }).click();
-  page.once('dialog', (dialog) => dialog.accept());
   // Departure rows have their own "Sil"; the tour's button comes last.
   await page.getByRole('button', { name: 'Sil' }).last().click();
+  await confirmDelete(page);
   await expect(page).toHaveURL(/\/admin\/turlar$/);
 }
 

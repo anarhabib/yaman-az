@@ -7,7 +7,7 @@ export default async function PanelLayout({ children }: LayoutProps<'/admin'>) {
   return (
     <>
       <AdminNav isAdmin={role === 'admin'} />
-      <main className="wrap max-w-4xl py-8">{children}</main>
+      <main className="wrap max-w-5xl py-6">{children}</main>
     </>
   );
 }

@@ -12,7 +12,10 @@ export function FooterContacts() {
     <ul>
       {links.map((link) => (
         <li key={link.href}>
-          <a href={link.href} className="text-link">
+          <a
+            href={link.href}
+            className="hover:text-primary inline-flex min-h-11 items-center"
+          >
             {link.label}
           </a>
         </li>

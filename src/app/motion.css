@@ -1,0 +1,97 @@
+/*
+ * All motion tokens and page transitions. "Texts reveal" and "error state
+ * shake" are adapted from transitions.dev. Use with motion-safe:.
+ */
+@theme {
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 600ms var(--ease-smooth-out) both;
+  --animate-shake: shake 280ms ease-in-out;
+  /* Waits a moment, so a fast load never flashes the loader. */
+  --animate-appear: appear 300ms ease-out 120ms both;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      filter: blur(3px);
+      translate: 0 14px;
+    }
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      translate: -6px 0;
+    }
+
+    40%,
+    80% {
+      translate: 6px 0;
+    }
+  }
+}
+
+/* Between two pages: the old one leaves fast, the new one rises. */
+::view-transition-old(.page-out) {
+  animation: 120ms ease-in both page-out;
+}
+
+::view-transition-new(.page-in) {
+  animation: 280ms var(--ease-smooth-out) both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* Clicks go through to the page while something is animating. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* The navbar stays put above the moving content. */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Full page loads, such as a language switch, cross-fade too. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

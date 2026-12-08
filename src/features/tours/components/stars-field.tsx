@@ -1,20 +1,26 @@
 import { useTranslations } from 'next-intl';
 
-import { Labelled } from '@/components/ui/labelled';
+import { Labelled } from '@/components/common/labelled';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
 
 export function StarsField({ value }: { value?: number }) {
   const translate = useTranslations('search');
 
   return (
     <Labelled label={translate('stars')}>
-      <select name="stars" defaultValue={value} className="field">
-        <option value="">{translate('anyStars')}</option>
+      <NativeSelect name="stars" defaultValue={value}>
+        <NativeSelectOption value="">
+          {translate('anyStars')}
+        </NativeSelectOption>
         {[3, 4, 5].map((stars) => (
-          <option key={stars} value={stars}>
+          <NativeSelectOption key={stars} value={stars}>
             {stars}★
-          </option>
+          </NativeSelectOption>
         ))}
-      </select>
+      </NativeSelect>
     </Labelled>
   );
 }

@@ -11,15 +11,21 @@
     "news": "News",
     "info": "Info",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "book": "Book now",
+    "close": "Close",
+    "loading": "Loading…"
   },
   "home": {
-    "title": "Tours from Baku",
+    "title": "From Baku to mountains, sea and beyond.",
     "lead": "Tours in Azerbaijan, Turkey and abroad. Pick a date and we will settle the rest on WhatsApp.",
     "featured": "Featured tours",
     "allTours": "All tours",
     "news": "News",
-    "allNews": "All news"
+    "allNews": "All news",
+    "explore": "Explore tours",
+    "statsLabel": "{count, plural, one {open tour} other {open tours}}",
+    "statsText": "{countries, plural, one {# country} other {# countries}}. Questions? Message us on WhatsApp."
   },
   "search": {
     "title": "Find a tour",

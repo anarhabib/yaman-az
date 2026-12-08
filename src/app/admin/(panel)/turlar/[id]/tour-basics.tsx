@@ -1,3 +1,5 @@
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { StatusField, TextField } from '@/features/admin/components/inputs';
 
 import { CountryField } from './country-field';
@@ -15,15 +17,14 @@ export function TourBasics({ tour, countries }: TourFormData) {
       />
       <HotelFields name={tour?.hotel_name} stars={tour?.hotel_stars} />
       <StatusField value={tour?.status} />
-      <label className="flex min-h-12 items-center gap-2 self-end font-semibold">
-        <input
-          type="checkbox"
+      <Label className="min-h-11 gap-3 self-end">
+        <Checkbox
           name="isFeatured"
           defaultChecked={tour?.is_featured}
-          className="size-5"
+          className="bg-card size-5"
         />
         Ana səhifədə seçilmiş tur
-      </label>
+      </Label>
     </div>
   );
 }

@@ -1,34 +1,30 @@
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/i18n/navigation';
-
 import { FooterContacts } from './footer-contacts';
-import { navItems } from './nav-items';
+import { FooterNav } from './footer-nav';
 import { PhotoCredits } from './photo-credits';
 
 export function SiteFooter() {
-  const translate = useTranslations();
+  const translate = useTranslations('contact');
 
   return (
-    <footer className="border-brand bg-surface mt-16 border-t-4 py-10">
-      <div className="wrap grid gap-8 md:grid-cols-3">
-        <div>
-          <p className="font-display font-bold">Yaman Shop &amp; Travel</p>
-          <p className="text-muted">{translate('contact.addressValue')}</p>
+    <footer className="mt-20 p-2 sm:p-3">
+      <div className="bg-ink overflow-hidden rounded-3xl pt-12 text-white">
+        <div className="wrap grid gap-8 md:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <p className="text-3xl font-medium">Yaman Shop &amp; Travel</p>
+            <p className="mt-2 text-white/70">{translate('addressValue')}</p>
+          </div>
+          <FooterNav />
+          <FooterContacts />
         </div>
-        <ul>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="text-link">
-                {translate(`nav.${item.key}`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <FooterContacts />
-      </div>
-      <div className="wrap text-muted mt-8 text-base">
         <PhotoCredits />
+        <div
+          aria-hidden
+          className="mb-[-0.2em] bg-linear-to-b from-white/20 to-transparent bg-clip-text text-center text-[25vw] leading-none font-bold tracking-tighter text-transparent select-none"
+        >
+          YAMAN
+        </div>
       </div>
     </footer>
   );

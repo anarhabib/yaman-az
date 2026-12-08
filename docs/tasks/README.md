@@ -7,6 +7,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | # | Fayl | Mərhələ | Status |
 |---|---|---|---|
 | 01 | [01-b-bitirmek.md](01-b-bitirmek.md) | (b) turlar və admin: testlər və təhvil | hazır (2026-12-08) |
+| 01a | [01a-dizayn.md](01a-dizayn.md) | dizaynın yenilənməsi (shadcn/ui, animasiyalar) | hazır (2026-12-08) |
 | 02 | [02-hesablar.md](02-hesablar.md) | (c) qeydiyyat, giriş, profil | gözləyir |
 | 03 | [03-sifarisler.md](03-sifarisler.md) | (c) sifarişin bazaya yazılması | gözləyir |
 | 04 | [04-admin-sifarisler.md](04-admin-sifarisler.md) | (c) admin: sifarişlər və müştərilər | gözləyir |
@@ -20,14 +21,16 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 ## Nəticələr
 
 - **01:** 17 vahid, 18 baza və 36 brauzer testi keçir; admin paneldə tur, xəbər və info axını sınanıb. Açıq qalan: silinən və ya çıxarılan şəkillərin faylı Storage-də qalır. `db:reset`-dən dərhal sonra ilk sorğular yavaşdır, ona görə brauzer testlərində gözləmə limiti 15 saniyədir.
+- **01a:** açıq səhifələr və admin panel yeni dizayna keçib; 17 vahid, 18 baza və 36 brauzer testi keçir. Silmə təsdiqi artıq shadcn dialoqudur. Navbar sabitdir, səhifə keçidləri və yükləmə animasiyaları əlavə olunub (qaydalar `docs/DIZAYN.md`-dədir).
 
 ## Hər tapşırıqda
 
 1. `main`-i yenilə (`git pull`) və yeni branch aç. 01 istisnadır: onun branch-i artıq var.
 2. `docs/PLAN.md` faylını oxu (sxem: 5-ci bölmə, bonus qaydaları: 6-cı və 9-cu bölmələr).
-3. Yeni cədvəl = yeni miqrasiya, eyni faylda RLS, GRANT və lazımsa audit trigger-i.
-4. Yoxlama: `npm run format`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run db:test`, `npm run test:e2e`.
-5. Bu cədvəldə statusu yenilə, nəticəni qısa yaz, commit və push üçün təsdiq istə.
+3. Səhifə və ya interfeys varsa, `docs/DIZAYN.md`-yə əməl et.
+4. Yeni cədvəl = yeni miqrasiya, eyni faylda RLS, GRANT və lazımsa audit trigger-i.
+5. Yoxlama: `npm run format`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run db:test`, `npm run test:e2e`.
+6. Bu cədvəldə statusu yenilə, nəticəni qısa yaz, commit və push üçün təsdiq istə.
 
 ## Lokal mühit
 

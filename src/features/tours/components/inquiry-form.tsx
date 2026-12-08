@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import type { FormEvent } from 'react';
 
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { buildWhatsappLink } from '@/utils/whatsapp-link';
 
 import { InquiryFields } from './inquiry-fields';
@@ -26,16 +28,18 @@ export function InquiryForm({ tourTitle, dates }: InquiryFormProps) {
   }
 
   return (
-    <form
-      onSubmit={openWhatsapp}
-      className="border-line bg-surface flex flex-col gap-4 rounded-xl border p-4"
-    >
-      <h2 className="text-2xl">{translate('title')}</h2>
-      <InquiryFields dates={dates} />
-      <button type="submit" className="button-primary">
-        {translate('submit')}
-      </button>
-      <p className="text-muted text-base">{translate('note')}</p>
-    </form>
+    // Stays below the fixed navbar while the page scrolls.
+    <Card className="lg:sticky lg:top-(--header-clearance)">
+      <CardContent>
+        <form onSubmit={openWhatsapp} className="flex flex-col gap-4">
+          <h2 className="text-2xl">{translate('title')}</h2>
+          <InquiryFields dates={dates} />
+          <Button type="submit" size="lg">
+            {translate('submit')}
+          </Button>
+          <p className="text-muted-foreground text-sm">{translate('note')}</p>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

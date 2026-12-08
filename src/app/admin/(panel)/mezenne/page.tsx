@@ -14,7 +14,7 @@ export default async function RatesPage() {
   return (
     <>
       <h1 className="mb-3 text-3xl">Məzənnə</h1>
-      <p className="text-muted mb-5">
+      <p className="text-muted-foreground mb-5">
         Kataloqdakı qiymət filtri bu məzənnə ilə hesablanır.
       </p>
       <EditForm action={saveRates}>

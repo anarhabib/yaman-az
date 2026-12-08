@@ -1,21 +1,35 @@
 'use client';
 
-import type { FormEvent } from 'react';
+import { Trash2 } from 'lucide-react';
+import { useTransition } from 'react';
+
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
 
 import { type RemovableTable, removeRow } from '../actions/remove';
+import { DeleteConfirmation } from './delete-confirmation';
 
 type DeleteButtonProps = { table: RemovableTable; id: string };
 
 export function DeleteButton({ table, id }: DeleteButtonProps) {
-  function confirmFirst(event: FormEvent) {
-    if (!window.confirm('Silinsin? Bu geri qaytarılmır.')) {
-      event.preventDefault();
-    }
-  }
+  const [isPending, startTransition] = useTransition();
+  const remove = () => startTransition(() => removeRow(table, id));
 
   return (
-    <form action={removeRow.bind(null, table, id)} onSubmit={confirmFirst}>
-      <button className="button-secondary">Sil</button>
-    </form>
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive" disabled={isPending}>
+          <Trash2 />
+          Sil
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <DeleteConfirmation onConfirm={remove} />
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

@@ -42,6 +42,11 @@ test('admin creates, edits and deletes a tour', async ({ page }) => {
   await expectInCatalogue(page, title);
   await renameTour(page, title, renamed);
   await expectInCatalogue(page, renamed);
+  // Saved twice with the Russian panel closed, so its text must survive.
+  await page.goto(`/ru/turlar/${slug}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    `${title} ru`,
+  );
 
   await deleteTour(page, renamed);
   const response = await page.goto(`/turlar/${slug}`);

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: LayoutProps<'/admin'>) {
   return (
-    <html lang="az" className={fontClasses}>
+    <html lang="az" className={fontClasses} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

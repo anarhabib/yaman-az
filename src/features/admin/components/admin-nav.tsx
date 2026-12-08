@@ -1,34 +1,35 @@
 import Link from 'next/link';
 
-import { signOut } from '../actions/session';
+import { Button } from '@/components/ui/button';
 
-const links = [
-  { href: '/admin/turlar', label: 'Turlar' },
-  { href: '/admin/xeberler', label: 'Xəbərlər' },
-  { href: '/admin/info', label: 'Info' },
-  { href: '/admin/mezenne', label: 'Məzənnə' },
-];
+import { signOut } from '../actions/session';
+import { adminSections } from './admin-sections';
 
 export function AdminNav({ isAdmin }: { isAdmin: boolean }) {
-  const visible = isAdmin
-    ? [...links, { href: '/admin/audit', label: 'Jurnal' }]
-    : links;
+  const visible = adminSections.filter(
+    (section) => isAdmin || !section.adminOnly,
+  );
 
   return (
-    <header className="border-line bg-surface border-b">
-      <div className="wrap flex flex-wrap items-center gap-x-6 py-2">
-        <Link href="/admin" className="font-display font-bold">
+    <header className="sticky top-0 z-30 p-2 sm:p-3">
+      <div className="bg-ink/70 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl p-2 pl-5 text-white shadow-lg backdrop-blur-2xl backdrop-saturate-150">
+        <Link href="/admin" className="text-lg font-semibold">
           Yaman Admin
         </Link>
-        <nav className="flex flex-wrap gap-x-5">
-          {visible.map((link) => (
-            <Link key={link.href} href={link.href} className="text-link">
-              {link.label}
-            </Link>
+        <nav className="flex flex-wrap gap-1">
+          {visible.map((section) => (
+            <Button
+              key={section.href}
+              asChild
+              variant="ghost"
+              className="hover:bg-white/15 hover:text-white"
+            >
+              <Link href={section.href}>{section.label}</Link>
+            </Button>
           ))}
         </nav>
         <form action={signOut} className="ml-auto">
-          <button className="button-secondary">Çıxış</button>
+          <Button variant="secondary">Çıxış</Button>
         </form>
       </div>
     </header>
