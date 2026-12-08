@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Yaman Shop & Travel: Bakıdan turlar",
+    "description": "Azərbaycan, Türkiyə və dünya üzrə turlar. Bakı turizm agentliyi."
+  },
+  "nav": {
+    "skip": "Məzmuna keç",
+    "menu": "Menyu",
+    "home": "Ana səhifə",
+    "tours": "Turlar",
+    "news": "Xəbərlər",
+    "info": "Info",
+    "contact": "Əlaqə",
+    "language": "Dil"
+  },
+  "home": {
+    "title": "Bakıdan turlar",
+    "lead": "Azərbaycan, Türkiyə və dünya üzrə turlar. Tarixi seçin, qalanını WhatsApp-da dəqiqləşdirək.",
+    "featured": "Seçilmiş turlar",
+    "allTours": "Bütün turlar",
+    "news": "Xəbərlər",
+    "allNews": "Bütün xəbərlər"
+  },
+  "search": {
+    "title": "Tur axtarışı",
+    "region": "İstiqamət",
+    "anyRegion": "Hamısı",
+    "country": "Ölkə",
+    "anyCountry": "Bütün ölkələr",
+    "from": "Tarixdən",
+    "to": "Tarixədək",
+    "maxPrice": "Qiymət, ən çox (AZN)",
+    "stars": "Otel ulduzu",
+    "anyStars": "Fərqi yoxdur",
+    "submit": "Turları göstər",
+    "reset": "Filtri sıfırla"
+  },
+  "regions": {
+    "azerbaijan": "Azərbaycan",
+    "turkey": "Türkiyə",
+    "world": "Dünya"
+  },
+  "countries": {
+    "AZ": "Azərbaycan",
+    "TR": "Türkiyə",
+    "AE": "BƏƏ",
+    "IT": "İtaliya"
+  },
+  "tours": {
+    "title": "Tur kataloqu",
+    "found": "{count} tur tapıldı",
+    "empty": "Bu şərtlərə uyğun tur yoxdur. Filtri dəyişin və ya bizə yazın.",
+    "priceFrom": "Ən aşağı: {price}",
+    "stars": "{count} ulduzlu otel",
+    "sample": "Nümunə"
+  },
+  "tour": {
+    "dates": "Tarixlər və qiymətlər",
+    "perPerson": "1 nəfər",
+    "included": "Qiymətə daxildir",
+    "excluded": "Daxil deyil",
+    "openPhoto": "Şəkli böyüt",
+    "close": "Bağla",
+    "hotel": "Otel"
+  },
+  "form": {
+    "title": "Sifariş sorğusu",
+    "note": "Düyməni basanda hazır mesaj WhatsApp-da açılır. Göndərməzdən əvvəl yoxlaya bilərsiniz.",
+    "name": "Adınız",
+    "date": "Tarix",
+    "persons": "Nəfər sayı",
+    "submit": "WhatsApp-da göndər",
+    "message": "Salam! Adım {name}. \"{tour}\" turu ilə maraqlanıram. Tarix: {date}. Nəfər sayı: {persons}."
+  },
+  "news": {
+    "title": "Xəbərlər"
+  },
+  "info": {
+    "title": "Turist üçün məlumat",
+    "bookingQ": "Turu necə sifariş edim?",
+    "bookingA": "Tur səhifəsində tarixi seçib sorğu göndərin və ya bizə zəng edin. Menecer yer və qiyməti təsdiqləyir.",
+    "payQ": "Onlayn ödəniş var?",
+    "payA": "Hazırda yoxdur. Ödəniş qaydasını menecer izah edir.",
+    "visaQ": "Viza lazımdır?",
+    "visaA": "Ölkədən və pasportunuzdan asılıdır. Güncəl tələbləri sifarişdən əvvəl bizdən soruşun."
+  },
+  "contact": {
+    "title": "Əlaqə",
+    "phone": "Telefon",
+    "email": "E-poçt",
+    "address": "Ünvan",
+    "addressValue": "Bakı ş., Şərifzadə 16",
+    "whatsapp": "WhatsApp-da yaz",
+    "greeting": "Salam! Tur haqqında məlumat almaq istəyirəm."
+  },
+  "footer": {
+    "sampleNotice": "Saytdakı turlar və xəbərlər sınaq üçün nümunədir.",
+    "photos": "Şəkillər: Wikimedia Commons"
+  },
+  "notFound": {
+    "title": "Səhifə tapılmadı",
+    "text": "Turun vaxtı keçmiş və ya ünvan səhv ola bilər."
+  }
+}

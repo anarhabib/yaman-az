@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Yaman Shop & Travel: tours from Baku",
+    "description": "Tours in Azerbaijan, Turkey and abroad from a Baku travel agency."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "home": "Home",
+    "tours": "Tours",
+    "news": "News",
+    "info": "Info",
+    "contact": "Contact",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Tours from Baku",
+    "lead": "Tours in Azerbaijan, Turkey and abroad. Pick a date and we will settle the rest on WhatsApp.",
+    "featured": "Featured tours",
+    "allTours": "All tours",
+    "news": "News",
+    "allNews": "All news"
+  },
+  "search": {
+    "title": "Find a tour",
+    "region": "Destination",
+    "anyRegion": "All",
+    "country": "Country",
+    "anyCountry": "All countries",
+    "from": "From date",
+    "to": "To date",
+    "maxPrice": "Max price (AZN)",
+    "stars": "Hotel stars",
+    "anyStars": "Any",
+    "submit": "Show tours",
+    "reset": "Clear filters"
+  },
+  "regions": {
+    "azerbaijan": "Azerbaijan",
+    "turkey": "Turkey",
+    "world": "World"
+  },
+  "countries": {
+    "AZ": "Azerbaijan",
+    "TR": "Turkey",
+    "AE": "UAE",
+    "IT": "Italy"
+  },
+  "tours": {
+    "title": "Tour catalogue",
+    "found": "{count, plural, one {# tour} other {# tours}} found",
+    "empty": "No tours match. Change the filters or message us.",
+    "priceFrom": "from {price}",
+    "stars": "{count}-star hotel",
+    "sample": "Sample"
+  },
+  "tour": {
+    "dates": "Dates and prices",
+    "perPerson": "per person",
+    "included": "Included",
+    "excluded": "Not included",
+    "openPhoto": "Enlarge photo",
+    "close": "Close",
+    "hotel": "Hotel"
+  },
+  "form": {
+    "title": "Booking request",
+    "note": "The button opens a ready message in WhatsApp. You can check it before sending.",
+    "name": "Your name",
+    "date": "Date",
+    "persons": "Number of people",
+    "submit": "Send on WhatsApp",
+    "message": "Hello, my name is {name}. I am interested in \"{tour}\". Date: {date}. People: {persons}."
+  },
+  "news": {
+    "title": "News"
+  },
+  "info": {
+    "title": "Information for travellers",
+    "bookingQ": "How do I book a tour?",
+    "bookingA": "Choose a date on the tour page and send a request, or call us. A manager confirms availability and price.",
+    "payQ": "Can I pay online?",
+    "payA": "Not yet. A manager explains how to pay.",
+    "visaQ": "Do I need a visa?",
+    "visaA": "It depends on the country and your passport. Ask us for the current rules before booking."
+  },
+  "contact": {
+    "title": "Contact",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "addressValue": "16 Sharifzada Street, Baku",
+    "whatsapp": "Message on WhatsApp",
+    "greeting": "Hello, I would like to ask about a tour."
+  },
+  "footer": {
+    "sampleNotice": "Tours and news on this site are test samples.",
+    "photos": "Photos: Wikimedia Commons"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The tour may have passed, or the address is wrong."
+  }
+}

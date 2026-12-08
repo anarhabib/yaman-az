@@ -2,3 +2,65 @@
 
 /* Skill kits are not part of the app. */
 @source not '../../.claude';
+
+@theme {
+  /* Logo turquoise: decoration only, too light for text on white. */
+  --color-brand: #39b2ab;
+  --color-brand-ink: #0f6b66;
+  --color-brand-soft: #e8f6f5;
+  --color-accent: #d12a4f;
+  --color-accent-dark: #ab1f3f;
+  --color-ink: #1d2b2e;
+  --color-muted: #586064;
+  --color-surface: #f4f8f8;
+  --color-line: #d8e3e3;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-ink bg-white font-sans text-lg antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-brand-ink outline-2 outline-offset-2;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@utility button {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg px-5 font-semibold transition-colors active:translate-y-px;
+}
+
+@utility button-primary {
+  @apply button bg-accent hover:bg-accent-dark text-white;
+}
+
+@utility button-secondary {
+  @apply button border-brand-ink text-brand-ink hover:bg-brand-soft border;
+}
+
+@utility field {
+  @apply border-line text-ink min-h-12 w-full min-w-0 rounded-lg border bg-white px-3;
+}
+
+@utility text-link {
+  @apply text-brand-ink inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline;
+}
