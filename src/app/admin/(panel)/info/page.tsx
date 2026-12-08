@@ -1,3 +1,4 @@
+import { adminText } from '@/features/admin/admin-text';
 import { requireStaff } from '@/features/admin/auth';
 import { ContentList } from '@/features/admin/components/content-list';
 
@@ -17,5 +18,11 @@ export default async function AdminInfoPage() {
       page.slug,
   }));
 
-  return <ContentList heading="Info" basePath="/admin/info" items={items} />;
+  return (
+    <ContentList
+      heading={adminText.sections.info}
+      basePath="/admin/info"
+      items={items}
+    />
+  );
 }

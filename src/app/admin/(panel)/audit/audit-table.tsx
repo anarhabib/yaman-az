@@ -1,3 +1,4 @@
+import { adminText } from '@/features/admin/admin-text';
 import { Card } from '@/components/ui/card';
 import {
   Table,
@@ -15,10 +16,10 @@ export function AuditTable({ rows }: { rows: AuditRow[] }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Vaxt</TableHead>
-            <TableHead>Kim</TableHead>
-            <TableHead>Əməliyyat</TableHead>
-            <TableHead>Cədvəl</TableHead>
+            <TableHead>{adminText.audit.time}</TableHead>
+            <TableHead>{adminText.audit.actor}</TableHead>
+            <TableHead>{adminText.audit.action}</TableHead>
+            <TableHead>{adminText.audit.table}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

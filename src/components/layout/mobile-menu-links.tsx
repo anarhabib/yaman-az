@@ -10,7 +10,7 @@ import { navItems } from './nav-items';
 // The account page depends on who is signed in, so it is not prefetched.
 const menuItems = [
   ...navItems.map((item) => ({ ...item, prefetch: true })),
-  { href: '/kabinet', key: 'account', prefetch: null },
+  { href: '/account', key: 'account', prefetch: null },
 ];
 
 export function MobileMenuLinks() {

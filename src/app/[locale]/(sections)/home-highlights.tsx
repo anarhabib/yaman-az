@@ -19,7 +19,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
       <section className="wrap mt-20">
         <SectionHeading
           title={titles.featured}
-          href="/turlar"
+          href="/tours"
           linkLabel={titles.allTours}
         />
         <TourGrid tours={tours} rates={rates} />
@@ -27,7 +27,7 @@ export async function HomeHighlights({ titles }: { titles: Titles }) {
       <section className="wrap mt-20">
         <SectionHeading
           title={titles.news}
-          href="/xeberler"
+          href="/news"
           linkLabel={titles.allNews}
         />
         <NewsList items={news} />

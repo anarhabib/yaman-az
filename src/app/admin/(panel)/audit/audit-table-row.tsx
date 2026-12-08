@@ -1,3 +1,4 @@
+import { adminText } from '@/features/admin/admin-text';
 import { TableCell, TableRow } from '@/components/ui/table';
 
 export type AuditRow = {
@@ -19,7 +20,9 @@ export function AuditTableRow({ row }: { row: AuditRow }) {
   return (
     <TableRow>
       <TableCell>{timeFormat.format(new Date(row.created_at))}</TableCell>
-      <TableCell>{row.actor_id?.slice(0, 8) ?? 'sistem'}</TableCell>
+      <TableCell>
+        {row.actor_id?.slice(0, 8) ?? adminText.audit.system}
+      </TableCell>
       <TableCell>{row.action}</TableCell>
       <TableCell>{row.entity}</TableCell>
     </TableRow>

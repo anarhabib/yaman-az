@@ -1,3 +1,4 @@
+import { adminText } from '@/features/admin/admin-text';
 import { StatusField, TextField } from '@/features/admin/components/inputs';
 
 type InfoBasicsProps = {
@@ -7,9 +8,13 @@ type InfoBasicsProps = {
 export function InfoBasics({ page }: InfoBasicsProps) {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      <TextField label="Ünvan (slug)" name="slug" defaultValue={page?.slug} />
       <TextField
-        label="Sıra"
+        label={adminText.fields.slug}
+        name="slug"
+        defaultValue={page?.slug}
+      />
+      <TextField
+        label={adminText.info.sortOrder}
         type="number"
         name="sortOrder"
         defaultValue={page?.sort_order ?? 0}

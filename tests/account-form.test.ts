@@ -27,11 +27,11 @@ describe('account form', () => {
   });
 
   it('accepts a name without a phone', () => {
-    expect(checkProfile({ fullName: 'Əli', phone: '' })).toEqual([]);
+    expect(checkProfile({ fullName: 'Ali', phone: '' })).toEqual([]);
   });
 
   it('reports a short name and a bad phone together', () => {
-    const errors = checkProfile({ fullName: 'A', phone: 'zəng et' });
+    const errors = checkProfile({ fullName: 'A', phone: 'call me' });
 
     expect(errors).toEqual(['name', 'phone']);
   });

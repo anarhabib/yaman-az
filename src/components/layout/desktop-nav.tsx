@@ -31,7 +31,7 @@ export function DesktopNav() {
       </nav>
       <LocaleSwitcher />
       <AccountButton />
-      <ArrowLink href="/turlar" size="default">
+      <ArrowLink href="/tours" size="default">
         {translate('book')}
       </ArrowLink>
     </div>

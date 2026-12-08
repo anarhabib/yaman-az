@@ -1,5 +1,6 @@
 import { currencies } from '@/types/tour';
 
+import { adminText } from '../admin-text';
 import { readList } from './read-form';
 
 export function parseDepartures(form: FormData) {
@@ -31,6 +32,6 @@ export function checkDepartures(departures: Departure[]): string[] {
   return departures.flatMap((departure, index) =>
     isValid(departure)
       ? []
-      : [`${index + 1}-ci tarix: tarixləri və qiyməti yoxlayın.`],
+      : [adminText.errors.departure.replace('{number}', String(index + 1))],
   );
 }

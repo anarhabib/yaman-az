@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import az from '../../messages/az.json';
 import {
   createVisitor,
   register,
@@ -17,39 +18,53 @@ test.afterAll(() => removeAccount(visitor.email));
 test('register, confirm, sign in and edit the profile', async ({ page }) => {
   await register(page, visitor);
   await signInCustomer(page, visitor.email, visitor.password);
-  await expect(page.getByText('hələ təsdiqlənməyib')).toBeVisible();
+  await expect(page.getByText(az.account.errors.unconfirmed)).toBeVisible();
 
   await page.goto(await readMailLink(visitor.email, 'email'));
-  await page.getByRole('button', { name: 'E-poçtu təsdiqlə' }).click();
-  await expect(page).toHaveURL(/\/kabinet$/);
+  await page.getByRole('button', { name: az.account.actions.email }).click();
+  await expect(page).toHaveURL(/\/account$/);
 
-  await page.getByRole('button', { name: 'Çıxış' }).click();
-  await expect(page).toHaveURL(/\/giris$/);
+  await page.getByRole('button', { name: az.account.actions.signOut }).click();
+  await expect(page).toHaveURL(/\/login$/);
   await signInCustomer(page, visitor.email, visitor.password);
-  await expect(page.getByLabel('Ad və soyad')).toHaveValue(visitor.name);
+  await expect(page.getByLabel(az.account.fields.fullName)).toHaveValue(
+    visitor.name,
+  );
 
-  await page.getByLabel(/^Telefon/).fill('+994 50 123 45 67');
-  await page.getByRole('button', { name: 'Yadda saxla' }).click();
-  await expect(page.getByRole('status')).toContainText('yadda saxlandı');
+  await page.getByLabel(az.account.fields.phone).fill('+994 50 123 45 67');
+  await page.getByRole('button', { name: az.account.actions.save }).click();
+  await expect(page.getByRole('status')).toContainText(
+    az.account.notices.profileSaved,
+  );
   await page.reload();
-  await expect(page.getByLabel(/^Telefon/)).toHaveValue('+994 50 123 45 67');
+  await expect(page.getByLabel(az.account.fields.phone)).toHaveValue(
+    '+994 50 123 45 67',
+  );
 });
 
 test('a forgotten password can be replaced', async ({ page }) => {
   const password = `${visitor.password}-new`;
 
-  await page.goto('/parol-berpasi');
-  await page.getByLabel('E-poçt').fill(visitor.email);
-  await page.getByRole('button', { name: 'Link göndər' }).click();
-  await expect(page.getByRole('status')).toContainText('link göndərildi');
+  await page.goto('/forgot-password');
+  await page.getByLabel(az.account.fields.email).fill(visitor.email);
+  await page
+    .getByRole('button', { name: az.account.actions.sendReset })
+    .click();
+  await expect(page.getByRole('status')).toContainText(
+    az.account.notices.resetSent,
+  );
 
   await page.goto(await readMailLink(visitor.email, 'recovery'));
-  await page.getByRole('button', { name: 'Davam et' }).click();
-  await page.getByLabel(/^Yeni parol/).fill(password);
-  await page.getByRole('button', { name: 'Parolu yadda saxla' }).click();
-  await expect(page.getByRole('status')).toContainText('Parol yeniləndi');
+  await page.getByRole('button', { name: az.account.actions.recovery }).click();
+  await page.getByLabel(az.account.fields.newPassword).fill(password);
+  await page
+    .getByRole('button', { name: az.account.actions.savePassword })
+    .click();
+  await expect(page.getByRole('status')).toContainText(
+    az.account.notices.passwordChanged,
+  );
 
   await page.context().clearCookies();
   await signInCustomer(page, visitor.email, password);
-  await expect(page).toHaveURL(/\/kabinet$/);
+  await expect(page).toHaveURL(/\/account$/);
 });

@@ -153,6 +153,11 @@
       "resetSent": "If this address has an account, the link is on its way.",
       "passwordChanged": "Your password has been changed.",
       "profileSaved": "Your details are saved."
+    },
+    "languages": {
+      "az": "Azərbaycan dili",
+      "ru": "Русский",
+      "en": "English"
     }
   }
 }

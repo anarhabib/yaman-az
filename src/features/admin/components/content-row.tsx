@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { TableCell, TableRow } from '@/components/ui/table';
 
+import { adminText } from '../admin-text';
+
 export type ListItem = {
   id: string;
   title: string;
@@ -30,7 +32,7 @@ export function ContentRow({ basePath, item }: ContentRowProps) {
       </TableCell>
       <TableCell className="px-5 text-right">
         <Badge variant={isPublished ? 'default' : 'secondary'}>
-          {isPublished ? 'Dərc edilib' : 'Qaralama'}
+          {isPublished ? adminText.status.published : adminText.status.draft}
         </Badge>
       </TableCell>
     </TableRow>

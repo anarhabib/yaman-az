@@ -16,7 +16,7 @@ export function SearchActions() {
         variant="ghost"
         className="col-span-2 self-end sm:col-span-1"
       >
-        <Link href="/turlar">{translate('reset')}</Link>
+        <Link href="/tours">{translate('reset')}</Link>
       </Button>
     </>
   );

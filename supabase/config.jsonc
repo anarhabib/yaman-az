@@ -286,11 +286,11 @@
       // The links carry a token hash, so they also work on another device.
       "template": {
         "confirmation": {
-          "subject": "Yaman Shop & Travel: e-poçt təsdiqi",
+          "subject": "Yaman Shop & Travel",
           "content_path": "./supabase/templates/confirmation.html",
         },
         "recovery": {
-          "subject": "Yaman Shop & Travel: parolun bərpası",
+          "subject": "Yaman Shop & Travel",
           "content_path": "./supabase/templates/recovery.html",
         },
       },

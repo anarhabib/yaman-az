@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Table, TableBody } from '@/components/ui/table';
 
+import { adminText } from '../admin-text';
 import { ContentRow, type ListItem } from './content-row';
 
 type ContentListProps = {
@@ -19,9 +20,9 @@ export function ContentList({ heading, basePath, items }: ContentListProps) {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl">{heading}</h1>
         <Button asChild>
-          <Link href={`${basePath}/yeni`}>
+          <Link href={`${basePath}/new`}>
             <Plus />
-            Yeni əlavə et
+            {adminText.common.addNew}
           </Link>
         </Button>
       </div>

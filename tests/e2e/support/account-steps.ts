@@ -2,12 +2,13 @@ import { randomUUID } from 'node:crypto';
 
 import { expect, type Page } from '@playwright/test';
 
+import az from '../../../messages/az.json';
 import { assertOk } from '../../../scripts/admin-client.mjs';
 import { database } from './test-users';
 
 export function createVisitor() {
   return {
-    name: 'Test Müştəri',
+    name: 'Test Customer',
     email: `e2e-${randomUUID()}@example.com`,
     password: `Aa1!${randomUUID()}`,
   };
@@ -17,12 +18,14 @@ export async function register(
   page: Page,
   visitor: ReturnType<typeof createVisitor>,
 ) {
-  await page.goto('/qeydiyyat');
-  await page.getByLabel('Ad və soyad').fill(visitor.name);
-  await page.getByLabel('E-poçt').fill(visitor.email);
-  await page.getByLabel(/^Yeni parol/).fill(visitor.password);
-  await page.getByRole('button', { name: 'Hesab yarat' }).click();
-  await expect(page.getByRole('status')).toContainText('Təsdiq linkini');
+  await page.goto('/register');
+  await page.getByLabel(az.account.fields.fullName).fill(visitor.name);
+  await page.getByLabel(az.account.fields.email).fill(visitor.email);
+  await page.getByLabel(az.account.fields.newPassword).fill(visitor.password);
+  await page.getByRole('button', { name: az.account.actions.signUp }).click();
+  await expect(page.getByRole('status')).toContainText(
+    az.account.notices.confirmationSent,
+  );
 }
 
 export async function signInCustomer(
@@ -30,10 +33,12 @@ export async function signInCustomer(
   email: string,
   password: string,
 ) {
-  await page.goto('/giris');
-  await page.getByLabel('E-poçt').fill(email);
-  await page.getByLabel('Parol', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Daxil ol' }).click();
+  await page.goto('/login');
+  await page.getByLabel(az.account.fields.email).fill(email);
+  await page
+    .getByLabel(az.account.fields.password, { exact: true })
+    .fill(password);
+  await page.getByRole('button', { name: az.account.actions.signIn }).click();
 }
 
 export async function removeAccount(email: string) {

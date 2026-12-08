@@ -12,7 +12,7 @@ export default function NotFound() {
       image="/photos/balaken.jpg"
       lead={<p>{translate('notFound.text')}</p>}
     >
-      <ArrowLink href="/turlar">{translate('nav.tours')}</ArrowLink>
+      <ArrowLink href="/tours">{translate('nav.tours')}</ArrowLink>
     </PageHero>
   );
 }

@@ -4,7 +4,7 @@ import { requireStaff } from '@/features/admin/auth';
 
 export async function loadInfoPage(id: string) {
   const { supabase } = await requireStaff();
-  if (id === 'yeni') return null;
+  if (id === 'new') return null;
 
   const { data } = await supabase
     .from('info_pages')

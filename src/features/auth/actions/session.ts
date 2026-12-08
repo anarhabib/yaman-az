@@ -18,7 +18,7 @@ export async function signIn(
   });
   if (error) return failed(toAccountError(error));
 
-  return redirectTo('/kabinet');
+  return redirectTo('/account');
 }
 
 export async function signOut() {
@@ -26,5 +26,5 @@ export async function signOut() {
   // Only this device; the others stay signed in.
   await supabase.auth.signOut({ scope: 'local' });
 
-  await redirectTo('/giris');
+  await redirectTo('/login');
 }

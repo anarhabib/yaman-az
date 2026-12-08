@@ -153,6 +153,11 @@
       "resetSent": "Если аккаунт с этим адресом есть, ссылка отправлена.",
       "passwordChanged": "Пароль изменён.",
       "profileSaved": "Данные сохранены."
+    },
+    "languages": {
+      "az": "Azərbaycan dili",
+      "ru": "Русский",
+      "en": "English"
     }
   }
 }

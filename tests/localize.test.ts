@@ -4,7 +4,7 @@ import { localize } from '@/utils/localize';
 
 const rows = [
   { locale: 'az', title: 'Roma', list: ['Otel'] },
-  { locale: 'ru', title: 'Рим', list: [] },
+  { locale: 'ru', title: 'Rim', list: [] },
 ];
 
 describe('localize', () => {
@@ -12,7 +12,7 @@ describe('localize', () => {
     const titles = localize(rows, (row) => row.title, '');
     const lists = localize(rows, (row) => row.list, []);
 
-    expect(titles).toEqual({ az: 'Roma', ru: 'Рим', en: 'Roma' });
+    expect(titles).toEqual({ az: 'Roma', ru: 'Rim', en: 'Roma' });
     expect(lists.ru).toEqual(['Otel']);
   });
 

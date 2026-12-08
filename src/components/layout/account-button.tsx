@@ -16,7 +16,7 @@ export function AccountButton() {
       size="icon"
       className="hover:bg-white/15 hover:text-white"
     >
-      <Link href="/kabinet" aria-label={translate('account')}>
+      <Link href="/account" aria-label={translate('account')}>
         <UserRound />
         <NavPending />
       </Link>

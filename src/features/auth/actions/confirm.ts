@@ -19,5 +19,5 @@ export async function confirmLink(
   });
   if (error) return failed('link');
 
-  return redirectTo(type === 'recovery' ? '/yeni-parol' : '/kabinet');
+  return redirectTo(type === 'recovery' ? '/new-password' : '/account');
 }

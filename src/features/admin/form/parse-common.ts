@@ -1,5 +1,6 @@
 import { locales } from '@/types/tour';
 
+import { adminText } from '../admin-text';
 import { readText } from './read-form';
 import { slugify } from './slug';
 
@@ -25,8 +26,8 @@ export function parseIdentity(
   const title = translations.find((text) => text.locale === 'az')?.title ?? '';
   const slug = slugify(readText(form, 'slug') || title);
 
-  if (!title) errors.push('Azərbaycanca başlıq yazılmalıdır.');
-  if (title && !slug) errors.push('Ünvan (slug) latın hərfləri ilə olmalıdır.');
+  if (!title) errors.push(adminText.errors.titleRequired);
+  if (title && !slug) errors.push(adminText.errors.slugLatin);
 
   return {
     id: readText(form, 'id') || null,

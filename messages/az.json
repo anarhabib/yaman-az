@@ -153,6 +153,11 @@
       "resetSent": "Bu ünvanda hesab varsa, link göndərildi.",
       "passwordChanged": "Parol yeniləndi.",
       "profileSaved": "Məlumatlar yadda saxlandı."
+    },
+    "languages": {
+      "az": "Azərbaycan dili",
+      "ru": "Русский",
+      "en": "English"
     }
   }
 }

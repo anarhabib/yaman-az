@@ -1,3 +1,4 @@
+import { adminText } from '@/features/admin/admin-text';
 import { saveInfoPage } from '@/features/admin/actions/content';
 import { ArticleTexts } from '@/features/admin/components/article-texts';
 import { DeleteButton } from '@/features/admin/components/delete-button';
@@ -14,15 +15,15 @@ export default async function EditInfoPage({
   return (
     <>
       <h1 className="mb-5 text-3xl">
-        {page ? 'Sualı redaktə et' : 'Yeni sual'}
+        {page ? adminText.info.edit : adminText.info.create}
       </h1>
       <EditForm action={saveInfoPage}>
         <input type="hidden" name="id" value={page?.id ?? ''} />
         <InfoBasics page={page} />
         <ArticleTexts
           translations={page?.info_page_translations ?? []}
-          titleLabel="Sual"
-          bodyLabel="Cavab"
+          titleLabel={adminText.info.question}
+          bodyLabel={adminText.info.answer}
         />
       </EditForm>
       {page && (

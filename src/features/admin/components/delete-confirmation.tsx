@@ -9,17 +9,21 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 
+import { adminText } from '../admin-text';
+
 export function DeleteConfirmation({ onConfirm }: { onConfirm: () => void }) {
   return (
     <>
       <AlertDialogHeader>
-        <AlertDialogTitle>Silinsin?</AlertDialogTitle>
-        <AlertDialogDescription>Bu geri qaytarılmır.</AlertDialogDescription>
+        <AlertDialogTitle>{adminText.confirmDelete.title}</AlertDialogTitle>
+        <AlertDialogDescription>
+          {adminText.confirmDelete.text}
+        </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Ləğv et</AlertDialogCancel>
+        <AlertDialogCancel>{adminText.confirmDelete.cancel}</AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={onConfirm}>
-          Sil
+          {adminText.common.delete}
         </AlertDialogAction>
       </AlertDialogFooter>
     </>

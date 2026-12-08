@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 
+import { adminText } from '../admin-text';
 import { type RemovableTable, removeRow } from '../actions/remove';
 import { DeleteConfirmation } from './delete-confirmation';
 
@@ -24,7 +25,7 @@ export function DeleteButton({ table, id }: DeleteButtonProps) {
       <AlertDialogTrigger asChild>
         <Button variant="destructive" disabled={isPending}>
           <Trash2 />
-          Sil
+          {adminText.common.delete}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>

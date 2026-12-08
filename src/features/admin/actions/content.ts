@@ -5,11 +5,11 @@ import { parseTour } from '../form/parse-tour';
 import { type FormState, saveContent } from './save';
 
 export async function saveTour(_state: FormState, form: FormData) {
-  return saveContent('save_tour', parseTour(form), '/admin/turlar');
+  return saveContent('save_tour', parseTour(form), '/admin/tours');
 }
 
 export async function saveNews(_state: FormState, form: FormData) {
-  return saveContent('save_news', parseNews(form), '/admin/xeberler');
+  return saveContent('save_news', parseNews(form), '/admin/news');
 }
 
 export async function saveInfoPage(_state: FormState, form: FormData) {

@@ -11,14 +11,14 @@ export function RegionTabs({ active }: { active?: Region }) {
     <nav aria-label={translate('search.region')} className="mb-4">
       <ul className="bg-card inline-flex flex-wrap gap-1 rounded-3xl p-1">
         <li>
-          <RegionTab href="/turlar" isActive={!active}>
+          <RegionTab href="/tours" isActive={!active}>
             {translate('search.anyRegion')}
           </RegionTab>
         </li>
         {regions.map((region) => (
           <li key={region}>
             <RegionTab
-              href={`/turlar?region=${region}`}
+              href={`/tours?region=${region}`}
               isActive={region === active}
             >
               {translate(`regions.${region}`)}

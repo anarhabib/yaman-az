@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
+import { adminText } from '../admin-text';
 import { requireStaff } from '../auth';
 import { describeDbError } from '../form/db-error';
 import { readText } from '../form/read-form';
@@ -15,13 +16,13 @@ export async function saveRates(_state: FormState, form: FormData) {
     updated_at: new Date().toISOString(),
   }));
   if (rows.some((row) => !(row.rate_to_azn > 0))) {
-    return { errors: ['Məzənnə müsbət ədəd olmalıdır.'] };
+    return { errors: [adminText.rates.positive] };
   }
 
   const { error } = await supabase.from('exchange_rates').upsert(rows);
   if (error) return { errors: [describeDbError(error)] };
 
-  revalidatePath('/admin/mezenne');
+  revalidatePath('/admin/rates');
 
   return { errors: [] };
 }

@@ -21,7 +21,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
         </p>
         <h3 className="mt-1 text-xl">
           <IntentLink
-            href={`/xeberler/${item.slug}`}
+            href={`/news/${item.slug}`}
             className="after:absolute after:inset-0"
           >
             {item.title[locale]}

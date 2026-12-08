@@ -10,6 +10,7 @@ import { LoaderCircle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
+import { adminText } from '../admin-text';
 import type { FormState } from '../actions/save';
 import { FormErrors } from './form-errors';
 
@@ -38,7 +39,9 @@ export function EditForm({ action, submitLabel, children }: EditFormProps) {
       <FormErrors errors={state.errors} />
       <Button disabled={isPending} size="lg" className="self-start">
         {isPending && <LoaderCircle className="motion-safe:animate-spin" />}
-        {isPending ? 'Gözləyin…' : (submitLabel ?? 'Yadda saxla')}
+        {isPending
+          ? adminText.common.wait
+          : (submitLabel ?? adminText.common.save)}
       </Button>
     </form>
   );

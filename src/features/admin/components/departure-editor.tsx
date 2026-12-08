@@ -5,6 +5,7 @@ import { ViewTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 
+import { adminText } from '../admin-text';
 import { DepartureRow, type DepartureValue } from './departure-row';
 import { useDepartureRows } from './use-departure-rows';
 
@@ -14,7 +15,7 @@ export function DepartureEditor({ initial }: { initial: DepartureValue[] }) {
   return (
     <fieldset className="flex flex-col gap-3">
       <legend className="mb-2 text-xl font-semibold">
-        Tarixlər və qiymətlər
+        {adminText.departures.title}
       </legend>
       {rows.map((row) => (
         <ViewTransition key={row.key}>
@@ -30,7 +31,7 @@ export function DepartureEditor({ initial }: { initial: DepartureValue[] }) {
         className="self-start"
       >
         <Plus />
-        Tarix əlavə et
+        {adminText.departures.add}
       </Button>
     </fieldset>
   );

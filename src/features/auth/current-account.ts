@@ -19,10 +19,10 @@ export async function redirectTo(href: string) {
 
 // Called by every account page and action. RLS is the final check behind it.
 export async function requireAccount() {
-  return (await getAccount()) ?? redirectTo('/giris');
+  return (await getAccount()) ?? redirectTo('/login');
 }
 
 // For the sign-in and sign-up pages.
 export async function requireVisitor() {
-  if (await getAccount()) await redirectTo('/kabinet');
+  if (await getAccount()) await redirectTo('/account');
 }

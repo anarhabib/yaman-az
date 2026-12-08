@@ -8,7 +8,7 @@ export function TourCardTitle({ slug, title }: TourCardTitleProps) {
   return (
     <h3 className="text-xl">
       <IntentLink
-        href={`/turlar/${slug}`}
+        href={`/tours/${slug}`}
         className="after:absolute after:inset-0"
       >
         {title}
