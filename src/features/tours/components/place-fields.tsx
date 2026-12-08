@@ -1,15 +1,17 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { Labelled } from '@/components/ui/labelled';
 
+import { regions } from '@/types/tour';
+import { getCountryName } from '@/utils/country-name';
+
 import type { TourFilters } from '../filters';
 
-const regions = ['azerbaijan', 'turkey', 'world'] as const;
+type PlaceFieldsProps = { filters: TourFilters; countries: string[] };
 
-const countries = ['AZ', 'TR', 'AE', 'IT'] as const;
-
-export function PlaceFields({ filters }: { filters: TourFilters }) {
+export function PlaceFields({ filters, countries }: PlaceFieldsProps) {
   const translate = useTranslations();
+  const locale = useLocale();
 
   return (
     <>
@@ -28,7 +30,7 @@ export function PlaceFields({ filters }: { filters: TourFilters }) {
           <option value="">{translate('search.anyCountry')}</option>
           {countries.map((country) => (
             <option key={country} value={country}>
-              {translate(`countries.${country}`)}
+              {getCountryName(country, locale)}
             </option>
           ))}
         </select>

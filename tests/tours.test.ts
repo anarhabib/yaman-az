@@ -41,7 +41,11 @@ describe('tour filters', () => {
       departure('2027-06-01', 100),
     ]);
 
-    const result = filterTours([tour], { to: '2027-03-01', maxPrice: 500 });
+    const result = filterTours(
+      [tour],
+      { to: '2027-03-01', maxPrice: 500 },
+      { AZN: 1, USD: 1.7, EUR: 1.95 },
+    );
 
     expect(result).toEqual([]);
   });

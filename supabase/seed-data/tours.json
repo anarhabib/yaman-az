@@ -1,0 +1,471 @@
+[
+  {
+    "slug": "seki-hefte-sonu",
+    "country_code": "AZ",
+    "hotel_name": "Nümunə Karvan Hotel",
+    "hotel_stars": 4,
+    "status": "published",
+    "is_featured": true,
+    "images": ["sheki.jpg", "sheki-yard.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Şəkidə həftə sonu",
+        "summary": "Karvansara, Xan sarayı və köhnə şəhər, 2 gecə.",
+        "included": [
+          "Bakıdan nəqliyyat",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Bələdçi"
+        ],
+        "excluded": ["Nahar və şam yeməyi", "Muzey biletləri", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Выходные в Шеки",
+        "summary": "Караван-сарай, ханский дворец и старый город, 2 ночи.",
+        "included": [
+          "Транспорт из Баку",
+          "Проживание в отеле",
+          "Завтрак",
+          "Гид"
+        ],
+        "excluded": ["Обед и ужин", "Билеты в музеи", "Личные расходы"]
+      },
+      {
+        "locale": "en",
+        "title": "A weekend in Sheki",
+        "summary": "The caravanserai, the Khan’s palace and the old town, 2 nights.",
+        "included": ["Transport from Baku", "Hotel stay", "Breakfast", "Guide"],
+        "excluded": ["Lunch and dinner", "Museum tickets", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-03-19",
+        "end_date": "2027-03-21",
+        "price": 220,
+        "currency": "AZN"
+      },
+      {
+        "start_date": "2027-04-16",
+        "end_date": "2027-04-18",
+        "price": 240,
+        "currency": "AZN"
+      }
+    ]
+  },
+  {
+    "slug": "sahdag-qis",
+    "country_code": "AZ",
+    "hotel_name": "Nümunə Dağ Resort",
+    "hotel_stars": 5,
+    "status": "published",
+    "is_featured": true,
+    "images": ["shahdag.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Şahdağda qış istirahəti",
+        "summary": "Dağ kurortunda 3 gecə, xizək yamacları yaxınlıqda.",
+        "included": [
+          "Bakıdan nəqliyyat",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Bələdçi"
+        ],
+        "excluded": ["Nahar və şam yeməyi", "Muzey biletləri", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Зимний отдых в Шахдаге",
+        "summary": "3 ночи на горном курорте рядом с лыжными склонами.",
+        "included": [
+          "Транспорт из Баку",
+          "Проживание в отеле",
+          "Завтрак",
+          "Гид"
+        ],
+        "excluded": ["Обед и ужин", "Билеты в музеи", "Личные расходы"]
+      },
+      {
+        "locale": "en",
+        "title": "Winter break in Shahdag",
+        "summary": "3 nights at a mountain resort close to the ski slopes.",
+        "included": ["Transport from Baku", "Hotel stay", "Breakfast", "Guide"],
+        "excluded": ["Lunch and dinner", "Museum tickets", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-01-15",
+        "end_date": "2027-01-18",
+        "price": 390,
+        "currency": "AZN"
+      },
+      {
+        "start_date": "2027-02-12",
+        "end_date": "2027-02-15",
+        "price": 420,
+        "currency": "AZN"
+      }
+    ]
+  },
+  {
+    "slug": "baki-seheri-turu",
+    "country_code": "AZ",
+    "hotel_name": "Nümunə Sahil Hotel",
+    "hotel_stars": 3,
+    "status": "published",
+    "is_featured": false,
+    "images": ["baku-bay.jpg", "baku.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Bakı şəhər turu",
+        "summary": "İçərişəhər, bulvar və Dağüstü park, 1 gecə.",
+        "included": [
+          "Bakıdan nəqliyyat",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Bələdçi"
+        ],
+        "excluded": ["Nahar və şam yeməyi", "Muzey biletləri", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Обзорный тур по Баку",
+        "summary": "Ичеришехер, бульвар и Нагорный парк, 1 ночь.",
+        "included": [
+          "Транспорт из Баку",
+          "Проживание в отеле",
+          "Завтрак",
+          "Гид"
+        ],
+        "excluded": ["Обед и ужин", "Билеты в музеи", "Личные расходы"]
+      },
+      {
+        "locale": "en",
+        "title": "Baku city tour",
+        "summary": "The Old City, the boulevard and Highland Park, 1 night.",
+        "included": ["Transport from Baku", "Hotel stay", "Breakfast", "Guide"],
+        "excluded": ["Lunch and dinner", "Museum tickets", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-05-01",
+        "end_date": "2027-05-02",
+        "price": 120,
+        "currency": "AZN"
+      }
+    ]
+  },
+  {
+    "slug": "istanbul-4-gece",
+    "country_code": "TR",
+    "hotel_name": "Nümunə Boğaz Hotel",
+    "hotel_stars": 4,
+    "status": "published",
+    "is_featured": true,
+    "images": ["istanbul.jpg", "istanbul-tower.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "İstanbul, 4 gecə",
+        "summary": "Boğaz gəzintisi və tarixi yarımada.",
+        "included": [
+          "Gediş-gəliş aviabilet",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Transfer"
+        ],
+        "excluded": ["Viza rüsumu", "Səyahət sığortası", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Стамбул, 4 ночи",
+        "summary": "Прогулка по Босфору и исторический полуостров.",
+        "included": [
+          "Авиабилеты туда и обратно",
+          "Проживание в отеле",
+          "Завтрак",
+          "Трансфер"
+        ],
+        "excluded": [
+          "Визовый сбор",
+          "Туристическая страховка",
+          "Личные расходы"
+        ]
+      },
+      {
+        "locale": "en",
+        "title": "Istanbul, 4 nights",
+        "summary": "A Bosphorus cruise and the historic peninsula.",
+        "included": [
+          "Return flights",
+          "Hotel stay",
+          "Breakfast",
+          "Airport transfers"
+        ],
+        "excluded": ["Visa fee", "Travel insurance", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2026-10-10",
+        "end_date": "2026-10-14",
+        "price": 520,
+        "currency": "USD"
+      },
+      {
+        "start_date": "2027-03-05",
+        "end_date": "2027-03-09",
+        "price": 560,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "slug": "antalya-yay",
+    "country_code": "TR",
+    "hotel_name": "Nümunə Lara Resort",
+    "hotel_stars": 5,
+    "status": "published",
+    "is_featured": true,
+    "images": ["antalya.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Antalyada yay tətili",
+        "summary": "Dəniz kənarında 7 gecə.",
+        "included": [
+          "Gediş-gəliş aviabilet",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Transfer"
+        ],
+        "excluded": ["Viza rüsumu", "Səyahət sığortası", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Летний отдых в Анталье",
+        "summary": "7 ночей у моря.",
+        "included": [
+          "Авиабилеты туда и обратно",
+          "Проживание в отеле",
+          "Завтрак",
+          "Трансфер"
+        ],
+        "excluded": [
+          "Визовый сбор",
+          "Туристическая страховка",
+          "Личные расходы"
+        ]
+      },
+      {
+        "locale": "en",
+        "title": "Summer in Antalya",
+        "summary": "7 nights by the sea.",
+        "included": [
+          "Return flights",
+          "Hotel stay",
+          "Breakfast",
+          "Airport transfers"
+        ],
+        "excluded": ["Visa fee", "Travel insurance", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-06-12",
+        "end_date": "2027-06-19",
+        "price": 890,
+        "currency": "USD"
+      },
+      {
+        "start_date": "2027-07-10",
+        "end_date": "2027-07-17",
+        "price": 990,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "slug": "kappadokiya",
+    "country_code": "TR",
+    "hotel_name": "Nümunə Qaya Hotel",
+    "hotel_stars": 4,
+    "status": "published",
+    "is_featured": false,
+    "images": ["cappadocia.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Kappadokiya",
+        "summary": "Qaya evləri və hava şarları mənzərəsi, 3 gecə.",
+        "included": [
+          "Gediş-gəliş aviabilet",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Transfer"
+        ],
+        "excluded": ["Viza rüsumu", "Səyahət sığortası", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Каппадокия",
+        "summary": "Пещерные дома и воздушные шары, 3 ночи.",
+        "included": [
+          "Авиабилеты туда и обратно",
+          "Проживание в отеле",
+          "Завтрак",
+          "Трансфер"
+        ],
+        "excluded": [
+          "Визовый сбор",
+          "Туристическая страховка",
+          "Личные расходы"
+        ]
+      },
+      {
+        "locale": "en",
+        "title": "Cappadocia",
+        "summary": "Cave houses and hot air balloons, 3 nights.",
+        "included": [
+          "Return flights",
+          "Hotel stay",
+          "Breakfast",
+          "Airport transfers"
+        ],
+        "excluded": ["Visa fee", "Travel insurance", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-04-23",
+        "end_date": "2027-04-26",
+        "price": 480,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "slug": "dubay",
+    "country_code": "AE",
+    "hotel_name": "Nümunə Marina Hotel",
+    "hotel_stars": 4,
+    "status": "published",
+    "is_featured": true,
+    "images": ["dubai.jpg", "dubai-night.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Dubay, 5 gecə",
+        "summary": "Marina, çimərlik və səhra gəzintisi.",
+        "included": [
+          "Gediş-gəliş aviabilet",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Transfer"
+        ],
+        "excluded": ["Viza rüsumu", "Səyahət sığortası", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Дубай, 5 ночей",
+        "summary": "Марина, пляж и прогулка по пустыне.",
+        "included": [
+          "Авиабилеты туда и обратно",
+          "Проживание в отеле",
+          "Завтрак",
+          "Трансфер"
+        ],
+        "excluded": [
+          "Визовый сбор",
+          "Туристическая страховка",
+          "Личные расходы"
+        ]
+      },
+      {
+        "locale": "en",
+        "title": "Dubai, 5 nights",
+        "summary": "The marina, the beach and a desert trip.",
+        "included": [
+          "Return flights",
+          "Hotel stay",
+          "Breakfast",
+          "Airport transfers"
+        ],
+        "excluded": ["Visa fee", "Travel insurance", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-02-20",
+        "end_date": "2027-02-25",
+        "price": 780,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "slug": "roma",
+    "country_code": "IT",
+    "hotel_name": "Nümunə Roma Hotel",
+    "hotel_stars": 3,
+    "status": "published",
+    "is_featured": true,
+    "images": ["rome.jpg", "rome-forum.jpg"],
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Roma, 4 gecə",
+        "summary": "Kolizey, Forum və köhnə küçələr.",
+        "included": [
+          "Gediş-gəliş aviabilet",
+          "Oteldə yerləşmə",
+          "Səhər yeməyi",
+          "Transfer"
+        ],
+        "excluded": ["Viza rüsumu", "Səyahət sığortası", "Şəxsi xərclər"]
+      },
+      {
+        "locale": "ru",
+        "title": "Рим, 4 ночи",
+        "summary": "Колизей, Форум и старые улицы.",
+        "included": [
+          "Авиабилеты туда и обратно",
+          "Проживание в отеле",
+          "Завтрак",
+          "Трансфер"
+        ],
+        "excluded": [
+          "Визовый сбор",
+          "Туристическая страховка",
+          "Личные расходы"
+        ]
+      },
+      {
+        "locale": "en",
+        "title": "Rome, 4 nights",
+        "summary": "The Colosseum, the Forum and the old streets.",
+        "included": [
+          "Return flights",
+          "Hotel stay",
+          "Breakfast",
+          "Airport transfers"
+        ],
+        "excluded": ["Visa fee", "Travel insurance", "Personal expenses"]
+      }
+    ],
+    "departures": [
+      {
+        "start_date": "2027-05-14",
+        "end_date": "2027-05-18",
+        "price": 690,
+        "currency": "EUR"
+      }
+    ]
+  }
+]

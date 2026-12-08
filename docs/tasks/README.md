@@ -1,0 +1,40 @@
+# Tapşırıqlar
+
+Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
+
+> `docs/tasks/01-b-bitirmek.md` tapşırığını et
+
+| # | Fayl | Mərhələ | Status |
+|---|---|---|---|
+| 01 | [01-b-bitirmek.md](01-b-bitirmek.md) | (b) turlar və admin: testlər və təhvil | hazır (2026-12-08) |
+| 02 | [02-hesablar.md](02-hesablar.md) | (c) qeydiyyat, giriş, profil | gözləyir |
+| 03 | [03-sifarisler.md](03-sifarisler.md) | (c) sifarişin bazaya yazılması | gözləyir |
+| 04 | [04-admin-sifarisler.md](04-admin-sifarisler.md) | (c) admin: sifarişlər və müştərilər | gözləyir |
+| 05 | [05-bonus-nuvesi.md](05-bonus-nuvesi.md) | (d) bonus jurnalı və funksiyaları | gözləyir |
+| 06 | [06-bonus-interfeys.md](06-bonus-interfeys.md) | (d) kabinetdə və admin paneldə bonus | gözləyir |
+| 07 | [07-terefdas-paneli.md](07-terefdas-paneli.md) | (d) tərəfdaş paneli və hesabat | gözləyir |
+| 08 | [08-yayim.md](08-yayim.md) | canlıya çıxarmaq | gözləyir |
+
+Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
+
+## Nəticələr
+
+- **01:** 17 vahid, 18 baza və 36 brauzer testi keçir; admin paneldə tur, xəbər və info axını sınanıb. Açıq qalan: silinən və ya çıxarılan şəkillərin faylı Storage-də qalır. `db:reset`-dən dərhal sonra ilk sorğular yavaşdır, ona görə brauzer testlərində gözləmə limiti 15 saniyədir.
+
+## Hər tapşırıqda
+
+1. `main`-i yenilə (`git pull`) və yeni branch aç. 01 istisnadır: onun branch-i artıq var.
+2. `docs/PLAN.md` faylını oxu (sxem: 5-ci bölmə, bonus qaydaları: 6-cı və 9-cu bölmələr).
+3. Yeni cədvəl = yeni miqrasiya, eyni faylda RLS, GRANT və lazımsa audit trigger-i.
+4. Yoxlama: `npm run format`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run db:test`, `npm run test:e2e`.
+5. Bu cədvəldə statusu yenilə, nəticəni qısa yaz, commit və push üçün təsdiq istə.
+
+## Lokal mühit
+
+- Docker Desktop açıq olmalıdır. `npm run db:start`, sonra `npm run db:reset` (miqrasiyalar və nümunə məlumat).
+- Portlar 563xx-dir (API 56321, baza 56322, Studio 56323). 543xx və 553xx portlarında sifarişçinin başqa layihələri (`mizan-*`) işləyir: **onlara toxunma**.
+- `.env` yoxdursa: `.env.example`-ı köçür, dəyərləri `npx supabase status -o env` verir.
+- İlk admin: `$env:NEW_USER_PASSWORD='...'; npm run user:create -- ad@example.com admin`
+- Tipləri yeniləmək: `npm run db:types`.
+- `next start` serverini arxa fonda açsan, portdakı prosesi PID ilə dayandır (`netstat -ano`), tək tapşırığı dayandırmaq kifayət etmir.
+- `npm test` xüsusi skriptlə işləyir (`scripts/run-tests.mjs`): Windows-da kiçik `c:` hərfi Vitest-i pozurdu.

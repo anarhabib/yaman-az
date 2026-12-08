@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "yaz-turlari",
+    "image_path": "istanbul-tower.jpg",
+    "published_at": "2026-12-05",
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Yaz turları üçün qeydiyyat açıldı",
+        "body": "Bu, saytın yoxlanması üçün nümunə xəbərdir. Real xəbərlər admin paneldən əlavə olunacaq."
+      },
+      {
+        "locale": "ru",
+        "title": "Открыта запись на весенние туры",
+        "body": "Это пример новости для проверки сайта. Настоящие новости будут добавлены из админ-панели."
+      },
+      {
+        "locale": "en",
+        "title": "Spring tour bookings are open",
+        "body": "This is a sample article for testing the site. Real news will be added from the admin panel."
+      }
+    ]
+  },
+  {
+    "slug": "qis-istirahet",
+    "image_path": "dubai-night.jpg",
+    "published_at": "2026-11-28",
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Qış istirahəti üçün tarixlər",
+        "body": "Nümunə mətn. Şahdağ turunun tarixləri tur səhifəsində göstərilir."
+      },
+      {
+        "locale": "ru",
+        "title": "Даты зимнего отдыха",
+        "body": "Пример текста. Даты тура в Шахдаг указаны на странице тура."
+      },
+      {
+        "locale": "en",
+        "title": "Winter break dates",
+        "body": "Sample text. Shahdag dates are listed on the tour page."
+      }
+    ]
+  },
+  {
+    "slug": "yay-movsumu",
+    "image_path": "rome-forum.jpg",
+    "published_at": "2026-11-15",
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Yay mövsümü: Antalya",
+        "body": "Nümunə mətn. Erkən müraciət etmək üçün WhatsApp-da yazın."
+      },
+      {
+        "locale": "ru",
+        "title": "Летний сезон: Анталья",
+        "body": "Пример текста. Для раннего бронирования напишите в WhatsApp."
+      },
+      {
+        "locale": "en",
+        "title": "Summer season: Antalya",
+        "body": "Sample text. Message us on WhatsApp to ask early."
+      }
+    ]
+  }
+]

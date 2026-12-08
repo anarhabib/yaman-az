@@ -1,0 +1,20 @@
+import { StatusField, TextField } from '@/features/admin/components/inputs';
+
+type InfoBasicsProps = {
+  page: { slug: string; sort_order: number; status: string } | null;
+};
+
+export function InfoBasics({ page }: InfoBasicsProps) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      <TextField label="Ünvan (slug)" name="slug" defaultValue={page?.slug} />
+      <TextField
+        label="Sıra"
+        type="number"
+        name="sortOrder"
+        defaultValue={page?.sort_order ?? 0}
+      />
+      <StatusField value={page?.status} />
+    </div>
+  );
+}

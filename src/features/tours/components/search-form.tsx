@@ -6,7 +6,9 @@ import type { TourFilters } from '../filters';
 import { DateAndPriceFields } from './date-price-fields';
 import { PlaceFields } from './place-fields';
 
-export function SearchForm({ filters }: { filters: TourFilters }) {
+type SearchFormProps = { filters: TourFilters; countries: string[] };
+
+export function SearchForm({ filters, countries }: SearchFormProps) {
   const locale = useLocale();
   const translate = useTranslations('search');
   const action = getPathname({ href: '/turlar', locale });
@@ -19,7 +21,7 @@ export function SearchForm({ filters }: { filters: TourFilters }) {
       aria-label={translate('title')}
       className="border-line grid rounded-xl border bg-white p-4 shadow-lg grid-cols-2 gap-3 lg:grid-cols-4"
     >
-      <PlaceFields filters={filters} />
+      <PlaceFields filters={filters} countries={countries} />
       <DateAndPriceFields filters={filters} />
       <button
         type="submit"

@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "booking",
+    "sort_order": 0,
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Turu necə sifariş edim?",
+        "body": "Tur səhifəsində tarixi seçib sorğu göndərin və ya bizə zəng edin. Menecer yer və qiyməti təsdiqləyir."
+      },
+      {
+        "locale": "ru",
+        "title": "Как заказать тур?",
+        "body": "На странице тура выберите дату и отправьте заявку или позвоните нам. Менеджер подтвердит места и цену."
+      },
+      {
+        "locale": "en",
+        "title": "How do I book a tour?",
+        "body": "Choose a date on the tour page and send a request, or call us. A manager confirms availability and price."
+      }
+    ]
+  },
+  {
+    "slug": "pay",
+    "sort_order": 1,
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Onlayn ödəniş var?",
+        "body": "Hazırda yoxdur. Ödəniş qaydasını menecer izah edir."
+      },
+      {
+        "locale": "ru",
+        "title": "Можно ли оплатить онлайн?",
+        "body": "Пока нет. Порядок оплаты объяснит менеджер."
+      },
+      {
+        "locale": "en",
+        "title": "Can I pay online?",
+        "body": "Not yet. A manager explains how to pay."
+      }
+    ]
+  },
+  {
+    "slug": "visa",
+    "sort_order": 2,
+    "status": "published",
+    "translations": [
+      {
+        "locale": "az",
+        "title": "Viza lazımdır?",
+        "body": "Ölkədən və pasportunuzdan asılıdır. Güncəl tələbləri sifarişdən əvvəl bizdən soruşun."
+      },
+      {
+        "locale": "ru",
+        "title": "Нужна ли виза?",
+        "body": "Зависит от страны и паспорта. Уточните актуальные требования у нас до бронирования."
+      },
+      {
+        "locale": "en",
+        "title": "Do I need a visa?",
+        "body": "It depends on the country and your passport. Ask us for the current rules before booking."
+      }
+    ]
+  }
+]

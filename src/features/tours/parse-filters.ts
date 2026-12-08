@@ -1,10 +1,8 @@
-import type { Region } from '@/types/tour';
+import { regions } from '@/types/tour';
 
 import type { TourFilters } from './filters';
 
 export type SearchParams = Record<string, string | string[] | undefined>;
-
-const regions: Region[] = ['azerbaijan', 'turkey', 'world'];
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 

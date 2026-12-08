@@ -21,7 +21,7 @@ export function GalleryThumbnail(props: ThumbnailProps) {
       className="relative block aspect-3/2 w-full cursor-zoom-in overflow-hidden rounded-xl"
     >
       <Image
-        src={`/photos/${props.file}`}
+        src={props.file}
         alt=""
         fill
         sizes="(min-width: 1024px) 66vw, 100vw"

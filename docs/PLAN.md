@@ -54,9 +54,9 @@ supabase/tests/       pgTAP testləri
 tests/              Vitest, paralel xərcləmə, Playwright
 ```
 
-## 5. Verilənlər bazası sxemi (draft)
+## 5. Verilənlər bazası sxemi
 
-Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə `id`, `created_at` və RLS var.
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; `customer_qr`, sifariş, bonus və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
 
 ### İstifadəçilər
 
@@ -72,13 +72,16 @@ Rol ayrıca cədvəldədir ki, istifadəçi öz profilini dəyişəndə rolunu d
 
 | Cədvəl | Əsas sahələr |
 |---|---|
-| `countries` | code, region: azerbaijan / turkey / world, names |
-| `tours` | slug, country_id, hotel_name, hotel_stars, status, is_featured |
-| `tour_translations` | tour_id, locale, title, summary, description, included[], excluded[] |
+| `countries` | code (açar), region: azerbaijan / turkey / world. Ölkə adı kodda `Intl` ilə yaranır |
+| `tours` | slug, country_code, hotel_name, hotel_stars, status: draft / published, is_featured |
+| `tour_translations` | tour_id, locale, title, summary, included[], excluded[] |
 | `tour_departures` | tour_id, start_date, end_date, price, currency |
-| `tour_images` | tour_id, storage_path, alt, sort_order |
-| `news`, `news_translations` | slug, published_at; locale, title, body |
-| `info_pages`, `info_page_translations` | slug; locale, title, body |
+| `tour_images` | tour_id, path, sort_order |
+| `news`, `news_translations` | slug, image_path, published_at, status; locale, title, body |
+| `info_pages`, `info_page_translations` | slug, sort_order, status; locale, title, body |
+| `exchange_rates` | currency: USD / EUR (açar), rate_to_azn, updated_at. Kataloqun qiymət filtri üçün |
+
+Şəkillər Storage-də `tour-images` anbarındadır (açıq oxunur, yalnız işçi yazır; JPG/PNG/WebP, 5 MB). Tur, xəbər və info səhifəsi `save_tour`, `save_news`, `save_info_page` funksiyaları ilə bir tranzaksiyada yadda saxlanır.
 
 Vaxtı keçmiş turlar silinmir. Açıq sorğular yalnız gələcək tarixi olan, dərc edilmiş turları qaytarır (vaxt zonası `Asia/Baku`).
 
