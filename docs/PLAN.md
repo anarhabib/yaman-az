@@ -1,0 +1,173 @@
+# Yaman Shop & Travel: yeni sayt planı
+
+Status: **təsdiq edilib (2026-12-08)**, 9-cu bölmədəki təkliflər qəbul olunub.
+
+## 1. İş qaydaları (sifarişçinin tələbi)
+
+- Ünsiyyət Azərbaycan dilində.
+- Mərhələlərlə qurulur, hər mərhələdən sonra testlər işə salınır. Bonus məntiqi üçün test mütləqdir.
+- Gizli açarlar yalnız `.env` faylında (git-ə düşmür; nümunə üçün `.env.example`). Vercel-də eyni dəyərlər layihə ayarlarına yazılır.
+- Test üçün uydurma nümunə turlar.
+- Onlayn ödəniş hələ yoxdur, arxitektura buna hazır olur.
+
+## 2. Stack və qərarlar
+
+| Sahə | Seçim |
+|---|---|
+| Framework | Next.js 16 (App Router, TypeScript strict), server render. Statik export yox |
+| Stil | Tailwind CSS 4 (`@theme` token-ləri), mobile-first |
+| Backend | Supabase: Postgres, Auth, Storage, RLS |
+| Dillər | next-intl 4: `az` (əsas), `ru`, `en` |
+| Routing | Tək `src/proxy.ts`: dil yönləndirməsi və Supabase sessiya yenilənməsi |
+| Test | Vitest, pgTAP (DB qaydaları), paralel sorğu testi, Playwright (əsas axınlar) |
+| Hosting | Vercel |
+
+Rənglər: firuzəyi (əsas) və qırmızı-çəhrayı (hərəkət düymələri). Dəqiq tonlar (a) mərhələsində kontrast yoxlanışı ilə seçilir.
+
+Skillərin istifadəsi:
+- `readable-code-style`: bütün TS/JS kodu (fayl ≤200, funksiya ≤30 sətir). Avtomatik generasiya olunan Supabase tipləri istisnadır.
+- `design-taste-frontend`: yalnız açıq səhifələr. Palitra bizim rənglərdir. Onun avtomatik yoxlaması (a) mərhələsinin sonunda bağlanır.
+- `ui-ux-pro-max`: kabinet, panellər, formalar və accessibility üçün arayış.
+- `modern-web-guidance`, `design-motion-principles`: HTML/CSS və animasiya.
+
+## 3. Səhifələr
+
+| Zona | Yollar |
+|---|---|
+| Açıq | `/[locale]`, `/turlar`, `/turlar/[slug]`, `/xeberler`, `/xeberler/[slug]`, `/info`, `/elaqe` |
+| Hesab | `/giris`, `/qeydiyyat`, `/kabinet` (profil, sifarişlər, bonus, tarixçə, QR) |
+| Tərəfdaş | `/partner` (QR oxutma, məbləğ, kod, hesabat) |
+| Admin | `/admin` (turlar, xəbərlər, info, sifarişlər, müştərilər, tərəfdaşlar, bonus qaydaları, əl ilə düzəliş, audit) |
+
+## 4. Qovluq strukturu
+
+```
+src/app/            səhifələr: (public), (account), admin, partner
+src/features/       tours, news, orders, bonus, partners, auth
+src/components/ui/  ortaq komponentlər
+src/lib/supabase/   server və brauzer klientləri
+src/utils/          köməkçilər
+src/types/          tiplər
+messages/           az.json, ru.json, en.json
+supabase/migrations/  sxem və funksiyalar
+supabase/tests/       pgTAP testləri
+tests/              Vitest, paralel xərcləmə, Playwright
+```
+
+## 5. Verilənlər bazası sxemi (draft)
+
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə `id`, `created_at` və RLS var.
+
+### İstifadəçilər
+
+| Cədvəl | Əsas sahələr |
+|---|---|
+| `profiles` | id (= auth.users), full_name, phone, locale |
+| `user_roles` | user_id, role: customer / partner / manager / admin |
+| `customer_qr` | user_id, token (təsadüfi, yenilənə bilir) |
+
+Rol ayrıca cədvəldədir ki, istifadəçi öz profilini dəyişəndə rolunu dəyişə bilməsin.
+
+### Məzmun
+
+| Cədvəl | Əsas sahələr |
+|---|---|
+| `countries` | code, region: azerbaijan / turkey / world, names |
+| `tours` | slug, country_id, hotel_name, hotel_stars, status, is_featured |
+| `tour_translations` | tour_id, locale, title, summary, description, included[], excluded[] |
+| `tour_departures` | tour_id, start_date, end_date, price, currency |
+| `tour_images` | tour_id, storage_path, alt, sort_order |
+| `news`, `news_translations` | slug, published_at; locale, title, body |
+| `info_pages`, `info_page_translations` | slug; locale, title, body |
+
+Vaxtı keçmiş turlar silinmir. Açıq sorğular yalnız gələcək tarixi olan, dərc edilmiş turları qaytarır (vaxt zonası `Asia/Baku`).
+
+### Sifarişlər
+
+| Cədvəl | Əsas sahələr |
+|---|---|
+| `orders` | customer_id (boş ola bilər), contact_name, phone, email, departure_id, persons, status: new / confirmed / completed / cancelled, currency, subtotal, exchange_rate, subtotal_azn, bonus_applied, amount_due, payment_status, idempotency_key (unikal) |
+| `order_status_history` | order_id, from, to, actor_id |
+| `payments` | order_id, provider, provider_ref (unikal), amount, status. Hələlik boş |
+
+### Bonus
+
+| Cədvəl | Əsas sahələr |
+|---|---|
+| `bonus_rules` | earn_percent, max_spend_percent, valid_months, effective_from, created_by. Yalnız yeni sətir əlavə olunur |
+| `bonus_accounts` | user_id. Balans saxlamır, yalnız tranzaksiyada kilidləmək üçündür |
+| `bonus_ledger` | user_id, type: earn / spend / refund / expire / clawback / adjust, amount (işarəli), expires_at, order_id, redemption_id, reason, actor_id, idempotency_key (unikal) |
+| `bonus_lot_consumptions` | ledger_id, lot_id, amount (işarəli): hansı xərc hansı bonusdan çıxıb |
+
+Görünüşlər (`security_invoker`): `bonus_lots` (hər bonusun qalığı və bitmə tarixi), `bonus_balances` (ledger-dən hesablanır).
+
+### Tərəfdaşlar
+
+| Cədvəl | Əsas sahələr |
+|---|---|
+| `partners` | name, type: hotel / restaurant / shop, reimbursement_percent, is_active |
+| `partner_members` | partner_id, user_id |
+| `redemption_requests` | partner_id, customer_id, amount, code_hash, expires_at, attempts, status, reimbursement_percent (həmin anın), idempotency_key (unikal) |
+| `admin_audit_log` | actor_id, action, entity, entity_id, before, after. Yalnız əlavə olunur |
+
+Aylıq hesabat təsdiqlənmiş `redemption_requests` əsasında görünüş və CSV ixracıdır.
+
+## 6. Bonus məntiqi və təhlükəsizlik
+
+- Ledger, consumptions və audit log üzərində UPDATE/DELETE **trigger ilə** bloklanır (service role RLS-i keçdiyi üçün RLS kifayət deyil).
+- Bütün dəyişikliklər Postgres funksiyaları ilə, bir tranzaksiyada: `complete_order`, `apply_order_bonus`, `cancel_order`, `create_redemption`, `confirm_redemption`, `adjust_bonus`, `expire_bonuses`.
+- Bu funksiyaları brauzerdən çağırmaq olmur: yalnız Next.js serveri çağırır, funksiya isə icraçının rolunu yenidən yoxlayır.
+- İkiqat xərcləmə: əvvəlcə `bonus_accounts` sətri `FOR UPDATE` ilə kilidlənir.
+- Təkrar sorğu: unikal açarlar (bir sifarişə bir earn, bir redemption-a bir spend).
+- FIFO: ən tez bitən bonus birinci xərclənir. Vaxtı keçmiş bonus, gündəlik cron hələ işləməyibsə də, xərclənmir.
+- Faiz dəyişəndə keçmiş yazılar dəyişmir.
+
+### Tərəfdaşda xərcləmə axını
+
+1. Tərəfdaş müştərinin QR-ını oxudur. QR tək başına heç nə xərcləməyə imkan vermir.
+2. Məbləği yazır, 5 dəqiqəlik sorğu yaranır.
+3. Müştəri kabinetində sorğunu və məbləği görür, "Kodu göstər" basır. Kod bir dəfə göstərilir, bazada yalnız hash saxlanır.
+4. Müştəri kodu deyir, tərəfdaş daxil edir. Maksimum 5 cəhd.
+5. Bonus silinir, hər iki tərəf nəticəni görür.
+
+## 7. Mərhələlər
+
+| Mərhələ | İşlər | Yoxlama |
+|---|---|---|
+| (a) Layihə və dizayn | git, Next.js, Tailwind, next-intl, ESLint/Prettier, dizayn token-ləri, açıq səhifələr nümunə turlarla | lint, tip yoxlaması, build, mobil yoxlama |
+| (b) Turlar və admin | Supabase sxemi, RLS, rollar, admin giriş, tur və xəbər idarəsi, kataloq filtrləri, audit log | RLS testləri, vaxtı keçmiş tur testi |
+| (c) Hesablar və sifarişlər | qeydiyyat, kabinet, sifariş forması (spam qoruması ilə), WhatsApp, sifariş statusları | giriş icazəsi və sifariş testləri |
+| (d) Bonus və tərəfdaş | ledger, funksiyalar, QR, tərəfdaş paneli, hesabat, əl ilə düzəliş, cron | FIFO, bitmə, ləğv, ikiqat xərcləmə, paralel sorğu testləri |
+
+Sxem (b)-dən başlayaraq mərhələ-mərhələ miqrasiyalarla yaradılır.
+
+## 8. Test mühiti
+
+Tövsiyə: **lokal Supabase** (`npx supabase`, Docker Desktop). Pulsuzdur və real Postgres-də test imkanı verir. Docker quraşdırılıb, amma hazırda işləmir; (b) mərhələsindən əvvəl açılmalıdır. Canlı Supabase layihəsi yalnız yayım üçün lazımdır.
+
+## 9. Açıq suallar (təklif olunan cavablarla)
+
+| # | Sual | Təklif |
+|---|---|---|
+| 1 | Qiymətlər EUR/USD ola bilər? Bonus necə hesablanır? | Hə. Menecer sifarişi təsdiqləyəndə AZN məzənnəsini yazır, bonus AZN üzərindən |
+| 2 | 3% tam məbləğdən, yoxsa bonusla ödənən hissə çıxılmaqla? | Yalnız pulla ödənən hissədən |
+| 3 | Bir turu tam bonusla ödəmək olar? Limit? | Limit admin ayarıdır, başlanğıc 100% |
+| 4 | Tamamlanmış sifariş ləğv olunsa, qazanılmış bonus geri alınır? Artıq xərclənibsə? | Geri alınır; balans mənfi ola bilər, sonrakı bonuslar borcu örtür |
+| 5 | Ləğvdə qaytarılan xərclənmiş bonusun vaxtı artıq keçibsə? | Əvvəlki bitmə tarixi qalır, keçibsə 30 gün əlavə verilir |
+| 6 | Təsdiq kodu müştəriyə necə çatır? | Kabinetdə göstərilir (email/SMS xərci yoxdur) |
+| 7 | Tərəfdaşa xərclənən bonusun neçə faizi ödənilir? | Hər tərəfdaş üçün ayrıca, başlanğıc 100% |
+| 8 | Tur nə vaxt gizlənsin: başlama, yoxsa bitmə tarixində? | Başlama tarixi keçəndə |
+| 9 | Qeydiyyatsız sifariş olar? | Hə. Bonus üçün hesab lazımdır; təsdiqlənmiş email ilə sifariş hesaba bağlanır |
+| 10 | "Shop" nədir? Mağaza bölməsi lazımdır? | Hazırda yoxdur, yalnız brend adıdır |
+
+## 10. Səndən lazım olanlar
+
+- Loqo (yaxşı keyfiyyətdə) və varsa şəkillər.
+- Əlaqə məlumatlarının təsdiqi. Köhnə saytda: +994 55 213 88 97, info@yaman.az, Bakı, Şərifzadə 16.
+- Köhnə saytın ünvanları yeni səhifələrə yönləndirilsin? (SEO üçün, aşağı prioritet)
+
+## 11. Git iş qaydası
+
+- Repo: https://github.com/anarhabib/yaman-az
+- Hər iş ayrıca branch-də görülür və PR ilə `main`-ə birləşir.
+- Commit, push və PR-dan əvvəl sifarişçidən təsdiq alınır.

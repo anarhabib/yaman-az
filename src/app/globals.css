@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* Skill kits are not part of the app. */
+@source not '../../.claude';
