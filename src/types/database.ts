@@ -319,8 +319,22 @@ isOneToOne: true
             [_ in never]: never
           }
           Functions: {
-            "create_order":
+            "cancel_order":
+{ Args: { "actor": string,"target": string }; Returns: undefined
+                           },
+"complete_order":
+{ Args: { "actor": string,"target": string }; Returns: undefined
+                           },
+"confirm_order":
+{ Args: { "actor": string,"rate"?: number,"target": string }; Returns: undefined
+                           },
+"create_order":
 { Args: { "payload": Json }; Returns: string
+                           },
+"list_customers":
+{ Args: { "search"?: string }; Returns: {
+              "created_at": string,"email": string,"full_name": string,"id": string,"order_count": number,"phone": string,"role": Database["public"]['Enums']["app_role"]
+            }[]
                            },
 "save_info_page":
 { Args: { "payload": Json }; Returns: string

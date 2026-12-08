@@ -17,7 +17,7 @@ import { FormErrors } from './form-errors';
 type EditFormProps = {
   action: (state: FormState, form: FormData) => Promise<FormState>;
   submitLabel?: string;
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export function EditForm({ action, submitLabel, children }: EditFormProps) {

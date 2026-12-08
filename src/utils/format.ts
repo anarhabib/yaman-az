@@ -20,3 +20,14 @@ export function formatDate(isoDate: string, locale: string): string {
     timeZone: 'UTC',
   }).format(date);
 }
+
+const bakuTime = new Intl.DateTimeFormat('az', {
+  timeZone: 'Asia/Baku',
+  dateStyle: 'short',
+  timeStyle: 'short',
+});
+
+// A stored moment, as the staff in Baku read it.
+export function formatDateTime(timestamp: string): string {
+  return bakuTime.format(new Date(timestamp));
+}

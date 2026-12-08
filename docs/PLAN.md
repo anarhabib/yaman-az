@@ -97,6 +97,8 @@ Sifarişi `create_order` funksiyası yaradır. Onu yalnız Next.js serveri gizli
 
 Turun adı və tarixləri sifarişin özündə də saxlanır, çünki müştəri keçmiş tarixləri oxuya bilmir. Sifarişi olan tarix və tur silinmir.
 
+Status yalnız `confirm_order`, `complete_order`, `cancel_order` funksiyaları ilə dəyişir: new → confirmed → completed. Ləğv son haldır, tamamlanmış sifariş də ləğv oluna bilər (9-cu bölmə, 4). Xarici valyutada menecer təsdiq zamanı məzənnəni yazır, sonra o dəyişmir. Rolu yalnız admin dəyişir, öz rolunu isə heç kim.
+
 ### Bonus
 
 | Cədvəl | Əsas sahələr |
