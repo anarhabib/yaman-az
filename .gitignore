@@ -45,3 +45,6 @@ next-env.d.ts
 .claude/skills/design-taste-frontend/
 .claude/skills/ui-ux-pro-max/
 .claude/settings.local.json
+
+/test-results/
+/playwright-report/

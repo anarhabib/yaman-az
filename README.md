@@ -7,4 +7,13 @@ npm install
 npm run dev
 ```
 
-Yoxlama: `npm run lint`, `npm run typecheck`, `npm run build`.
+## Yoxlama
+
+| Əmr | Nə yoxlayır |
+|---|---|
+| `npm run lint` | kod qaydaları |
+| `npm run typecheck` | TypeScript tipləri |
+| `npm test` | tur görünürlüyü və filtrlər |
+| `npm run test:e2e` | brauzer testləri (Microsoft Edge lazımdır) |
+
+Hazırda turlar və xəbərlər nümunə məlumatdır (`src/features`).

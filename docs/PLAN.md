@@ -26,7 +26,7 @@ Rənglər: firuzəyi (əsas) və qırmızı-çəhrayı (hərəkət düymələri)
 
 Skillərin istifadəsi:
 - `readable-code-style`: bütün TS/JS kodu (fayl ≤200, funksiya ≤30 sətir). Avtomatik generasiya olunan Supabase tipləri istisnadır.
-- `design-taste-frontend`: yalnız açıq səhifələr. Palitra bizim rənglərdir. Onun avtomatik yoxlaması (a) mərhələsinin sonunda bağlanır.
+- `design-taste-frontend`: yalnız açıq səhifələr üçün dizayn prinsipləri və lisenziyalı şəkil axtarışı. Onun öz CSS dəsti və avtomatik yoxlaması istifadə olunmur, çünki stack Tailwind-dir. Əvəzinə Playwright testləri var.
 - `ui-ux-pro-max`: kabinet, panellər, formalar və accessibility üçün arayış.
 - `modern-web-guidance`, `design-motion-principles`: HTML/CSS və animasiya.
 
