@@ -15,6 +15,7 @@ export type Currency = (typeof currencies)[number];
 export type Rates = Record<Currency, number>;
 
 export type Departure = {
+  id: string;
   startDate: string;
   endDate: string;
   price: number;

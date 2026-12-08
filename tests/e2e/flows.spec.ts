@@ -11,7 +11,7 @@ test('home search leads to a filtered catalogue', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3);
 });
 
-test('inquiry form opens WhatsApp with the tour name', async ({
+test('order form opens WhatsApp with the tour name', async ({
   page,
   context,
 }) => {
@@ -22,7 +22,7 @@ test('inquiry form opens WhatsApp with the tour name', async ({
   await page.goto('/tours/roma');
   await page.getByLabel(az.form.name).fill('Test');
   const popup = page.waitForEvent('popup');
-  await page.getByRole('button', { name: az.form.submit }).click();
+  await page.getByRole('button', { name: az.form.whatsapp }).click();
   const opened = await popup;
   await opened.waitForURL(/wa.me/);
 

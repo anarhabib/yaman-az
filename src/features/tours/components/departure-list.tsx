@@ -16,7 +16,7 @@ export function DepartureList({ departures }: { departures: Departure[] }) {
         <Table className="text-base">
           <TableBody>
             {departures.map((departure) => (
-              <TableRow key={departure.startDate}>
+              <TableRow key={departure.id}>
                 <TableCell className="p-4 whitespace-normal">
                   {formatDate(departure.startDate, locale)} –{' '}
                   {formatDate(departure.endDate, locale)}

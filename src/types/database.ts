@@ -133,6 +133,72 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"order_status_history": {
+                  Row: {
+                    "actor_id": string | null,"created_at": string,"from_status": string | null,"id": number,"order_id": string,"to_status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"created_at"?: string,"from_status"?: string | null,"id"?: never,"order_id": string,"to_status": string
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"created_at"?: string,"from_status"?: string | null,"id"?: never,"order_id"?: string,"to_status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_status_history_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"orders": {
+                  Row: {
+                    "amount_due": number | null,"bonus_applied": number,"client_hash": string,"contact_name": string,"created_at": string,"currency": string,"customer_id": string | null,"departure_id": string,"email": string | null,"end_date": string,"exchange_rate": number | null,"id": string,"idempotency_key": string,"payment_status": string,"persons": number,"phone": string | null,"start_date": string,"status": string,"subtotal": number,"subtotal_azn": number | null,"tour_titles": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_due"?: number | null,"bonus_applied"?: number,"client_hash": string,"contact_name": string,"created_at"?: string,"currency": string,"customer_id"?: string | null,"departure_id": string,"email"?: string | null,"end_date": string,"exchange_rate"?: number | null,"id"?: string,"idempotency_key": string,"payment_status"?: string,"persons": number,"phone"?: string | null,"start_date": string,"status"?: string,"subtotal": number,"subtotal_azn"?: number | null,"tour_titles": NonNullable<Json>
+                  }
+                  Update: {
+                    "amount_due"?: number | null,"bonus_applied"?: number,"client_hash"?: string,"contact_name"?: string,"created_at"?: string,"currency"?: string,"customer_id"?: string | null,"departure_id"?: string,"email"?: string | null,"end_date"?: string,"exchange_rate"?: number | null,"id"?: string,"idempotency_key"?: string,"payment_status"?: string,"persons"?: number,"phone"?: string | null,"start_date"?: string,"status"?: string,"subtotal"?: number,"subtotal_azn"?: number | null,"tour_titles"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orders_departure_id_fkey"
+      columns: ["departure_id"]
+isOneToOne: false
+      referencedRelation: "tour_departures"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount": number,"created_at": string,"id": string,"order_id": string,"provider": string,"provider_ref": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"id"?: string,"order_id": string,"provider": string,"provider_ref": string,"status"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"id"?: string,"order_id"?: string,"provider"?: string,"provider_ref"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payments_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"full_name": string,"id": string,"locale": string,"phone": string | null
@@ -253,7 +319,10 @@ isOneToOne: true
             [_ in never]: never
           }
           Functions: {
-            "save_info_page":
+            "create_order":
+{ Args: { "payload": Json }; Returns: string
+                           },
+"save_info_page":
 { Args: { "payload": Json }; Returns: string
                            },
 "save_news":

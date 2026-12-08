@@ -57,6 +57,8 @@ Mətnlər üç dildə yazılır: `messages/az.json`, `ru.json`, `en.json`. Qovlu
 | Bölmə başlığı və "hamısı" linki | `SectionHeading` |
 | Oxlu əsas düymə-link | `ArrowLink` |
 | Yükləmə animasiyası | `TravelLoader` (`src/components/motion/`) |
+| Uğur bildirişi | `toast.success` (`sonner`), özü itir. Xəta və oxunmalı göstəriş formanın yanında qalır |
+| Eyni səhifədə bölmələr | `Tabs` |
 
 Admin səhifəsi `src/app/admin/(panel)/` altında yazılır: navbar və yükləmə animasiyası hazır gəlir, forma üçün `EditForm` var. Admin mətnləri `messages/admin.az.json`-a yazılır və `adminText` ilə oxunur.
 

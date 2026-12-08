@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 
+import { getOrderDefaults } from '@/features/orders/order-defaults';
 import { getRates } from '@/features/tours/rates-repository';
 import { findTour } from '@/features/tours/tour-repository';
 import type { Locale } from '@/types/tour';
@@ -14,10 +15,12 @@ export default async function TourPage({
   const [tour, rates] = await Promise.all([findTour(slug), getRates()]);
   if (!tour) notFound();
 
+  const defaults = await getOrderDefaults();
+
   return (
     <>
       <TourHero tour={tour} locale={locale as Locale} rates={rates} />
-      <TourDetails tour={tour} locale={locale as Locale} />
+      <TourDetails tour={tour} locale={locale as Locale} defaults={defaults} />
     </>
   );
 }
