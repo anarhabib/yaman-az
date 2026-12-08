@@ -20,7 +20,8 @@ export async function signIn(
   if (error) return { errors: ['E-poçt və ya parol səhvdir.'] };
 
   if (!(await getStaff())) {
-    await supabase.auth.signOut();
+    // Customers keep their sessions on other devices.
+    await supabase.auth.signOut({ scope: 'local' });
 
     return { errors: ['Bu hesabın admin panelə icazəsi yoxdur.'] };
   }

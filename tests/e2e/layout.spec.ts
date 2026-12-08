@@ -7,6 +7,11 @@ const paths = [
   '/xeberler',
   '/info',
   '/elaqe',
+  '/giris',
+  '/qeydiyyat',
+  '/parol-berpasi',
+  '/tesdiq?token_hash=x&type=email',
+  '/ru/qeydiyyat',
   '/ru/turlar',
   '/en',
 ];

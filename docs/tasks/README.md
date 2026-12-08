@@ -8,7 +8,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 |---|---|---|---|
 | 01 | [01-b-bitirmek.md](01-b-bitirmek.md) | (b) turlar və admin: testlər və təhvil | hazır (2026-12-08) |
 | 01a | [01a-dizayn.md](01a-dizayn.md) | dizaynın yenilənməsi (shadcn/ui, animasiyalar) | hazır (2026-12-08) |
-| 02 | [02-hesablar.md](02-hesablar.md) | (c) qeydiyyat, giriş, profil | gözləyir |
+| 02 | [02-hesablar.md](02-hesablar.md) | (c) qeydiyyat, giriş, profil | hazır (2026-12-08) |
 | 03 | [03-sifarisler.md](03-sifarisler.md) | (c) sifarişin bazaya yazılması | gözləyir |
 | 04 | [04-admin-sifarisler.md](04-admin-sifarisler.md) | (c) admin: sifarişlər və müştərilər | gözləyir |
 | 05 | [05-bonus-nuvesi.md](05-bonus-nuvesi.md) | (d) bonus jurnalı və funksiyaları | gözləyir |
@@ -22,6 +22,7 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 
 - **01:** 17 vahid, 18 baza və 36 brauzer testi keçir; admin paneldə tur, xəbər və info axını sınanıb. Açıq qalan: silinən və ya çıxarılan şəkillərin faylı Storage-də qalır. `db:reset`-dən dərhal sonra ilk sorğular yavaşdır, ona görə brauzer testlərində gözləmə limiti 15 saniyədir.
 - **01a:** açıq səhifələr və admin panel yeni dizayna keçib; 17 vahid, 18 baza və 36 brauzer testi keçir. Silmə təsdiqi artıq shadcn dialoqudur. Navbar sabitdir, səhifə keçidləri və yükləmə animasiyaları əlavə olunub (qaydalar `docs/DIZAYN.md`-dədir).
+- **02:** qeydiyyat, e-poçt təsdiqi, giriş, çıxış, parol bərpası və kabinetdə profil hazırdır (AZ, RU, EN); 24 vahid, 28 baza və 58 brauzer testi keçir. Məktubdakı link `/tesdiq` səhifəsini açır, təsdiq yalnız düymə basılanda olur. Proxy sessiyanı bütün səhifələrdə yeniləyir; sessiya cookie-lərinin ömrünü itirən köhnə səhv də düzəlib. 03 üçün: daxil olmuş müştərini `src/features/auth/current-account.ts` verir. Açıq qalan: admin giriş forması JavaScript yüklənməmiş göndərilsə, parol ünvan sətrinə düşər.
 
 ## Hər tapşırıqda
 
@@ -37,7 +38,9 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 - Docker Desktop açıq olmalıdır. `npm run db:start`, sonra `npm run db:reset` (miqrasiyalar və nümunə məlumat).
 - Portlar 563xx-dir (API 56321, baza 56322, Studio 56323). 543xx və 553xx portlarında sifarişçinin başqa layihələri (`mizan-*`) işləyir: **onlara toxunma**.
 - `.env` yoxdursa: `.env.example`-ı köçür, dəyərləri `npx supabase status -o env` verir.
-- İlk admin: `$env:NEW_USER_PASSWORD='...'; npm run user:create -- ad@example.com admin`
+- İlk admin: `$env:NEW_USER_PASSWORD='...'; npm run user:create -- ad@example.com admin` (parol ən azı 8 simvol)
 - Tipləri yeniləmək: `npm run db:types`.
+- Lokal məktublar: http://127.0.0.1:56324 (Mailpit). Linklər `localhost:3000`-ə aparır.
+- `supabase/config.jsonc` və ya məktub şablonu dəyişəndə `npm run db:stop`, sonra `npm run db:start`. Kompüter yüklüdürsə, ilk start vaxt limitinə düşə bilər; ikinci cəhd keçir.
 - `next start` serverini arxa fonda açsan, portdakı prosesi PID ilə dayandır (`netstat -ano`), tək tapşırığı dayandırmaq kifayət etmir.
 - `npm test` xüsusi skriptlə işləyir (`scripts/run-tests.mjs`): Windows-da kiçik `c:` hərfi Vitest-i pozurdu.

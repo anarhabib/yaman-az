@@ -5,6 +5,7 @@ import { NavPending } from '@/components/motion/nav-pending';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 
+import { AccountButton } from './account-button';
 import { LocaleSwitcher } from './locale-switcher';
 import { navItems } from './nav-items';
 
@@ -29,6 +30,7 @@ export function DesktopNav() {
         ))}
       </nav>
       <LocaleSwitcher />
+      <AccountButton />
       <ArrowLink href="/turlar" size="default">
         {translate('book')}
       </ArrowLink>

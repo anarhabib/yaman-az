@@ -1,0 +1,32 @@
+{{ $locale := printf "%v" .Data.locale }} {{ if eq $locale "ru" }}
+<h2>Восстановление пароля</h2>
+<p>
+  Чтобы задать новый пароль на сайте Yaman Shop &amp; Travel, откройте ссылку:
+</p>
+<p>
+  <a href="{{ .SiteURL }}/ru/tesdiq?token_hash={{ .TokenHash }}&type=recovery"
+    >Задать новый пароль</a
+  >
+</p>
+<p>Если вы не просили об этом, просто удалите письмо.</p>
+{{ else if eq $locale "en" }}
+<h2>Reset your password</h2>
+<p>Open the link to set a new Yaman Shop &amp; Travel password:</p>
+<p>
+  <a href="{{ .SiteURL }}/en/tesdiq?token_hash={{ .TokenHash }}&type=recovery"
+    >Set a new password</a
+  >
+</p>
+<p>If you did not ask for this, just delete this message.</p>
+{{ else }}
+<h2>Parolun bərpası</h2>
+<p>
+  Yaman Shop &amp; Travel hesabınıza yeni parol təyin etmək üçün linki açın:
+</p>
+<p>
+  <a href="{{ .SiteURL }}/tesdiq?token_hash={{ .TokenHash }}&type=recovery"
+    >Yeni parol təyin et</a
+  >
+</p>
+<p>Bunu siz istəməmisinizsə, məktubu silin.</p>
+{{ end }}

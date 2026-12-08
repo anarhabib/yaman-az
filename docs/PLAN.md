@@ -35,7 +35,7 @@ Skillərin istifadəsi:
 | Zona | Yollar |
 |---|---|
 | Açıq | `/[locale]`, `/turlar`, `/turlar/[slug]`, `/xeberler`, `/xeberler/[slug]`, `/info`, `/elaqe` |
-| Hesab | `/giris`, `/qeydiyyat`, `/kabinet` (profil, sifarişlər, bonus, tarixçə, QR) |
+| Hesab | `/giris`, `/qeydiyyat`, `/tesdiq`, `/parol-berpasi`, `/yeni-parol`, `/kabinet` (profil, sifarişlər, bonus, tarixçə, QR) |
 | Tərəfdaş | `/partner` (QR oxutma, məbləğ, kod, hesabat) |
 | Admin | `/admin` (turlar, xəbərlər, info, sifarişlər, müştərilər, tərəfdaşlar, bonus qaydaları, əl ilə düzəliş, audit) |
 

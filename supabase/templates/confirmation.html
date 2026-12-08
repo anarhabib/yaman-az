@@ -1,0 +1,30 @@
+{{ $locale := printf "%v" .Data.locale }} {{ if eq $locale "ru" }}
+<h2>Подтвердите ваш email</h2>
+<p>
+  Чтобы завершить регистрацию на сайте Yaman Shop &amp; Travel, откройте ссылку:
+</p>
+<p>
+  <a href="{{ .SiteURL }}/ru/tesdiq?token_hash={{ .TokenHash }}&type=email"
+    >Подтвердить email</a
+  >
+</p>
+<p>Если вы не регистрировались, просто удалите это письмо.</p>
+{{ else if eq $locale "en" }}
+<h2>Confirm your email</h2>
+<p>Open the link to finish your Yaman Shop &amp; Travel registration:</p>
+<p>
+  <a href="{{ .SiteURL }}/en/tesdiq?token_hash={{ .TokenHash }}&type=email"
+    >Confirm email</a
+  >
+</p>
+<p>If you did not register, just delete this message.</p>
+{{ else }}
+<h2>E-poçtunuzu təsdiqləyin</h2>
+<p>Yaman Shop &amp; Travel qeydiyyatını tamamlamaq üçün linki açın:</p>
+<p>
+  <a href="{{ .SiteURL }}/tesdiq?token_hash={{ .TokenHash }}&type=email"
+    >E-poçtu təsdiqlə</a
+  >
+</p>
+<p>Qeydiyyatdan keçməmisinizsə, məktubu silin.</p>
+{{ end }}
