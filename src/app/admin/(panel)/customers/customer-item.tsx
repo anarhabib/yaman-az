@@ -12,12 +12,32 @@ type CustomerItemProps = {
   isSelf: boolean;
 };
 
-function CustomerSummary({ customer }: { customer: Customer }) {
-  const contacts = [customer.email, customer.phone].filter(Boolean);
+function CustomerLinks({ customer }: { customer: Customer }) {
   const orders = adminText.customers.orders.replace(
     '{count}',
     String(customer.order_count),
   );
+
+  return (
+    <div className="flex gap-4 text-sm">
+      <Link
+        href={`/admin/orders?customer=${customer.id}`}
+        className="inline-block py-3 underline"
+      >
+        {orders}
+      </Link>
+      <Link
+        href={`/admin/customers/${customer.id}`}
+        className="inline-block py-3 underline"
+      >
+        {adminText.customers.bonus}
+      </Link>
+    </div>
+  );
+}
+
+function CustomerSummary({ customer }: { customer: Customer }) {
+  const contacts = [customer.email, customer.phone].filter(Boolean);
 
   return (
     <div className="min-w-0">
@@ -32,12 +52,7 @@ function CustomerSummary({ customer }: { customer: Customer }) {
       <p className="text-muted-foreground text-sm break-all">
         {contacts.join(' · ')}
       </p>
-      <Link
-        href={`/admin/orders?customer=${customer.id}`}
-        className="inline-block py-3 text-sm underline"
-      >
-        {orders}
-      </Link>
+      <CustomerLinks customer={customer} />
     </div>
   );
 }

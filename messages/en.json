@@ -178,7 +178,8 @@
       "en": "English"
     },
     "tabs": {
-      "details": "Details"
+      "details": "Details",
+      "bonus": "Bonus"
     }
   },
   "orders": {
@@ -191,6 +192,60 @@
       "confirmed": "Confirmed",
       "completed": "Completed",
       "cancelled": "Cancelled"
+    }
+  },
+  "bonus": {
+    "title": "Bonus",
+    "balance": "Bonus balance",
+    "debt": "Your balance is negative: new bonus will first cover this debt.",
+    "nextExpiry": "Next expiry: {date}",
+    "rule": "{earn}% of the part of an order paid in money is added as bonus once the order is completed. Bonus can pay up to {spend}% of an order. New bonus is valid for {months} months.",
+    "lots": {
+      "title": "Validity",
+      "empty": "You have no bonus to spend.",
+      "until": "until {date}"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No bonus activity yet.",
+      "last": "Showing the last {count} entries.",
+      "types": {
+        "earn": "Earned",
+        "spend": "Spent on an order",
+        "refund": "Returned from a cancelled order",
+        "expire": "Expired",
+        "clawback": "Taken back after an order was cancelled",
+        "adjust": "Adjustment"
+      },
+      "expiredPartNotTaken": "The expired part of the bonus was not taken back, because it was already gone."
+    },
+    "qr": {
+      "title": "Your personal QR code",
+      "text": "Show it to a partner. The code has no name, email or account number. On its own it cannot spend bonus.",
+      "alt": "Personal QR code",
+      "renew": "Get a new code",
+      "renewText": "If someone else has seen your code, renew it: the old one stops working at once.",
+      "renewed": "Your new code is ready.",
+      "failed": "Could not renew the code. Try again in a moment.",
+      "wait": "Please wait…"
+    },
+    "apply": {
+      "title": "Pay with bonus",
+      "label": "Amount to pay with bonus (AZN)",
+      "hint": "At most {max}",
+      "submit": "Pay with bonus",
+      "wait": "Please wait…",
+      "afterConfirmation": "Paying with bonus opens once the order is confirmed: the price is turned into AZN then.",
+      "applied": "Paid with bonus: {amount}",
+      "due": "Left to pay: {amount}",
+      "done": "The bonus was applied to the order.",
+      "errors": {
+        "amount": "Enter the amount correctly (at most two digits after the point).",
+        "notAllowed": "This amount cannot be applied to the order: the limit is exceeded or bonus is already applied.",
+        "notEnough": "Your bonus balance is not enough.",
+        "unavailable": "The order has changed. Reload the page.",
+        "failed": "Something went wrong. Try again in a moment."
+      }
     }
   },
   "toast": {

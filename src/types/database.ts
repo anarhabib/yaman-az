@@ -167,6 +167,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"customer_qr": {
+                  Row: {
+                    "created_at": string,"id": string,"renewed_at": string,"token": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"renewed_at"?: string,"token": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"renewed_at"?: string,"token"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_qr_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "customer_qr_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"exchange_rates": {
                   Row: {
                     "currency": string,"rate_to_azn": number,"updated_at": string
@@ -508,10 +534,16 @@ isOneToOne: false
 "expire_bonuses":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"get_customer_qr":
+{ Args: { "actor": string }; Returns: string
+                           },
 "list_customers":
 { Args: { "only_active"?: boolean,"search"?: string }; Returns: {
               "created_at": string,"email": string,"full_name": string,"id": string,"is_active": boolean,"order_count": number,"phone": string,"role": Database["public"]['Enums']["app_role"]
             }[]
+                           },
+"renew_customer_qr":
+{ Args: { "actor": string }; Returns: string
                            },
 "save_info_page":
 { Args: { "payload": Json }; Returns: string

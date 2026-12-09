@@ -75,10 +75,12 @@ select lives_ok(
   'completing an order earns bonus');
 select results_eq(
   $$ select amount, expires_at = now() + interval '12 months',
-       rule_id = (select min(id) from public.bonus_rules)
+       rule_id = (select r.id from public.bonus_rules r
+         where r.effective_from <= now()
+         order by r.effective_from desc, r.id desc limit 1)
      from public.bonus_ledger where idempotency_key = 'earn:' || pg_temp.order_id('a1') $$,
   $$ values (30.00::numeric(12,2), true, true) $$,
-  '3% of 1000 AZN, valid 12 months, under the first rule');
+  '3% of 1000 AZN, valid 12 months, under the current rule');
 select is(pg_temp.balance(3), 30.00, 'the earned bonus is the balance');
 select throws_ok(
   $$ select public.complete_order(pg_temp.order_id('a1'), pg_temp.person(2)) $$,

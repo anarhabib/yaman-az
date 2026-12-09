@@ -178,7 +178,8 @@
       "en": "English"
     },
     "tabs": {
-      "details": "Məlumatlar"
+      "details": "Məlumatlar",
+      "bonus": "Bonus"
     }
   },
   "orders": {
@@ -191,6 +192,60 @@
       "confirmed": "Təsdiqlənib",
       "completed": "Tamamlanıb",
       "cancelled": "Ləğv edilib"
+    }
+  },
+  "bonus": {
+    "title": "Bonus",
+    "balance": "Bonus balansı",
+    "debt": "Balans mənfidir: yeni qazandığınız bonus əvvəlcə bu borcu örtəcək.",
+    "nextExpiry": "Ən yaxın bitmə tarixi: {date}",
+    "rule": "Sifarişin pulla ödənən hissəsinin {earn}%-i tamamlanandan sonra bonus kimi hesabınıza yazılır. Sifarişin {spend}%-nə qədərini bonusla ödəmək olar. Yeni bonus {months} ay etibarlıdır.",
+    "lots": {
+      "title": "Etibarlılıq müddəti",
+      "empty": "Xərcləyə biləcəyiniz bonus yoxdur.",
+      "until": "{date} tarixinə qədər"
+    },
+    "history": {
+      "title": "Tarixçə",
+      "empty": "Hələ bonus əməliyyatı yoxdur.",
+      "last": "Son {count} əməliyyat göstərilir.",
+      "types": {
+        "earn": "Qazanılıb",
+        "spend": "Sifarişə xərclənib",
+        "refund": "Ləğv olunan sifarişdən qaytarılıb",
+        "expire": "Vaxtı bitib",
+        "clawback": "Ləğv olunan sifarişə görə geri alınıb",
+        "adjust": "Düzəliş"
+      },
+      "expiredPartNotTaken": "Bonusun vaxtı bitmiş hissəsi geri alınmadı, çünki o artıq silinmişdi."
+    },
+    "qr": {
+      "title": "Şəxsi QR kodunuz",
+      "text": "Tərəfdaşa göstərin. Kodda ad, e-poçt və ya hesab nömrəsi yoxdur. Kod tək başına bonus xərcləməyə imkan vermir.",
+      "alt": "Şəxsi QR kod",
+      "renew": "Yeni kod al",
+      "renewText": "Kodu başqası görübsə, yeniləyin: köhnəsi dərhal işləməz.",
+      "renewed": "Yeni kod hazırdır.",
+      "failed": "Kodu yeniləmək alınmadı. Bir az sonra yenidən yoxlayın.",
+      "wait": "Gözləyin…"
+    },
+    "apply": {
+      "title": "Bonusdan istifadə",
+      "label": "Bonusla ödəniləcək məbləğ (AZN)",
+      "hint": "Ən çoxu {max}",
+      "submit": "Bonusla ödə",
+      "wait": "Gözləyin…",
+      "afterConfirmation": "Bonusdan istifadə sifariş təsdiqlənəndən sonra açılır: qiymət o zaman AZN-ə çevrilir.",
+      "applied": "Bonusla ödənilir: {amount}",
+      "due": "Qalan ödəniş: {amount}",
+      "done": "Bonus sifarişə tətbiq olundu.",
+      "errors": {
+        "amount": "Məbləği düzgün yazın (ən çoxu iki rəqəm vergüldən sonra).",
+        "notAllowed": "Bu məbləği bu sifarişə tətbiq etmək olmur: limit aşılıb və ya bonus artıq tətbiq olunub.",
+        "notEnough": "Bonus balansınız çatmır.",
+        "unavailable": "Sifariş dəyişib. Səhifəni yeniləyin.",
+        "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+      }
     }
   },
   "toast": {

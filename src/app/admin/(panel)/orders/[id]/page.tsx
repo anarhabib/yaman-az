@@ -3,13 +3,16 @@ import type { OrderStatus } from '@/features/orders/order-repository';
 
 import { loadOrder } from './load-order';
 import { OrderActions } from './order-actions';
+import { OrderBonusForm } from './order-bonus-form';
 import { OrderDetails } from './order-details';
 import { OrderHistory } from './order-history';
 
 export default async function AdminOrderPage({
   params,
 }: PageProps<'/admin/orders/[id]'>) {
-  const { order, history, suggestedRate } = await loadOrder((await params).id);
+  const { order, history, suggestedRate, bonus } = await loadOrder(
+    (await params).id,
+  );
   const titles = order.tour_titles as { az?: string };
 
   return (
@@ -25,6 +28,7 @@ export default async function AdminOrderPage({
         order={order}
         suggestedRate={suggestedRate}
       />
+      {bonus && <OrderBonusForm orderId={order.id} bonus={bonus} />}
       <OrderHistory history={history} />
     </>
   );

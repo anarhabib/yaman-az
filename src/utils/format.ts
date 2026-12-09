@@ -31,3 +31,13 @@ const bakuTime = new Intl.DateTimeFormat('az', {
 export function formatDateTime(timestamp: string): string {
   return bakuTime.format(new Date(timestamp));
 }
+
+// A stored moment as a calendar day in Baku, in the reader's language.
+export function formatMomentDate(timestamp: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Baku',
+  }).format(new Date(timestamp));
+}

@@ -12,10 +12,15 @@ export type MyOrder = {
   total: number;
   currency: Currency;
   status: OrderStatus;
+  // The AZN side, which is empty for USD and EUR until a manager confirms.
+  subtotalAzn: number | null;
+  bonusApplied: number;
+  amountDue: number | null;
 };
 
 const columns = `
-  id, tour_titles, start_date, end_date, persons, subtotal, currency, status
+  id, tour_titles, start_date, end_date, persons, subtotal, currency, status,
+  subtotal_azn, bonus_applied, amount_due
 ` as const;
 
 export async function getMyOrders(locale: Locale): Promise<MyOrder[]> {
@@ -40,6 +45,9 @@ export async function getMyOrders(locale: Locale): Promise<MyOrder[]> {
       total: Number(row.subtotal),
       currency: row.currency as Currency,
       status: row.status as OrderStatus,
+      subtotalAzn: row.subtotal_azn === null ? null : Number(row.subtotal_azn),
+      bonusApplied: Number(row.bonus_applied),
+      amountDue: row.amount_due === null ? null : Number(row.amount_due),
     };
   });
 }

@@ -48,6 +48,10 @@ function moneyFacts(order: Order): (Fact | false)[] {
         label: text.priceAzn,
         value: azn(order.subtotal_azn),
       },
+    order.bonus_applied > 0 && {
+      label: text.bonusApplied,
+      value: azn(order.bonus_applied),
+    },
     order.amount_due !== null && {
       label: text.amountDue,
       value: azn(order.amount_due),
