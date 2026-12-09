@@ -56,7 +56,7 @@ tests/              Vitest, paralel xərcləmə, Playwright
 
 ## 5. Verilənlər bazası sxemi
 
-Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; bonus cədvəlləri də miqrasiyalarla yaradılıb; `customer_qr` və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; bonus cədvəlləri və `customer_qr` də miqrasiyalarla yaradılıb; tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
 
 ### İstifadəçilər
 
@@ -64,7 +64,7 @@ Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `us
 |---|---|
 | `profiles` | id (= auth.users), full_name, phone, locale |
 | `user_roles` | user_id, role: customer / partner / manager / admin |
-| `customer_qr` | user_id, token (təsadüfi, yenilənə bilir) |
+| `customer_qr` | user_id (unikal), token (təsadüfi, 48 hex simvol, yenilənə bilir), created_at, renewed_at. Cədvəli yalnız server açarı oxuyur, müştəri tokeni `get_customer_qr` / `renew_customer_qr` ilə alır |
 
 Rol ayrıca cədvəldədir ki, istifadəçi öz profilini dəyişəndə rolunu dəyişə bilməsin.
 

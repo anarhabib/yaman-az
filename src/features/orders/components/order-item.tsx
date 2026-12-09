@@ -3,9 +3,14 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { formatDate, formatPrice } from '@/utils/format';
 
+import type { BonusOffer } from '@/features/bonus/bonus-offer';
+import { OrderBonus } from '@/features/bonus/components/order-bonus';
+
 import type { MyOrder } from '../order-repository';
 
-export function OrderItem({ order }: { order: MyOrder }) {
+type OrderItemProps = { order: MyOrder; bonusOffer: BonusOffer | null };
+
+export function OrderItem({ order, bonusOffer }: OrderItemProps) {
   const locale = useLocale();
   const translate = useTranslations('orders');
 
@@ -25,6 +30,7 @@ export function OrderItem({ order }: { order: MyOrder }) {
           {formatPrice(order.total, order.currency, locale)}
         </span>
       </p>
+      <OrderBonus order={order} offer={bonusOffer} />
     </li>
   );
 }

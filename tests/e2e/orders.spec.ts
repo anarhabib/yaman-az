@@ -79,5 +79,7 @@ test('a guest order joins the account once confirmed', async ({ page }) => {
   await page.getByRole('button', { name: az.form.myOrders }).click();
 
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(2);
-  await expect(page.getByText(az.orders.status.new)).toHaveCount(2);
+  await expect(
+    page.getByText(az.orders.status.new, { exact: true }),
+  ).toHaveCount(2);
 });

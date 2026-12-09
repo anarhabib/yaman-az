@@ -1,6 +1,12 @@
 import { notFound } from 'next/navigation';
 
 import { requireStaff } from '@/features/admin/auth';
+import { bonusOffer } from '@/features/bonus/bonus-offer';
+import {
+  readBalance,
+  readCurrentRule,
+} from '@/features/bonus/bonus-repository';
+import type { OrderStatus } from '@/features/orders/order-repository';
 
 type Supabase = Awaited<ReturnType<typeof requireStaff>>['supabase'];
 
@@ -42,6 +48,34 @@ async function loadSuggestedRate(supabase: Supabase, currency: string) {
   return data?.rate_to_azn;
 }
 
+type OrderRow = {
+  customer_id: string | null;
+  status: string;
+  subtotal_azn: number | null;
+  bonus_applied: number;
+};
+
+// What the customer's bonus can still do for this order, if anything.
+async function loadBonus(supabase: Supabase, order: OrderRow) {
+  if (!order.customer_id) return null;
+
+  const [{ balance }, rule] = await Promise.all([
+    readBalance(supabase, order.customer_id),
+    readCurrentRule(supabase),
+  ]);
+  const offer = bonusOffer(
+    {
+      status: order.status as OrderStatus,
+      subtotalAzn:
+        order.subtotal_azn === null ? null : Number(order.subtotal_azn),
+      bonusApplied: Number(order.bonus_applied),
+    },
+    { balance, maxSpendPercent: rule.maxSpendPercent },
+  );
+
+  return offer?.kind === 'form' ? { balance, max: offer.max } : null;
+}
+
 export async function loadOrder(id: string) {
   const { supabase } = await requireStaff();
   const { data, error } = await supabase
@@ -53,12 +87,13 @@ export async function loadOrder(id: string) {
   if (error && error.code !== '22P02') throw new Error(error.message);
   if (!data) notFound();
 
-  const [history, suggestedRate] = await Promise.all([
+  const [history, suggestedRate, bonus] = await Promise.all([
     loadHistory(supabase, id),
     loadSuggestedRate(supabase, data.currency),
+    loadBonus(supabase, data),
   ]);
 
-  return { order: data, history, suggestedRate };
+  return { order: data, history, suggestedRate, bonus };
 }
 
 export type OrderPageData = Awaited<ReturnType<typeof loadOrder>>;

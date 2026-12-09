@@ -12,7 +12,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | 03 | [03-orders.md](03-orders.md) | (c) sifarişin bazaya yazılması | hazır (2026-12-09) |
 | 04 | [04-admin-orders.md](04-admin-orders.md) | (c) admin: sifarişlər və müştərilər | hazır (2026-12-09) |
 | 05 | [05-bonus-core.md](05-bonus-core.md) | (d) bonus jurnalı və funksiyaları | hazır (2026-12-09) |
-| 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | gözləyir |
+| 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | hazır (2026-12-09) |
 | 07 | [07-partner-panel.md](07-partner-panel.md) | (d) tərəfdaş paneli və hesabat | gözləyir |
 | 08 | [08-deploy.md](08-deploy.md) | canlıya çıxarmaq | gözləyir |
 
@@ -36,6 +36,12 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
   - Server açarı saytda 03-də artıq istifadə olunurdu, bu tapşırıqda yeni deyil. Server açarı bonus cədvəllərinə yalnız oxuya bilir, yazı yalnız funksiyalarla olur.
   - Silinə bilməyən müştəri (bonusu və ya sifarişi var) deaktiv edilir: `set_customer_active(target, actor, active)` (yalnız admin) girişi bağlayır (`auth.users.banned_until`), sessiyaları silir; `list_customers(search, only_active)` süzgəc verir. Admin paneldə düymə, "Deaktiv" nişanı və "Yalnız aktivlər" süzgəci var (04-ün səhifəsinə əlavə). Köhnə access token ən çox 1 saat işləyə bilər. 06 üçün: bonus qazanan test istifadəçisini `deleteTestUser` ilə silmək xəta verər; testdə bonusu olmayan istifadəçi götür.
   - Açıq qalan: qeydiyyatsız sifariş tamamlandıqdan sonra hesaba bağlanarsa, bonus qazanılmır. `pg` paketi quraşdırılmadı (icazə verilmədi), ona görə paralel test HTTP üzərindən 8 sorğu göndərir. Paralel testin istifadəçiləri `db:reset`-ə qədər qalır (jurnal silinmir).
+- **06:** kabinetdə "Bonus" tabı (balans, ən yaxın bitmə, etibarlılıq müddəti, tarixçə, şəxsi QR və "Yeni kod al"), "Sifarişlərim"-də bonusla ödəmə, admin paneldə `/admin/bonus` (qaydalar) və `/admin/customers/[id]` (balans, tarixçə, əl ilə düzəliş) hazırdır; 46 vahid, 173 baza, 2 paralel və 98 brauzer testi keçir. Menecer və admin sifariş səhifəsində müştərinin bonusunu onun sifarişinə tətbiq edə bilir ("Müştərinin bonusunu tətbiq et", `apply_order_bonus` icazəni özü yoxlayır). QR yalnız təsadüfi tokeni (48 hex simvol) daşıyır, ad, e-poçt və hesab nömrəsi yoxdur; `customer_qr` cədvəlini yalnız server açarı oxuyur. QR şəkli `uqr` paketi ilə serverdə çəkilir (yeni asılılıq). 07 üçün:
+  - Tərəfdaş QR-ı oxuyanda tokeni `customer_qr.token` ilə server açarı ilə axtarsın. Funksiyalar: `get_customer_qr(actor)`, `renew_customer_qr(actor)` (yalnız server açarı); yenilənəndə köhnə token dərhal itir.
+  - Kabinetdə `redemption_requests` üçün yer hələ yoxdur: sorğu və "Kodu göstər" 07-də Bonus tabına əlavə olunsun.
+  - Müştəri bonusu yalnız AZN qiymətli və ya təsdiqlənmiş sifarişə tətbiq edir (USD/EUR sifarişdə "təsdiqdən sonra" yazılır). Bonus bir sifarişə bir dəfə tətbiq olunur, tətbiqdən sonra kabinetdə geri almaq yoxdur.
+  - Adjust səbəbi müştərinin tarixçəsində olduğu kimi görünür (admin formasında yazılıb).
+  - Açıq qalan: kabinetdə tarixçə son 50 əməliyyatla məhduddur. Test istifadəçisinə bonus verən brauzer testləri (`bonus-cabinet`, `bonus-admin`) müştərini, sifarişi və qaydanı `db:reset`-ə qədər saxlayır (jurnal silinmir); tur gizlədilir. Bonus qaydası testləri o vaxta qədər bir neçə eyni qayda sətri əlavə edir; pgTAP indi "hazırkı qayda"nı yoxlayır.
 
 ## Hər tapşırıqda
 

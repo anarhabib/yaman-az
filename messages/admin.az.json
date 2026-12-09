@@ -17,6 +17,7 @@
     "news": "Xəbərlər",
     "info": "Info",
     "rates": "Məzənnə",
+    "bonus": "Bonus",
     "audit": "Jurnal"
   },
   "signIn": {
@@ -161,7 +162,15 @@
     "keep": "Geri",
     "history": "Status tarixçəsi",
     "received": "Sifariş daxil oldu",
-    "site": "sayt"
+    "site": "sayt",
+    "bonusApplied": "Bonusla ödənilib",
+    "bonus": {
+      "title": "Müştərinin bonusunu tətbiq et",
+      "text": "Müştərinin balansı: {balance}. Ən çoxu: {max}. Bonus bir sifarişə bir dəfə tətbiq olunur.",
+      "amount": "Bonusla ödəniləcək məbləğ (AZN)",
+      "submit": "Bonusu tətbiq et",
+      "invalid": "Məbləğ sıfırdan böyük olmalıdır (vergüldən sonra ən çox iki rəqəm)."
+    }
   },
   "customers": {
     "search": "Ad, telefon və ya e-poçt",
@@ -173,12 +182,64 @@
     "activeOnly": "Yalnız aktivlər",
     "inactive": "Deaktiv",
     "deactivate": "Deaktiv et",
-    "activate": "Aktiv et"
+    "activate": "Aktiv et",
+    "bonus": "Bonus"
   },
   "roles": {
     "customer": "Müştəri",
     "partner": "Tərəfdaş",
     "manager": "Menecer",
     "admin": "Admin"
+  },
+  "bonus": {
+    "rules": {
+      "title": "Bonus qaydaları",
+      "text": "Yeni qayda yalnız bundan sonrakı əməliyyatlara aid olur. Keçmiş yazılar dəyişmir.",
+      "earn": "Qazanma faizi (%)",
+      "earnHint": "Sifarişin pulla ödənən hissəsindən",
+      "maxSpend": "Bonusla ödənə bilən hissə (%)",
+      "maxSpendHint": "Bir sifarişin ən çox neçə faizi",
+      "months": "Etibarlılıq müddəti (ay)",
+      "monthsHint": "1-dən 120-yə qədər tam ədəd",
+      "add": "Yeni qayda əlavə et",
+      "current": "Hazırkı qayda",
+      "history": "Qaydaların tarixçəsi",
+      "from": "Başlama",
+      "invalid": "Faizlər 0-100 arasında, müddət 1-120 ay olmalıdır (vergüldən sonra ən çox iki rəqəm)."
+    },
+    "customer": {
+      "back": "Müştərilərə qayıt",
+      "balance": "Balans",
+      "nextExpiry": "Ən yaxın bitmə",
+      "debt": "Balans mənfidir: yeni bonus əvvəlcə borcu örtür.",
+      "history": "Tarixçə",
+      "empty": "Bonus əməliyyatı yoxdur.",
+      "time": "Vaxt",
+      "type": "Növ",
+      "amount": "Məbləğ",
+      "reason": "Qeyd",
+      "expiredPartNotTaken": "Bitmiş hissə geri alınmadı",
+      "last": "Son {count} əməliyyat göstərilir.",
+      "types": {
+        "earn": "Qazanılıb",
+        "spend": "Sifarişə xərclənib",
+        "refund": "Ləğvdən qaytarılıb",
+        "expire": "Vaxtı bitib",
+        "clawback": "Ləğvə görə geri alınıb",
+        "adjust": "Düzəliş"
+      }
+    },
+    "adjust": {
+      "title": "Əl ilə düzəliş",
+      "text": "Müsbət məbləğ bonus əlavə edir, mənfi məbləğ çıxır. Səbəbi müştəri öz tarixçəsində görəcək.",
+      "amount": "Məbləğ (AZN)",
+      "reason": "Səbəb (ən azı 3 simvol)",
+      "submit": "Düzəlişi yaz",
+      "done": "Düzəliş yazıldı.",
+      "amountInvalid": "Məbləğ sıfırdan fərqli olmalıdır (vergüldən sonra ən çox iki rəqəm).",
+      "reasonRequired": "Səbəbi yazın (ən azı 3 simvol).",
+      "reload": "Səhifəni yeniləyin və yenidən göndərin.",
+      "adminOnly": "Düzəlişi yalnız admin edə bilər."
+    }
   }
 }
