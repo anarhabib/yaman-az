@@ -215,7 +215,8 @@
         "refund": "Ləğv olunan sifarişdən qaytarılıb",
         "expire": "Vaxtı bitib",
         "clawback": "Ləğv olunan sifarişə görə geri alınıb",
-        "adjust": "Düzəliş"
+        "adjust": "Düzəliş",
+        "spendAtPartner": "Tərəfdaşda xərclənib"
       },
       "expiredPartNotTaken": "Bonusun vaxtı bitmiş hissəsi geri alınmadı, çünki o artıq silinmişdi."
     },
@@ -244,6 +245,22 @@
         "notAllowed": "Bu məbləği bu sifarişə tətbiq etmək olmur: limit aşılıb və ya bonus artıq tətbiq olunub.",
         "notEnough": "Bonus balansınız çatmır.",
         "unavailable": "Sifariş dəyişib. Səhifəni yeniləyin.",
+        "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+      }
+    },
+    "redemption": {
+      "title": "Tərəfdaşın bonus sorğusu",
+      "text": "Tərəfdaş bonusunuzdan xərcləmək istəyir. Məbləği yoxlayın, razısınızsa kodu göstərin və tərəfdaşa deyin. Tanımadığınız sorğuya kod verməyin.",
+      "request": "{partner}: {amount}",
+      "show": "Kodu göstər",
+      "wait": "Gözləyin…",
+      "codeLabel": "Təsdiq kodunuz",
+      "codeText": "Kodu yalnız tərəfdaşa deyin. Kod bir dəfə göstərilir: səhifəni yeniləsəniz itər, onda tərəfdaş yeni sorğu yaratmalıdır.",
+      "codeShown": "Kod göstərilib. İtibsə, tərəfdaşdan yeni sorğu istəyin.",
+      "timeLeft": "Qalan vaxt: {time}",
+      "errors": {
+        "expired": "Sorğunun vaxtı bitib və ya ləğv edilib.",
+        "shown": "Kod artıq göstərilib. Tərəfdaşdan yeni sorğu istəyin.",
         "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
       }
     }

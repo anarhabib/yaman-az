@@ -22,7 +22,7 @@ export function maxSpendable(input: SpendInput) {
 
 // Reads what a person typed: "12,5" and "12.50" are both fine.
 export function parseAmount(text: string) {
-  const clean = text.trim().replace(',', '.');
+  const clean = text.replace(/\s/g, '').replace(',', '.');
   const amount = Number(clean);
   const isMoney =
     clean !== '' && Number.isFinite(amount) && toCents(amount) / 100 === amount;

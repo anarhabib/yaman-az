@@ -13,7 +13,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | 04 | [04-admin-orders.md](04-admin-orders.md) | (c) admin: sifarişlər və müştərilər | hazır (2026-12-09) |
 | 05 | [05-bonus-core.md](05-bonus-core.md) | (d) bonus jurnalı və funksiyaları | hazır (2026-12-09) |
 | 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | hazır (2026-12-09) |
-| 07 | [07-partner-panel.md](07-partner-panel.md) | (d) tərəfdaş paneli və hesabat | gözləyir |
+| 07 | [07-partner-panel.md](07-partner-panel.md) | (d) tərəfdaş paneli və hesabat | hazır (2026-12-09) |
 | 08 | [08-deploy.md](08-deploy.md) | canlıya çıxarmaq | gözləyir |
 
 Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
@@ -42,6 +42,15 @@ Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
   - Müştəri bonusu yalnız AZN qiymətli və ya təsdiqlənmiş sifarişə tətbiq edir (USD/EUR sifarişdə "təsdiqdən sonra" yazılır). Bonus bir sifarişə bir dəfə tətbiq olunur, tətbiqdən sonra kabinetdə geri almaq yoxdur.
   - Adjust səbəbi müştərinin tarixçəsində olduğu kimi görünür (admin formasında yazılıb).
   - Açıq qalan: kabinetdə tarixçə son 50 əməliyyatla məhduddur. Test istifadəçisinə bonus verən brauzer testləri (`bonus-cabinet`, `bonus-admin`) müştərini, sifarişi və qaydanı `db:reset`-ə qədər saxlayır (jurnal silinmir); tur gizlədilir. Bonus qaydası testləri o vaxta qədər bir neçə eyni qayda sətri əlavə edir; pgTAP indi "hazırkı qayda"nı yoxlayır.
+- **07:** `/partner` paneli (AZ), kabinetdə sorğu və "Kodu göstər", admin paneldə `/admin/partners` hazırdır; 58 vahid, 257 baza (84-ü tərəfdaş üçün), 5 paralel və 124 brauzer testi (26-sı tərəfdaş üçün) keçir. Axın: tərəfdaş QR-ı oxuyur və ya mətnini yazır → ad ("Anar H.") və xərcləyə biləcəyi bonus görünür → məbləğ → 5 dəqiqəlik sorğu (heç nə xərclənmir) → müştəri kabinetdə (4 saniyədən bir yenilənir) "Kodu göstər" basır → 6 rəqəmli kod bir dəfə göstərilir, bazada yalnız duzlu hash saxlanır → tərəfdaş kodu yazır → bonus silinir. Qərarlar:
+  - Cədvəllər `partners`, `partner_members` (bir işçi bir tərəfdaşa aiddir), `redemption_requests`; `bonus_ledger.redemption_id` üçün xarici açar əlavə olundu. Cədvəlləri brauzerdən oxumaq olmur: tərəfdaş və müştəri yalnız `actor` yoxlayan funksiyalarla işləyir (`partner_lookup`, `create_redemption`, `show_redemption_code`, `confirm_redemption`, `cancel_redemption`, `partner_requests`, `pending_redemptions`, `partner_report`). Tərəfdaş müştərinin hesab nömrəsini heç vaxt görmür.
+  - `confirm_redemption` səhv kodda xəta atmır, nəticəni qaytarır (`wrong_code`, `locked`, `expired`, `closed`, `not_shown`, `not_enough`), çünki xəta cəhd sayını geri qaytarardı. Kilid sırası: sorğu sətri, sonra bonus hesabı. 8 paralel təsdiq bir dəfə xərcləyir; 8 paralel səhv kod cəhdi tam 5 cəhd sayır (kilid çıxarılanda testlər uğursuz olur, yoxlanıb).
+  - Panelə giriş: rol `partner` və aktiv tərəfdaşda üzvlük birlikdə lazımdır. Admin işçini e-poçtla əlavə edir (hesab əvvəlcə qeydiyyatdan keçməlidir), rol `partner` olur, çıxarılanda yenə `customer`. Menecer və admin işçi ola bilmir.
+  - Ödəniş faizi sorğu yaranan anda sorğuda saxlanır. Hesabat təsdiqlənmiş sorğulardan, Bakı vaxtı ilə aylıq; CSV: UTF-8 BOM, nöqtəli vergül, onluq vergül, `=+-@` ilə başlayan ad neytrallaşdırılır. Admin hesabatı hər tərəfdaş üçün tərəfdaş səhifəsindədir.
+  - Bonus limiti (`max_spend_percent`) tərəfdaşda tətbiq olunmur: plan onu yalnız sifariş üçün verir.
+  - Müştəri kabinetinin "Tarixçə"sində tərəfdaşda xərcləmə ayrıca mətnlə (`spendAtPartner`) görünür, səbəb sahəsində tərəfdaşın adı var.
+  - Rəqəmlər brauzerdə və Node-da fərqli yazılır (`100.00` və `100,00`), ona görə tərəfdaşın və kabinetin client komponentlərinə məbləğ hazır mətn kimi serverdən gəlir.
+  - QR kamera ilə oxunur: `qr-scanner` kitabxanası brauzerin öz oxuyucusunu (Chrome, Edge), o olmayanda (iPhone Safari, Firefox) öz dekoderini işlədir; kamera icazəsiz qalanda kodun mətni əllə yazılır. Kamera ilə oxutma real telefonda yoxlanmayıb. Məbləğ sahəsi mətn klaviaturası ilə açılır və `120.50` kimi nöqtəni də, vergülü də qəbul edir. Açıq qalan: Sorğu və kod müştəriyə bildirişlə çatmır, kabinet açıq olmalıdır. Tərəfdaşın və işçinin testlərdə yaranan sətirləri (sorğu, bonus) `db:reset`-ə qədər qalır; tərəfdaş söndürülür. Bütün tərəfdaşların aylıq yekun cədvəli (ödənişi bir yerdə görmək üçün) yoxdur, hesabat hər tərəfdaşın səhifəsindədir.
 
 ## Hər tapşırıqda
 

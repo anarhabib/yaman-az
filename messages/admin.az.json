@@ -18,7 +18,8 @@
     "info": "Info",
     "rates": "Məzənnə",
     "bonus": "Bonus",
-    "audit": "Jurnal"
+    "audit": "Jurnal",
+    "partners": "Tərəfdaşlar"
   },
   "signIn": {
     "title": "Admin panelə giriş",
@@ -226,7 +227,8 @@
         "refund": "Ləğvdən qaytarılıb",
         "expire": "Vaxtı bitib",
         "clawback": "Ləğvə görə geri alınıb",
-        "adjust": "Düzəliş"
+        "adjust": "Düzəliş",
+        "spendAtPartner": "Tərəfdaşda xərclənib"
       }
     },
     "adjust": {
@@ -240,6 +242,45 @@
       "reasonRequired": "Səbəbi yazın (ən azı 3 simvol).",
       "reload": "Səhifəni yeniləyin və yenidən göndərin.",
       "adminOnly": "Düzəlişi yalnız admin edə bilər."
+    }
+  },
+  "partners": {
+    "title": "Tərəfdaşlar",
+    "text": "Bonus qəbul edən otel, restoran və mağazalar. Ödəniş faizi hər tərəfdaş üçün ayrıca verilir: bonus xərclənəndə həmin anın faizi sorğuda saxlanır, sonradan dəyişmir.",
+    "adminOnly": "Tərəfdaşları yalnız admin idarə edə bilər.",
+    "back": "Tərəfdaşlara qayıt",
+    "newTitle": "Yeni tərəfdaş",
+    "empty": "Hələ tərəfdaş yoxdur.",
+    "name": "Ad",
+    "type": "Növ",
+    "percent": "Ödəniş faizi (%)",
+    "percentHint": "Xərclənən bonusun neçə faizini Yaman ödəyir.",
+    "active": "Aktiv",
+    "inactive": "Deaktiv",
+    "activeHint": "Deaktiv tərəfdaşın işçiləri paneldən istifadə edə bilmir.",
+    "create": "Tərəfdaşı əlavə et",
+    "types": {
+      "hotel": "Otel",
+      "restaurant": "Restoran",
+      "shop": "Mağaza"
+    },
+    "invalid": "Adı yazın (ən çox 80 simvol), növü seçin və faizi 0-100 arasında yazın (vergüldən sonra ən çox iki rəqəm).",
+    "workers": {
+      "title": "İşçilər",
+      "text": "İşçi əvvəlcə saytda qeydiyyatdan keçməlidir. E-poçtu yazılan hesab \"tərəfdaş\" roluna keçir; işçi çıxarılanda yenə müştəri olur. İşçi tərəfdaş panelinə /partner ünvanından daxil olur.",
+      "email": "İşçinin e-poçtu",
+      "add": "İşçi əlavə et",
+      "remove": "Çıxar",
+      "empty": "Hələ işçi yoxdur.",
+      "fullName": "Ad",
+      "phone": "Telefon",
+      "noName": "(adsız)",
+      "notFound": "Bu e-poçtla aktiv hesab tapılmadı.",
+      "notAllowed": "Bu hesab işçi ola bilməz: o, menecer, admin və ya başqa tərəfdaşın işçisidir.",
+      "emailRequired": "E-poçtu yazın."
+    },
+    "report": {
+      "title": "Aylıq hesabat"
     }
   }
 }

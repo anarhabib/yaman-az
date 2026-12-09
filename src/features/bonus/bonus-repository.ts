@@ -8,6 +8,8 @@ export type BonusEntry = {
   type: BonusEntryType;
   amount: number;
   reason: string | null;
+  // Set on a spend that was made at a partner.
+  redemptionId: string | null;
   createdAt: string;
 };
 
@@ -64,7 +66,7 @@ async function readLots(supabase: Supabase, userId: string) {
 async function readHistory(supabase: Supabase, userId: string) {
   const { data, error } = await supabase
     .from('bonus_ledger')
-    .select('id, type, amount, reason, created_at')
+    .select('id, type, amount, reason, redemption_id, created_at')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
@@ -76,6 +78,7 @@ async function readHistory(supabase: Supabase, userId: string) {
     type: entry.type as BonusEntryType,
     amount: entry.amount,
     reason: entry.reason,
+    redemptionId: entry.redemption_id,
     createdAt: entry.created_at,
   }));
 }

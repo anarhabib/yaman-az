@@ -1,0 +1,87 @@
+{
+  "common": {
+    "signOut": "Çıxış",
+    "wait": "Gözləyin…"
+  },
+  "nav": {
+    "title": "Yaman Tərəfdaş",
+    "operations": "Əməliyyat",
+    "report": "Hesabat"
+  },
+  "signIn": {
+    "title": "Tərəfdaş panelinə giriş",
+    "email": "E-poçt",
+    "password": "Parol",
+    "submit": "Daxil ol",
+    "wrongCredentials": "E-poçt və ya parol səhvdir.",
+    "notPartner": "Bu hesabın tərəfdaş panelinə icazəsi yoxdur."
+  },
+  "scan": {
+    "title": "Müştərinin QR kodu",
+    "text": "Müştəri kabinetinin \"Bonus\" bölməsində QR kodunu göstərir. QR tək başına bonus xərcləməyə imkan vermir: müştəri sonra kodu özü deyəcək.",
+    "open": "Kameranı aç",
+    "close": "Kameranı bağla",
+    "video": "Kameranın görüntüsü",
+    "cameraDenied": "Kameraya icazə verilmədi. Kodun mətnini aşağıya yazın.",
+    "manual": "QR kodun mətni",
+    "find": "Müştərini tap",
+    "invalid": "Kod düzgün deyil: 48 simvol (0-9 və a-f) olmalıdır.",
+    "notFound": "Müştəri tapılmadı. Müştəri kodu yeniləmiş ola bilər.",
+    "ownCode": "Öz kodunuzla əməliyyat etmək olmaz.",
+    "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+  },
+  "request": {
+    "title": "Bonus sorğusu",
+    "customer": "Müştəri: {name}",
+    "available": "Xərcləyə biləcəyi bonus: {amount}",
+    "amount": "Xərclənəcək məbləğ (AZN)",
+    "amountExample": "məsələn, 120.50",
+    "submit": "Sorğu göndər",
+    "another": "Başqa müştəri",
+    "created": "Sorğu göndərildi. Müştəri kabinetində kodu göstərəcək.",
+    "errors": {
+      "amount": "Məbləği düzgün yazın (məsələn, 120.50 və ya 120,50; nöqtə və ya vergüldən sonra ən çox iki rəqəm).",
+      "notEnough": "Müştərinin bonusu bu məbləğə çatmır.",
+      "notFound": "Müştəri tapılmadı. Kodu yenidən oxudun.",
+      "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+    }
+  },
+  "open": {
+    "title": "Açıq sorğular",
+    "empty": "Açıq sorğu yoxdur.",
+    "request": "{customer}: {amount}",
+    "waiting": "Müştəri kodu hələ göstərməyib.",
+    "shown": "Müştəri kodu göstərib: ondan soruşun.",
+    "timeLeft": "Qalan vaxt: {time}",
+    "code": "Müştərinin dediyi kod (6 rəqəm)",
+    "confirm": "Təsdiq et",
+    "cancel": "Sorğunu ləğv et",
+    "cancelled": "Sorğu ləğv edildi."
+  },
+  "outcome": {
+    "confirmed": "Bonus xərcləndi: {amount}.",
+    "wrongCode": "Kod səhvdir. Qalan cəhd: {count}.",
+    "locked": "Beş səhv cəhd oldu, sorğu bağlandı. Yeni sorğu göndərin.",
+    "expired": "Sorğunun vaxtı bitib. Yeni sorğu göndərin.",
+    "closed": "Bu sorğu artıq bağlanıb.",
+    "notShown": "Müştəri kodu hələ göstərməyib.",
+    "notEnough": "Müştərinin bonusu artıq çatmır, sorğu ləğv edildi.",
+    "invalidCode": "Kod 6 rəqəm olmalıdır.",
+    "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
+  },
+  "report": {
+    "title": "Aylıq hesabat",
+    "text": "Təsdiqlənmiş əməliyyatlar, Bakı vaxtı ilə. Ödəniləcək məbləğ əməliyyat anındakı faizlə hesablanır.",
+    "previous": "Əvvəlki ay",
+    "next": "Növbəti ay",
+    "csv": "CSV yüklə",
+    "empty": "Bu ayda təsdiqlənmiş əməliyyat yoxdur.",
+    "time": "Vaxt",
+    "customer": "Müştəri",
+    "amount": "Bonus (AZN)",
+    "percent": "Ödəniş faizi",
+    "reimbursement": "Ödəniləcək (AZN)",
+    "total": "Cəmi",
+    "count": "Əməliyyat sayı: {count}"
+  }
+}
