@@ -6,5 +6,9 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  test: { include: ['tests/**/*.test.ts'] },
+  // tests/parallel needs the database, so it has its own command and config.
+  test: {
+    include: ['tests/**/*.test.ts'],
+    exclude: ['tests/parallel/**', 'node_modules/**'],
+  },
 });

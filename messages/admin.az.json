@@ -121,7 +121,10 @@
     "starsRange": "Ulduz sayı 1-5 olmalıdır.",
     "departureHasOrders": "Bu tarixə sifariş var, ona görə tarixi və ya turu silmək olmur. Turu gizlətmək üçün statusunu qaralama edin.",
     "orderChanged": "Sifarişin statusu artıq dəyişib. Səhifəni yeniləyin.",
-    "rateRequired": "Məzənnə müsbət ədəd olmalıdır."
+    "rateRequired": "Məzənnə müsbət ədəd olmalıdır.",
+    "notAllowed": "Bu sorğuya icazə verilmir.",
+    "notEnoughBonus": "Bonus kifayət etmir.",
+    "customerMissing": "Müştəri tapılmadı."
   },
   "orderStatus": {
     "new": "Yeni",
@@ -166,7 +169,11 @@
     "noName": "Adsız",
     "orders": "Sifariş: {count}",
     "role": "Rol",
-    "you": "öz rolunuzu dəyişə bilməzsiniz"
+    "you": "öz rolunuzu dəyişə bilməzsiniz",
+    "activeOnly": "Yalnız aktivlər",
+    "inactive": "Deaktiv",
+    "deactivate": "Deaktiv et",
+    "activate": "Aktiv et"
   },
   "roles": {
     "customer": "Müştəri",
