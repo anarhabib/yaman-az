@@ -87,6 +87,20 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  /*
+   * iPhone Safari draws a date field with its own width and ignores the grid
+   * column, so it spills out of the card and sits left of the other fields.
+   * Taking the native look away makes it follow width, height and padding like
+   * a text field; the date picker still opens on tap.
+   */
+  input[type='date'] {
+    @apply block max-w-full min-w-0 text-left appearance-none;
+  }
+
+  input[type='date']::-webkit-date-and-time-value {
+    @apply text-left;
+  }
+
   h1,
   h2,
   h3 {
