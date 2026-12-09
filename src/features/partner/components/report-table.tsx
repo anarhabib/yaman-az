@@ -16,9 +16,18 @@ import { type ReportRow, sumReport } from '../report';
 
 const text = partnerText.report;
 
+// On a phone the table becomes a list of cards: every row is one card, and a
+// cell that has a label (data-label) shows it above its value, so the
+// columns do not need to scroll sideways. The page holds one set of rows
+// either way. From the "md" width on it is the plain table.
+const cardCell = 'max-md:p-0 max-md:whitespace-normal';
+const labelled =
+  'max-md:text-left max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-normal max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]';
+const cardRow = 'max-md:grid max-md:gap-x-3 max-md:gap-y-2 max-md:p-3';
+
 function ReportHead() {
   return (
-    <TableHeader>
+    <TableHeader className="max-md:sr-only">
       <TableRow>
         <TableHead>{text.time}</TableHead>
         <TableHead>{text.customer}</TableHead>
@@ -30,16 +39,28 @@ function ReportHead() {
   );
 }
 
+// Time on the right of the first line of the card, the name on the left.
+const timeCell = `${cardCell} text-muted-foreground max-md:col-start-3 max-md:row-start-1 max-md:text-right max-md:text-xs md:text-foreground`;
+const nameCell = `${cardCell} max-md:col-span-2 max-md:row-start-1 max-md:text-base max-md:font-medium`;
+const valueCell = `${cardCell} ${labelled} text-right`;
+
 function ReportLine({ row }: { row: ReportRow }) {
   return (
-    <TableRow>
-      <TableCell>{formatDateTime(row.confirmedAt)}</TableCell>
-      <TableCell>{row.customerName}</TableCell>
-      <TableCell className="text-right">
+    <TableRow className={`${cardRow} max-md:grid-cols-[1fr_1fr_auto]`}>
+      <TableCell className={timeCell}>
+        {formatDateTime(row.confirmedAt)}
+      </TableCell>
+      <TableCell className={nameCell}>{row.customerName}</TableCell>
+      <TableCell data-label={text.amount} className={valueCell}>
         {formatBonus(row.amount, 'az')}
       </TableCell>
-      <TableCell className="text-right">{row.percent}%</TableCell>
-      <TableCell className="text-right">
+      <TableCell data-label={text.percent} className={valueCell}>
+        {row.percent}%
+      </TableCell>
+      <TableCell
+        data-label={text.reimbursement}
+        className={`${valueCell} max-md:font-semibold`}
+      >
         {formatBonus(row.reimbursement, 'az')}
       </TableCell>
     </TableRow>
@@ -50,16 +71,16 @@ function ReportTotals({ rows }: { rows: ReportRow[] }) {
   const total = sumReport(rows);
 
   return (
-    <TableFooter>
-      <TableRow>
-        <TableCell colSpan={2}>
+    <TableFooter className="max-md:mt-1 max-md:block max-md:rounded-2xl">
+      <TableRow className={`${cardRow} max-md:grid-cols-2`}>
+        <TableCell colSpan={2} className={`${cardCell} max-md:col-span-2`}>
           {text.total}. {text.count.replace('{count}', String(total.count))}
         </TableCell>
-        <TableCell className="text-right">
+        <TableCell data-label={text.amount} className={valueCell}>
           {formatBonus(total.amount, 'az')}
         </TableCell>
-        <TableCell />
-        <TableCell className="text-right">
+        <TableCell className="max-md:hidden" />
+        <TableCell data-label={text.reimbursement} className={valueCell}>
           {formatBonus(total.reimbursement, 'az')}
         </TableCell>
       </TableRow>
@@ -74,9 +95,9 @@ export function ReportTable({ rows }: { rows: ReportRow[] }) {
 
   return (
     <Card className="px-3 py-2">
-      <Table>
+      <Table className="max-md:block">
         <ReportHead />
-        <TableBody>
+        <TableBody className="max-md:block">
           {rows.map((row, index) => (
             <ReportLine key={index} row={row} />
           ))}
