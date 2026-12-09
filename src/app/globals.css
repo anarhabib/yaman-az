@@ -91,11 +91,13 @@
    * A date field looks different in every phone browser: iPhone Safari gives
    * it its own width and keeps the text at the top, and an empty one looks
    * like a blank box. Taking the native look away makes it follow the grid
-   * column and the field height like a text field; the calendar icon shows
-   * what it is, and the whole field opens the picker on tap.
+   * column and the field height like a text field. The field is a flex row
+   * with no vertical padding, because iPhone Safari keeps the text at the top
+   * of a plain block. The calendar icon shows what it is, and the whole field
+   * opens the picker on tap.
    */
   input[type='date'] {
-    @apply relative block max-w-full min-w-0 appearance-none pr-10 text-left;
+    @apply relative flex max-w-full min-w-0 appearance-none items-center py-0 pr-10 text-left leading-6;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234b5953' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
@@ -103,7 +105,7 @@
   }
 
   input[type='date']::-webkit-date-and-time-value {
-    @apply m-0 flex min-h-6 items-center text-left;
+    @apply m-0 min-h-0 p-0 text-left leading-6;
   }
 
   input[type='date']::-webkit-datetime-edit {
