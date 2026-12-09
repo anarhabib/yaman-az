@@ -8,7 +8,7 @@ export function SiteFooter() {
   const translate = useTranslations('contact');
 
   return (
-    <footer className="mt-20 p-2 sm:p-3">
+    <footer className="mt-20 p-(--frame-inset)">
       <div className="bg-ink overflow-hidden rounded-3xl pt-12 text-white">
         <div className="wrap grid gap-8 md:grid-cols-[2fr_1fr_1fr]">
           <div>

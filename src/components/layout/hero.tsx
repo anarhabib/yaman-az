@@ -10,8 +10,8 @@ export function Hero({ tours }: { tours: Tour[] }) {
   const featured = tours.find((tour) => tour.isFeatured) ?? tours[0];
 
   return (
-    <section className="p-2 sm:p-3">
-      <div className="bg-ink relative isolate flex min-h-176 overflow-hidden rounded-3xl lg:h-[calc(100svh-1.5rem)] lg:max-h-232">
+    <section className="p-(--frame-inset)">
+      <div className="bg-ink relative isolate flex min-h-176 overflow-hidden rounded-3xl lg:h-[calc(100svh-var(--frame-inset)*2)] lg:max-h-232">
         <HeroBackdrop />
         <div className="wrap grid content-end gap-10 pt-[calc(25vw+7rem)] pb-6 sm:pb-10 lg:grid-cols-[1fr_auto_1fr] lg:content-stretch lg:items-center lg:gap-8 lg:pt-32">
           <HeroIntro />

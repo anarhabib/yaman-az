@@ -10,11 +10,14 @@ import { Textarea } from '@/components/ui/textarea';
 
 import { adminText } from '../admin-text';
 
-type TextFieldProps = ComponentProps<'input'> & { label: string };
+type TextFieldProps = ComponentProps<'input'> & {
+  label: string;
+  hint?: string;
+};
 
-export function TextField({ label, ...input }: TextFieldProps) {
+export function TextField({ label, hint, ...input }: TextFieldProps) {
   return (
-    <Labelled label={label}>
+    <Labelled label={label} hint={hint}>
       <Input {...input} />
     </Labelled>
   );

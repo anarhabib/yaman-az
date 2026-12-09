@@ -23,32 +23,41 @@ function PercentField(props: ComponentProps<typeof TextField>) {
   );
 }
 
+function RuleFields({ current }: { current?: Rule }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-3">
+      <PercentField
+        label={text.earn}
+        hint={text.earnHint}
+        name="earnPercent"
+        defaultValue={current?.earn_percent}
+      />
+      <PercentField
+        label={text.maxSpend}
+        hint={text.maxSpendHint}
+        name="maxSpendPercent"
+        defaultValue={current?.max_spend_percent}
+      />
+      <TextField
+        label={text.months}
+        hint={text.monthsHint}
+        name="validMonths"
+        type="number"
+        step="1"
+        min="1"
+        max="120"
+        required
+        defaultValue={current?.valid_months}
+      />
+    </div>
+  );
+}
+
 // The fields start with the rule that counts now, so a change is one edit.
 export function RuleForm({ current }: { current?: Rule }) {
   return (
     <EditForm action={addBonusRule} submitLabel={text.add}>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <PercentField
-          label={`${text.earn}. ${text.earnHint}`}
-          name="earnPercent"
-          defaultValue={current?.earn_percent}
-        />
-        <PercentField
-          label={`${text.maxSpend}. ${text.maxSpendHint}`}
-          name="maxSpendPercent"
-          defaultValue={current?.max_spend_percent}
-        />
-        <TextField
-          label={`${text.months}. ${text.monthsHint}`}
-          name="validMonths"
-          type="number"
-          step="1"
-          min="1"
-          max="120"
-          required
-          defaultValue={current?.valid_months}
-        />
-      </div>
+      <RuleFields current={current} />
     </EditForm>
   );
 }

@@ -30,8 +30,8 @@ function SignInFields() {
 
 export default function PartnerSignInPage() {
   return (
-    <main className="min-h-svh p-2 sm:p-3">
-      <div className="bg-ink relative isolate grid min-h-[calc(100svh-1.5rem)] place-items-center overflow-hidden rounded-3xl p-4">
+    <main className="min-h-svh p-(--frame-inset)">
+      <div className="bg-ink relative isolate grid min-h-[calc(100svh-var(--frame-inset)*2)] place-items-center overflow-hidden rounded-3xl p-4">
         <HeroPhoto src="/photos/balaken.jpg" />
         <Card className="motion-safe:animate-rise w-full max-w-md">
           <CardContent>

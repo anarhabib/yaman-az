@@ -12,7 +12,7 @@ type PageHeroProps = {
 
 export function PageHero(props: PageHeroProps) {
   return (
-    <section className="p-2 sm:p-3">
+    <section className="p-(--frame-inset)">
       <div className="bg-ink relative isolate flex min-h-80 items-end overflow-hidden rounded-3xl md:min-h-112">
         {props.image && (
           <HeroPhoto src={props.image} transitionName={props.transitionName} />
