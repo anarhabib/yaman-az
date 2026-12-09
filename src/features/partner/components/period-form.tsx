@@ -2,16 +2,16 @@ import { Labelled } from '@/components/common/labelled';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import type { ReportPeriod } from '../report-period';
-
-const text = partnerText.report;
 
 type PeriodFormProps = { period: ReportPeriod; pagePath: string };
 
 // Any two days. A plain form that opens the page with ?from=&to=, so it works
 // without a script, and the address of the result can be kept or sent.
 export function PeriodForm({ period, pagePath }: PeriodFormProps) {
+  const text = usePartnerText().report;
+
   return (
     <form
       action={pagePath}

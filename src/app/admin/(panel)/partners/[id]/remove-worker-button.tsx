@@ -4,7 +4,7 @@ import { startTransition, useActionState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { removePartnerWorker } from '@/features/admin/actions/partners';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { FormErrors } from '@/features/admin/components/form-errors';
 
 type RemoveWorkerButtonProps = {
@@ -14,6 +14,7 @@ type RemoveWorkerButtonProps = {
 };
 
 export function RemoveWorkerButton(props: RemoveWorkerButtonProps) {
+  const adminText = useAdminText();
   const [error, remove, isPending] = useActionState(
     () => removePartnerWorker(props.partnerId, props.workerId),
     '',

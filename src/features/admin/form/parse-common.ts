@@ -1,6 +1,6 @@
 import { locales } from '@/types/tour';
 
-import { adminText } from '../admin-text';
+import type { AdminText } from '../admin-text';
 import { readText } from './read-form';
 import { slugify } from './slug';
 
@@ -21,6 +21,7 @@ export function parseTranslations<Fields>(
 export function parseIdentity(
   form: FormData,
   translations: { locale: string; title: string }[],
+  adminText: AdminText,
 ) {
   const errors: string[] = [];
   const title = translations.find((text) => text.locale === 'az')?.title ?? '';

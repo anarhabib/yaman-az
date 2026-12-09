@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { createSessionClient } from '@/lib/supabase/server-client';
 
-import { adminText } from '../admin-text';
+import { getAdminText } from '../admin-text.server';
 import { getStaff } from '../auth';
 import { readText } from '../form/read-form';
 import type { FormState } from './save';
@@ -13,6 +13,7 @@ export async function signIn(
   _state: FormState,
   form: FormData,
 ): Promise<FormState> {
+  const adminText = await getAdminText();
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.signInWithPassword({
     email: readText(form, 'email'),

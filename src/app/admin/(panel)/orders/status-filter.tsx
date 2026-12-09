@@ -1,11 +1,12 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { orderStatuses } from '@/features/admin/order-status';
 import type { OrderStatus } from '@/features/orders/order-repository';
 
 export function StatusFilter({ current }: { current?: OrderStatus }) {
+  const adminText = useAdminText();
   const options = [undefined, ...orderStatuses];
 
   return (

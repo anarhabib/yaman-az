@@ -1,10 +1,8 @@
 import { parseAmount } from '@/features/bonus/spend-limit';
 
-import { adminText } from '../admin-text';
+import type { AdminText } from '../admin-text';
 import { type ParseResult, toResult } from './parse-result';
 import { readText } from './read-form';
-
-const text = adminText.bonus;
 
 function inRange(value: number | null, min: number, max: number) {
   return value !== null && value >= min && value <= max;
@@ -16,7 +14,10 @@ export type RuleInput = {
   valid_months: number;
 };
 
-export function parseRule(form: FormData): ParseResult<RuleInput> {
+export function parseRule(
+  form: FormData,
+  adminText: AdminText,
+): ParseResult<RuleInput> {
   const earn = parseAmount(readText(form, 'earnPercent'));
   const spend = parseAmount(readText(form, 'maxSpendPercent'));
   const months = parseAmount(readText(form, 'validMonths'));
@@ -32,7 +33,7 @@ export function parseRule(form: FormData): ParseResult<RuleInput> {
       max_spend_percent: spend ?? 0,
       valid_months: months ?? 0,
     },
-    isValid ? [] : [text.rules.invalid],
+    isValid ? [] : [adminText.bonus.rules.invalid],
   );
 }
 
@@ -44,7 +45,12 @@ export type AdjustmentInput = {
 
 const minReasonLength = 3;
 
-export function parseAdjustment(form: FormData): ParseResult<AdjustmentInput> {
+export function parseAdjustment(
+  form: FormData,
+  adminText: AdminText,
+): ParseResult<AdjustmentInput> {
+  const text = adminText.bonus;
+
   const amount = parseAmount(readText(form, 'amount'));
   const reason = readText(form, 'reason');
   const requestKey = readText(form, 'requestKey');

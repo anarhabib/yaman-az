@@ -15,6 +15,7 @@ Hər tapşırıq ayrı sessiyada görülür. Yeni sessiyada belə yaz:
 | 06 | [06-bonus-ui.md](06-bonus-ui.md) | (d) kabinetdə və admin paneldə bonus | hazır (2026-12-09) |
 | 07 | [07-partner-panel.md](07-partner-panel.md) | (d) tərəfdaş paneli və hesabat | hazır (2026-12-09) |
 | 08 | [08-deploy.md](08-deploy.md) | canlıya çıxarmaq | gözləyir |
+| 09 | [09-panel-languages.md](09-panel-languages.md) | admin və tərəfdaş panellərində az, ru, en | hazır (2026-12-09) |
 
 Sıra ilə görülür: hər tapşırıq əvvəlkilərə söykənir.
 

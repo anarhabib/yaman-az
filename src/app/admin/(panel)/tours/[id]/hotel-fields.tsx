@@ -1,9 +1,11 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { TextField } from '@/features/admin/components/inputs';
 
 type HotelFieldsProps = { name?: string; stars?: number };
 
 export function HotelFields({ name, stars }: HotelFieldsProps) {
+  const adminText = useAdminText();
+
   return (
     <>
       <TextField

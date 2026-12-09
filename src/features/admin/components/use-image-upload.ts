@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { createClientInBrowser } from '@/lib/supabase/browser-client';
 import { imageBucket } from '@/lib/supabase/image-url';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 // The file goes straight to storage with the signed-in user's own rights.
 async function upload(file: File): Promise<string> {
@@ -20,6 +20,7 @@ async function upload(file: File): Promise<string> {
 }
 
 export function useImageUpload(initial: string[], isSingle: boolean) {
+  const adminText = useAdminText();
   const [paths, setPaths] = useState(initial);
   const [isUploading, setUploading] = useState(false);
   const [error, setError] = useState('');

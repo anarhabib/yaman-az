@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { saveTour } from '@/features/admin/actions/content';
 import { DeleteButton } from '@/features/admin/components/delete-button';
 import { DepartureEditor } from '@/features/admin/components/departure-editor';
@@ -12,6 +12,7 @@ import { TourTexts } from './tour-texts';
 export default async function EditTourPage({
   params,
 }: PageProps<'/admin/tours/[id]'>) {
+  const adminText = await getAdminText();
   const { tour, countries } = await loadTourForm((await params).id);
 
   return (

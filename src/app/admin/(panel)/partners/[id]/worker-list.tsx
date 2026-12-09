@@ -7,11 +7,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 
 import { RemoveWorkerButton } from './remove-worker-button';
-
-const text = adminText.partners.workers;
 
 export type Worker = {
   user_id: string;
@@ -27,6 +25,8 @@ function WorkerRow({
   partnerId: string;
   worker: Worker;
 }) {
+  const text = useAdminText().partners.workers;
+
   return (
     <TableRow>
       <TableCell>{worker.full_name || text.noName}</TableCell>
@@ -46,6 +46,8 @@ function WorkerRow({
 type WorkerListProps = { partnerId: string; workers: Worker[] };
 
 export function WorkerList({ partnerId, workers }: WorkerListProps) {
+  const text = useAdminText().partners.workers;
+
   if (workers.length === 0) {
     return <p className="text-muted-foreground">{text.empty}</p>;
   }

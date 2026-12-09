@@ -1,4 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { useAdminText } from '@/features/admin/admin-text';
+import { usePanelLocale } from '@/features/panel/panel-locale';
 
 import type { OrderPageData } from './load-order';
 import { type Fact, orderFacts } from './order-facts';
@@ -21,11 +23,14 @@ function FactItem({ fact }: { fact: Fact }) {
 }
 
 export function OrderDetails({ order }: { order: OrderPageData['order'] }) {
+  const text = useAdminText().orders;
+  const locale = usePanelLocale();
+
   return (
     <Card>
       <CardContent>
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-          {orderFacts(order).map((fact) => (
+          {orderFacts(order, text, locale).map((fact) => (
             <FactItem key={fact.label} fact={fact} />
           ))}
         </dl>

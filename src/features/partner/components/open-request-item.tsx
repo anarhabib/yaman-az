@@ -8,12 +8,11 @@ import { Button } from '@/components/ui/button';
 
 import { cancelRequest } from '../actions/request';
 import type { OpenRequest } from '../open-requests';
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import { ConfirmForm } from './confirm-form';
 
-const text = partnerText.open;
-
 function CancelButton({ requestId }: { requestId: string }) {
+  const text = usePartnerText().open;
   const [isPending, startTransition] = useTransition();
 
   function cancel() {
@@ -30,6 +29,7 @@ function CancelButton({ requestId }: { requestId: string }) {
 }
 
 export function OpenRequestItem({ request }: { request: OpenRequest }) {
+  const text = usePartnerText().open;
   const timeLeft = useTimeLeft(request.expiresAt);
 
   return (

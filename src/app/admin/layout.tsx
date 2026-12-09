@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale } from 'next-intl/server';
 
 import { fontClasses } from '@/lib/fonts';
 
@@ -9,10 +11,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminRootLayout({ children }: LayoutProps<'/admin'>) {
+// The panel is outside the locale routing: its language is the staff's choice,
+// kept in a cookie.
+export default async function AdminRootLayout({
+  children,
+}: LayoutProps<'/admin'>) {
   return (
-    <html lang="az" className={fontClasses} data-scroll-behavior="smooth">
-      <body>{children}</body>
+    <html
+      lang={await getLocale()}
+      className={fontClasses}
+      data-scroll-behavior="smooth"
+    >
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
     </html>
   );
 }

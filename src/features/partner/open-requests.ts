@@ -14,7 +14,7 @@ export type OpenRequest = {
 };
 
 // The requests of the worker's partner that wait for a code.
-export async function readOpenRequests(userId: string) {
+export async function readOpenRequests(userId: string, locale: string) {
   const { data, error } = await createServiceClient().rpc('partner_requests', {
     actor: userId,
   });
@@ -23,7 +23,7 @@ export async function readOpenRequests(userId: string) {
   return data.map((request): OpenRequest => ({
     id: request.id,
     customerName: request.customer_name,
-    amountText: formatBonus(request.amount, 'az'),
+    amountText: formatBonus(request.amount, locale),
     expiresAt: request.expires_at,
     isCodeShown: request.code_shown,
     triesLeft: request.tries_left,

@@ -5,11 +5,12 @@ import { ViewTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { DepartureRow, type DepartureValue } from './departure-row';
 import { useDepartureRows } from './use-departure-rows';
 
 export function DepartureEditor({ initial }: { initial: DepartureValue[] }) {
+  const adminText = useAdminText();
   const { rows, add, remove } = useDepartureRows(initial);
 
   return (

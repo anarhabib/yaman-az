@@ -1,6 +1,6 @@
 import { currencies } from '@/types/tour';
 
-import { adminText } from '../admin-text';
+import type { AdminText } from '../admin-text';
 import { readList } from './read-form';
 
 export function parseDepartures(form: FormData) {
@@ -37,7 +37,10 @@ function isValid(departure: Departure): boolean {
   );
 }
 
-export function checkDepartures(departures: Departure[]): string[] {
+export function checkDepartures(
+  departures: Departure[],
+  adminText: AdminText,
+): string[] {
   return departures.flatMap((departure, index) =>
     isValid(departure)
       ? []

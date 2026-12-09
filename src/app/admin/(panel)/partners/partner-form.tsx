@@ -6,12 +6,10 @@ import {
   NativeSelectOption,
 } from '@/components/ui/native-select';
 import { savePartner } from '@/features/admin/actions/partners';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextField } from '@/features/admin/components/inputs';
 import { partnerTypes } from '@/features/admin/form/parse-partner';
-
-const text = adminText.partners;
 
 export type PartnerRecord = {
   id: string;
@@ -22,6 +20,8 @@ export type PartnerRecord = {
 };
 
 function TypeField({ value }: { value?: string }) {
+  const text = useAdminText().partners;
+
   return (
     <Labelled label={text.type}>
       <NativeSelect name="type" defaultValue={value ?? 'hotel'}>
@@ -36,6 +36,8 @@ function TypeField({ value }: { value?: string }) {
 }
 
 function PartnerFields({ partner }: { partner?: PartnerRecord }) {
+  const text = useAdminText().partners;
+
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       <TextField
@@ -63,6 +65,8 @@ function PartnerFields({ partner }: { partner?: PartnerRecord }) {
 }
 
 function ActiveField({ isActive }: { isActive: boolean }) {
+  const text = useAdminText().partners;
+
   return (
     <Label className="min-h-11 gap-3 self-start">
       <Checkbox
@@ -78,6 +82,9 @@ function ActiveField({ isActive }: { isActive: boolean }) {
 // One form for a new partner and for a change: with a partner it saves that
 // one, without it adds a new one.
 export function PartnerForm({ partner }: { partner?: PartnerRecord }) {
+  const adminText = useAdminText();
+  const text = useAdminText().partners;
+
   return (
     <EditForm
       action={savePartner.bind(null, partner?.id ?? null)}

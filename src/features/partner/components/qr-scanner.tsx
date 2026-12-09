@@ -5,10 +5,8 @@ import type { RefObject } from 'react';
 
 import { Button } from '@/components/ui/button';
 
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import { useQrScanner } from './use-qr-scanner';
-
-const text = partnerText.scan;
 
 type CameraViewProps = {
   videoRef: RefObject<HTMLVideoElement | null>;
@@ -16,6 +14,8 @@ type CameraViewProps = {
 };
 
 function CameraView({ videoRef, onClose }: CameraViewProps) {
+  const text = usePartnerText().scan;
+
   return (
     <>
       <video
@@ -36,6 +36,7 @@ function CameraView({ videoRef, onClose }: CameraViewProps) {
 // A button that opens the camera and reads the customer's QR code. The form
 // below it takes the text when the camera is not allowed.
 export function QrScanner({ onScan }: { onScan: (text: string) => void }) {
+  const text = usePartnerText().scan;
   const { videoRef, state, open, close } = useQrScanner(onScan);
 
   return (

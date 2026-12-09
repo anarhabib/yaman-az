@@ -1,13 +1,12 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { requireStaff } from '@/features/admin/auth';
 
 import { PartnerForm } from './partner-form';
 import { PartnerTable } from './partner-table';
 
-const text = adminText.partners;
-
 export default async function PartnersPage() {
+  const text = (await getAdminText()).partners;
   const { supabase, role } = await requireStaff();
   if (role !== 'admin') return <p>{text.adminOnly}</p>;
 

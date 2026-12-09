@@ -2,13 +2,30 @@
 
 import { Input } from '@/components/ui/input';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { ImagePreview } from './image-preview';
 import { useImageUpload } from './use-image-upload';
 
 type UploaderProps = { initial: string[]; isSingle?: boolean };
 
+function PreviewList({
+  images,
+}: {
+  images: ReturnType<typeof useImageUpload>;
+}) {
+  return (
+    <ul className="flex flex-wrap gap-3">
+      {images.paths.map((path) => (
+        <li key={path}>
+          <ImagePreview path={path} onRemove={() => images.remove(path)} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ImageUploader({ initial, isSingle = false }: UploaderProps) {
+  const adminText = useAdminText();
   const images = useImageUpload(initial, isSingle);
 
   return (
@@ -19,13 +36,7 @@ export function ImageUploader({ initial, isSingle = false }: UploaderProps) {
       <legend className="mb-2 text-xl font-semibold">
         {adminText.images.title}
       </legend>
-      <ul className="flex flex-wrap gap-3">
-        {images.paths.map((path) => (
-          <li key={path}>
-            <ImagePreview path={path} onRemove={() => images.remove(path)} />
-          </li>
-        ))}
-      </ul>
+      <PreviewList images={images} />
       <Input
         type="file"
         aria-label={adminText.images.upload}

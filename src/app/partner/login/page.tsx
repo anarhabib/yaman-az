@@ -1,14 +1,16 @@
 import { HeroPhoto } from '@/components/common/hero-photo';
 import { Card, CardContent } from '@/components/ui/card';
+import { PanelLocaleSwitcher } from '@/features/panel/components/panel-locale-switcher';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextField } from '@/features/admin/components/inputs';
 import { readQrToken } from '@/features/partner/qr-token';
 import { signInPartner } from '@/features/partner/actions/session';
-import { partnerText } from '@/features/partner/partner-text';
-
-const text = partnerText.signIn;
+import { usePartnerText } from '@/features/partner/partner-text';
+import { getPartnerText } from '@/features/partner/partner-text.server';
 
 function SignInFields({ code }: { code: string }) {
+  const text = usePartnerText().signIn;
+
   return (
     <>
       <input type="hidden" name="code" value={code} />
@@ -33,6 +35,7 @@ function SignInFields({ code }: { code: string }) {
 export default async function PartnerSignInPage({
   searchParams,
 }: PageProps<'/partner/login'>) {
+  const text = (await getPartnerText()).signIn;
   const { code } = await searchParams;
   const startCode = typeof code === 'string' ? readQrToken(code) : '';
 
@@ -46,6 +49,7 @@ export default async function PartnerSignInPage({
             <EditForm action={signInPartner} submitLabel={text.submit}>
               <SignInFields code={startCode} />
             </EditForm>
+            <PanelLocaleSwitcher className="text-muted-foreground mt-3 justify-center" />
           </CardContent>
         </Card>
       </div>

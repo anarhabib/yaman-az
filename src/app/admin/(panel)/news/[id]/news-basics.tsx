@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { StatusField, TextField } from '@/features/admin/components/inputs';
 import { getBakuToday } from '@/utils/baku-date';
 
@@ -7,6 +7,8 @@ type NewsBasicsProps = {
 };
 
 export function NewsBasics({ item }: NewsBasicsProps) {
+  const adminText = useAdminText();
+
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       <TextField

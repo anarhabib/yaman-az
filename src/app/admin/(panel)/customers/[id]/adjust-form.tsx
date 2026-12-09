@@ -3,11 +3,9 @@
 import { useState } from 'react';
 
 import { type AdjustState, adjustBonus } from '@/features/admin/actions/bonus';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextArea, TextField } from '@/features/admin/components/inputs';
-
-const text = adminText.bonus.adjust;
 
 // The request key is made again after every saved correction. The database
 // ignores a key it has seen, so a reused key would change nothing.
@@ -30,6 +28,8 @@ function useAdjustment(customerId: string, firstRequestKey: string) {
 }
 
 function AdjustFields() {
+  const text = useAdminText().bonus.adjust;
+
   return (
     <>
       <div className="max-w-xs">
@@ -50,6 +50,7 @@ function AdjustFields() {
 type AdjustFormProps = { customerId: string; firstRequestKey: string };
 
 export function AdjustForm({ customerId, firstRequestKey }: AdjustFormProps) {
+  const text = useAdminText().bonus.adjust;
   const { requestKey, isSaved, submit } = useAdjustment(
     customerId,
     firstRequestKey,

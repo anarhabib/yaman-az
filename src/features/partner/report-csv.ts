@@ -1,9 +1,7 @@
 import { formatDateTime } from '@/utils/format';
 
-import { partnerText } from './partner-text';
+import type { PartnerText } from './partner-text';
 import type { ReportRow } from './report';
-
-const text = partnerText.report;
 
 // A spreadsheet runs a cell that begins with one of these as a formula, and
 // the customer's name is typed by the customer.
@@ -23,9 +21,9 @@ function numberCell(value: number) {
   return value.toFixed(2).replace('.', ',');
 }
 
-function rowCells(row: ReportRow) {
+function rowCells(row: ReportRow, locale: string) {
   return [
-    textCell(formatDateTime(row.confirmedAt)),
+    textCell(formatDateTime(row.confirmedAt, locale)),
     textCell(row.customerName),
     numberCell(row.amount),
     numberCell(row.percent),
@@ -36,7 +34,11 @@ function rowCells(row: ReportRow) {
 const byteOrderMark = '\uFEFF';
 
 // The mark tells Excel that the file is UTF-8, so ə, ş and ğ stay whole.
-export function buildReportCsv(rows: ReportRow[]) {
+export function buildReportCsv(
+  rows: ReportRow[],
+  text: PartnerText['report'],
+  locale: string,
+) {
   const head = [
     text.time,
     text.customer,
@@ -44,13 +46,20 @@ export function buildReportCsv(rows: ReportRow[]) {
     text.percent,
     text.reimbursement,
   ].map(textCell);
-  const lines = [head, ...rows.map(rowCells)].map((cells) => cells.join(';'));
+  const lines = [head, ...rows.map((row) => rowCells(row, locale))].map(
+    (cells) => cells.join(';'),
+  );
 
   return `${byteOrderMark}${lines.join('\r\n')}\r\n`;
 }
 
-export function csvResponse(rows: ReportRow[], fileName: string) {
-  return new Response(buildReportCsv(rows), {
+export function csvResponse(
+  rows: ReportRow[],
+  fileName: string,
+  text: PartnerText['report'],
+  locale: string,
+) {
+  return new Response(buildReportCsv(rows, text, locale), {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': `attachment; filename="${fileName}"`,

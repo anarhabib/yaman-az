@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Table, TableBody } from '@/components/ui/table';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { ContentRow, type ListItem } from './content-row';
 
 type ContentListProps = {
@@ -15,6 +15,8 @@ type ContentListProps = {
 };
 
 export function ContentList({ heading, basePath, items }: ContentListProps) {
+  const adminText = useAdminText();
+
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

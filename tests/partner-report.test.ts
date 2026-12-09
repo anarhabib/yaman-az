@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { sumReport } from '../src/features/partner/report';
+import partnerAz from '../messages/partner.az.json';
 import { buildReportCsv } from '../src/features/partner/report-csv';
 import {
   currentMonth,
@@ -122,8 +123,8 @@ describe('ready periods', () => {
 
 describe('report period names and files', () => {
   it('names a month, and any other period by its two days', () => {
-    expect(periodTitle(monthPeriod('2026-12'))).toBe('dekabr 2026');
-    expect(periodTitle({ from: '2026-09-01', to: '2026-11-30' })).toBe(
+    expect(periodTitle(monthPeriod('2026-12'), 'az')).toBe('dekabr 2026');
+    expect(periodTitle({ from: '2026-09-01', to: '2026-11-30' }, 'az')).toBe(
       '01.09.2026 – 30.11.2026',
     );
   });
@@ -152,22 +153,26 @@ describe('report totals', () => {
   });
 });
 
+function buildCsv(rows: (typeof row)[]) {
+  return buildReportCsv(rows, partnerAz.report, 'az');
+}
+
 describe('report file', () => {
   it('starts with a byte order mark and ends every line with CRLF', () => {
-    const csv = buildReportCsv([row]);
+    const csv = buildCsv([row]);
 
     expect(csv.startsWith('\uFEFF')).toBe(true);
     expect(csv.split('\r\n')).toHaveLength(3);
   });
 
   it('writes numbers with a decimal comma between semicolons', () => {
-    const [, line] = buildReportCsv([row]).split('\r\n');
+    const [, line] = buildCsv([row]).split('\r\n');
 
     expect(line.endsWith(';30,00;50,00;15,00')).toBe(true);
   });
 
   it('quotes a name and doubles its quotes', () => {
-    const csv = buildReportCsv([{ ...row, customerName: 'A "B"; C' }]);
+    const csv = buildCsv([{ ...row, customerName: 'A "B"; C' }]);
 
     expect(csv).toContain('"A ""B""; C"');
   });
@@ -175,7 +180,7 @@ describe('report file', () => {
   it.each(['=1+1', '+1', '-1', '@SUM(A1)', '\tx'])(
     'does not let a name that starts with %j run as a formula',
     (name) => {
-      const csv = buildReportCsv([{ ...row, customerName: name }]);
+      const csv = buildCsv([{ ...row, customerName: name }]);
 
       expect(csv).toContain(`"'${name}"`);
     },

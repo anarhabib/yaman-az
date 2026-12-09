@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { formatBonus } from '@/features/bonus/format-bonus';
 import { parseAmount } from '@/features/bonus/spend-limit';
+import { getPanelLocale } from '@/features/panel/panel-locale.server';
 import { createServiceClient } from '@/lib/supabase/service-client';
 
 import { requirePartner } from '../auth';
@@ -44,7 +45,7 @@ export async function lookupCustomer(token: string): Promise<LookupResult> {
 
   return {
     customerName: data[0].customer_name,
-    availableText: formatBonus(data[0].available, 'az'),
+    availableText: formatBonus(data[0].available, await getPanelLocale()),
   };
 }
 

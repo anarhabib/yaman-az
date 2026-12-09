@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import {
   completeOrder,
   confirmOrder,
@@ -12,6 +12,7 @@ import type { OrderPageData } from './load-order';
 type ActionsProps = Pick<OrderPageData, 'order' | 'suggestedRate'>;
 
 function RateField({ order, suggestedRate }: ActionsProps) {
+  const adminText = useAdminText();
   const label = adminText.orders.rateLabel.replace(
     '{currency}',
     order.currency,
@@ -35,6 +36,8 @@ function RateField({ order, suggestedRate }: ActionsProps) {
 }
 
 export function OrderActions({ order, suggestedRate }: ActionsProps) {
+  const adminText = useAdminText();
+
   if (order.status === 'cancelled') return null;
 
   return (

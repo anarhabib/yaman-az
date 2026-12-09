@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 type PagerProps = {
   path: string;
@@ -12,6 +12,7 @@ type PagerProps = {
 };
 
 export function Pager({ path, query, page, hasNext }: PagerProps) {
+  const adminText = useAdminText();
   const hrefFor = (target: number) =>
     `${path}?${new URLSearchParams({ ...query, page: String(target) })}`;
 

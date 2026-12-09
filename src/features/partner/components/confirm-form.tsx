@@ -10,24 +10,24 @@ import { Input } from '@/components/ui/input';
 
 import { confirmCode } from '../actions/request';
 import type { OpenRequest } from '../open-requests';
-import { partnerText } from '../partner-text';
-
-const text = partnerText.open;
+import { type PartnerText, usePartnerText } from '../partner-text';
 
 const endedKeys = ['locked', 'expired', 'closed', 'notEnough'];
 const longToast = { duration: 8000 };
 
 function describeOutcome(
-  key: keyof typeof partnerText.outcome,
+  outcomes: PartnerText['outcome'],
+  key: keyof PartnerText['outcome'],
   values: Record<string, string | number>,
 ) {
   return Object.entries(values).reduce(
     (message, [name, value]) => message.replace(`{${name}}`, String(value)),
-    partnerText.outcome[key],
+    outcomes[key],
   );
 }
 
 function useCodeSubmit(request: OpenRequest) {
+  const partnerText = usePartnerText();
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
 
@@ -37,7 +37,7 @@ function useCodeSubmit(request: OpenRequest) {
     const code = String(new FormData(form).get('code')).trim();
     startTransition(async () => {
       const { key, triesLeft } = await confirmCode(request.id, code);
-      const result = describeOutcome(key, {
+      const result = describeOutcome(partnerText.outcome, key, {
         count: triesLeft,
         amount: request.amountText,
       });
@@ -56,6 +56,8 @@ function useCodeSubmit(request: OpenRequest) {
 // The customer says the code aloud and the worker types it here. A wrong
 // code is counted by the database, and five stop the request.
 export function ConfirmForm({ request }: { request: OpenRequest }) {
+  const partnerText = usePartnerText();
+  const text = partnerText.open;
   const { message, isPending, submit } = useCodeSubmit(request);
 
   return (

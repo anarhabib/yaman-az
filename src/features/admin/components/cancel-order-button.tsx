@@ -9,12 +9,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { cancelOrder } from '../actions/order-status';
 import { CancelConfirmation } from './cancel-confirmation';
 import { FormErrors } from './form-errors';
 
 export function CancelOrderButton({ orderId }: { orderId: string }) {
+  const adminText = useAdminText();
   const [error, cancel, isPending] = useActionState(
     () => cancelOrder(orderId),
     '',

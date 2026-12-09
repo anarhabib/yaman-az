@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { StatusField, TextField } from '@/features/admin/components/inputs';
 
 type InfoBasicsProps = {
@@ -6,6 +6,8 @@ type InfoBasicsProps = {
 };
 
 export function InfoBasics({ page }: InfoBasicsProps) {
+  const adminText = useAdminText();
+
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       <TextField

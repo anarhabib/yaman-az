@@ -2,7 +2,8 @@ import Link from 'next/link';
 
 import { Card } from '@/components/ui/card';
 import { Table, TableBody } from '@/components/ui/table';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { Pager } from '@/features/admin/components/pager';
 import { readPage } from '@/features/admin/list-page';
 import { isOrderStatus } from '@/features/admin/order-status';
@@ -12,6 +13,8 @@ import { OrderRow } from './order-row';
 import { StatusFilter } from './status-filter';
 
 function OrderList({ orders }: { orders: ListedOrder[] }) {
+  const adminText = useAdminText();
+
   if (orders.length === 0) {
     return (
       <p className="text-muted-foreground px-5 py-3">
@@ -32,6 +35,8 @@ function OrderList({ orders }: { orders: ListedOrder[] }) {
 }
 
 function CustomerNotice() {
+  const adminText = useAdminText();
+
   return (
     <p className="mb-4">
       {adminText.orders.oneCustomer}{' '}
@@ -45,6 +50,7 @@ function CustomerNotice() {
 export default async function AdminOrdersPage({
   searchParams,
 }: PageProps<'/admin/orders'>) {
+  const adminText = await getAdminText();
   const params = await searchParams;
   const status = isOrderStatus(params.status) ? params.status : undefined;
   const customerId =

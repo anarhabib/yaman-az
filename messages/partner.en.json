@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Partner | Yaman"
+  },
+  "common": {
+    "signOut": "Sign out",
+    "wait": "Please wait…"
+  },
+  "nav": {
+    "title": "Yaman Partner",
+    "operations": "Operations",
+    "report": "Report"
+  },
+  "signIn": {
+    "title": "Partner panel sign-in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "wrongCredentials": "The email or the password is wrong.",
+    "notPartner": "This account has no access to the partner panel."
+  },
+  "scan": {
+    "title": "Customer's QR code",
+    "text": "The customer shows the QR code in the \"Bonus\" section of their account. The QR code alone cannot spend a bonus: the customer then says the code aloud.",
+    "open": "Open the camera",
+    "close": "Close the camera",
+    "video": "Camera view",
+    "cameraDenied": "The camera is not allowed. Type the text of the code below.",
+    "manual": "Text of the QR code",
+    "find": "Find the customer",
+    "invalid": "The code is not right: it must have 48 characters (0-9 and a-f).",
+    "notFound": "Customer not found. The customer may have renewed the code.",
+    "ownCode": "You cannot use your own code.",
+    "failed": "It did not work. Try again in a moment."
+  },
+  "request": {
+    "title": "Bonus request",
+    "customer": "Customer: {name}",
+    "available": "Bonus the customer can spend: {amount}",
+    "amount": "Amount to spend (AZN)",
+    "amountExample": "for example, 120.50",
+    "submit": "Send the request",
+    "another": "Another customer",
+    "created": "The request is sent. The customer will show the code in their account.",
+    "errors": {
+      "amount": "Write the amount correctly (for example, 120.50 or 120,50; at most two digits after the point or comma).",
+      "notEnough": "The customer's bonus is not enough for this amount.",
+      "notFound": "Customer not found. Scan the code again.",
+      "failed": "It did not work. Try again in a moment."
+    }
+  },
+  "open": {
+    "title": "Open requests",
+    "empty": "There are no open requests.",
+    "request": "{customer}: {amount}",
+    "waiting": "The customer has not shown the code yet.",
+    "shown": "The customer has shown the code: ask them for it.",
+    "timeLeft": "Time left: {time}",
+    "code": "The code the customer says (6 digits)",
+    "confirm": "Confirm",
+    "cancel": "Cancel the request",
+    "cancelled": "The request is cancelled."
+  },
+  "outcome": {
+    "confirmed": "Bonus spent: {amount}.",
+    "wrongCode": "The code is wrong. Tries left: {count}.",
+    "locked": "Five wrong tries, the request is closed. Send a new request.",
+    "expired": "The request has expired. Send a new request.",
+    "closed": "This request is closed already.",
+    "notShown": "The customer has not shown the code yet.",
+    "notEnough": "The customer's bonus is not enough any more, the request is cancelled.",
+    "invalidCode": "The code must be 6 digits.",
+    "failed": "It did not work. Try again in a moment."
+  },
+  "report": {
+    "title": "Report",
+    "text": "Confirmed operations, in Baku time. The amount to pay back is counted with the percentage at the time of the operation.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "from": "Start date",
+    "to": "End date",
+    "show": "Show",
+    "limit": "You can choose at most 366 days at a time.",
+    "presets": {
+      "label": "Ready periods",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last3Months": "Last 3 months",
+      "thisYear": "This year"
+    },
+    "csv": "Download CSV",
+    "empty": "There are no confirmed operations in this period.",
+    "time": "Time",
+    "customer": "Customer",
+    "amount": "Bonus (AZN)",
+    "percent": "Payback percentage",
+    "reimbursement": "To pay back (AZN)",
+    "total": "Total",
+    "count": "Number of operations: {count}"
+  }
+}

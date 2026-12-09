@@ -62,7 +62,7 @@ Mətnlər üç dildə yazılır: `messages/az.json`, `ru.json`, `en.json`. Qovlu
 | Uğur bildirişi | `toast.success` (`sonner`), özü itir. Xəta və oxunmalı göstəriş formanın yanında qalır |
 | Eyni səhifədə bölmələr | `Tabs` |
 
-Admin səhifəsi `src/app/admin/(panel)/` altında yazılır: navbar və yükləmə animasiyası hazır gəlir, forma üçün `EditForm` var. Admin mətnləri `messages/admin.az.json`-a yazılır və `adminText` ilə oxunur.
+Admin səhifəsi `src/app/admin/(panel)/` altında yazılır: navbar və yükləmə animasiyası hazır gəlir, forma üçün `EditForm` var. Admin mətnləri `messages/admin.az.json`, `admin.ru.json`, `admin.en.json` fayllarına yazılır (açarlar eyni olmalıdır, test yoxlayır). Komponentdə `useAdminText()`, server kodunda `await getAdminText()` ilə oxunur. Tarix və məbləğ `usePanelLocale()` dilində göstərilir. Tərəfdaş paneli üçün eyni qayda: `partner.*.json`, `usePartnerText()`, `getPartnerText()`.
 
 ## Hərəkət
 

@@ -20,7 +20,7 @@ export async function saveContent(
   if (!parsed.ok) return { errors: parsed.errors };
 
   const { error } = await supabase.rpc(name, { payload: parsed.payload });
-  if (error) return { errors: [describeDbError(error)] };
+  if (error) return { errors: [await describeDbError(error)] };
 
   revalidatePath(listPath);
   redirect(listPath);

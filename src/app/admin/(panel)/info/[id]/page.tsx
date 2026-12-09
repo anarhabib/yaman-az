@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { saveInfoPage } from '@/features/admin/actions/content';
 import { ArticleTexts } from '@/features/admin/components/article-texts';
 import { DeleteButton } from '@/features/admin/components/delete-button';
@@ -10,6 +10,7 @@ import { loadInfoPage } from './load-info';
 export default async function EditInfoPage({
   params,
 }: PageProps<'/admin/info/[id]'>) {
+  const adminText = await getAdminText();
   const page = await loadInfoPage((await params).id);
 
   return (

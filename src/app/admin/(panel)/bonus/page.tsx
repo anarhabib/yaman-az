@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { requireStaff } from '@/features/admin/auth';
 
 import { RuleForm } from './rule-form';
@@ -7,6 +7,7 @@ import { RuleTable } from './rule-table';
 const historySize = 20;
 
 export default async function BonusRulesPage() {
+  const adminText = await getAdminText();
   const { supabase, role } = await requireStaff();
   if (role !== 'admin') return <p>{adminText.audit.adminOnly}</p>;
 

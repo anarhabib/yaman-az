@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { type RemovableTable, removeRow } from '../actions/remove';
 import { DeleteConfirmation } from './delete-confirmation';
 import { FormErrors } from './form-errors';
@@ -18,6 +18,7 @@ import { FormErrors } from './form-errors';
 type DeleteButtonProps = { table: RemovableTable; id: string };
 
 export function DeleteButton({ table, id }: DeleteButtonProps) {
+  const adminText = useAdminText();
   const [error, remove, isPending] = useActionState(
     () => removeRow(table, id),
     '',

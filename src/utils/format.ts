@@ -21,15 +21,13 @@ export function formatDate(isoDate: string, locale: string): string {
   }).format(date);
 }
 
-const bakuTime = new Intl.DateTimeFormat('az', {
-  timeZone: 'Asia/Baku',
-  dateStyle: 'short',
-  timeStyle: 'short',
-});
-
-// A stored moment, as the staff in Baku read it.
-export function formatDateTime(timestamp: string): string {
-  return bakuTime.format(new Date(timestamp));
+// A stored moment, as the staff in Baku read it, in the panel's language.
+export function formatDateTime(timestamp: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'Asia/Baku',
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(new Date(timestamp));
 }
 
 // A stored moment as a calendar day in Baku, in the reader's language.

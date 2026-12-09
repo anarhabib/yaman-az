@@ -1,8 +1,9 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { requireStaff } from '@/features/admin/auth';
 import { ContentList } from '@/features/admin/components/content-list';
 
 export default async function AdminInfoPage() {
+  const adminText = await getAdminText();
   const { supabase } = await requireStaff();
   const { data, error } = await supabase
     .from('info_pages')

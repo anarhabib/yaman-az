@@ -1,10 +1,11 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { saveRates } from '@/features/admin/actions/rates';
 import { requireStaff } from '@/features/admin/auth';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextField } from '@/features/admin/components/inputs';
 
 export default async function RatesPage() {
+  const adminText = await getAdminText();
   const { supabase } = await requireStaff();
   const { data, error } = await supabase
     .from('exchange_rates')

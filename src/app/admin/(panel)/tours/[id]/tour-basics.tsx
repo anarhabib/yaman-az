@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { StatusField, TextField } from '@/features/admin/components/inputs';
@@ -8,6 +8,8 @@ import { HotelFields } from './hotel-fields';
 import type { TourFormData } from './load-tour';
 
 export function TourBasics({ tour, countries }: TourFormData) {
+  const adminText = useAdminText();
+
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <CountryField value={tour?.country_code} countries={countries} />

@@ -9,13 +9,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 import { createRequest } from '../actions/request';
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import type { RequestError } from '../request-messages';
 import type { FoundCustomer } from './customer-lookup';
 
-const text = partnerText.request;
-
 function useRequestForm(customer: FoundCustomer, onDone: () => void) {
+  const text = usePartnerText().request;
+
   // One key for this form: sending it twice makes one request.
   const [requestKey] = useState(() => crypto.randomUUID());
   const [error, setError] = useState<RequestError | ''>('');
@@ -38,6 +38,8 @@ function useRequestForm(customer: FoundCustomer, onDone: () => void) {
 }
 
 function CustomerFacts({ customer }: { customer: FoundCustomer }) {
+  const text = usePartnerText().request;
+
   return (
     <div>
       <p className="text-lg font-semibold">
@@ -53,6 +55,8 @@ function CustomerFacts({ customer }: { customer: FoundCustomer }) {
 // The text keyboard is on purpose: the number keypad of some phones has only
 // a comma, and "120.50" must be typeable too.
 function AmountField() {
+  const text = usePartnerText().request;
+
   return (
     <Labelled label={text.amount}>
       <Input
@@ -69,6 +73,8 @@ function AmountField() {
 type AmountFormProps = { customer: FoundCustomer; onDone: () => void };
 
 export function AmountForm({ customer, onDone }: AmountFormProps) {
+  const text = usePartnerText().request;
+  const partnerText = usePartnerText();
   const { error, isPending, submit } = useRequestForm(customer, onDone);
 
   return (
