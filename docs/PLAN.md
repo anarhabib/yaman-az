@@ -64,7 +64,7 @@ Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `us
 |---|---|
 | `profiles` | id (= auth.users), full_name, phone, locale |
 | `user_roles` | user_id, role: customer / partner / manager / admin |
-| `customer_qr` | user_id (unikal), token (təsadüfi, 48 hex simvol, yenilənə bilir), created_at, renewed_at. Cədvəli yalnız server açarı oxuyur, müştəri tokeni `get_customer_qr` / `renew_customer_qr` ilə alır |
+| `customer_qr` | user_id (unikal), token (təsadüfi, 48 hex simvol, yenilənə bilir), created_at, renewed_at. QR-ın içində token olan link durur (ünvan müştərinin açdığı saytdan götürülür). Cədvəli yalnız server açarı oxuyur, müştəri tokeni `get_customer_qr` / `renew_customer_qr` ilə alır |
 
 Rol ayrıca cədvəldədir ki, istifadəçi öz profilini dəyişəndə rolunu dəyişə bilməsin.
 
@@ -141,7 +141,7 @@ Aylıq hesabat təsdiqlənmiş `redemption_requests` əsasında görünüş və 
 
 ### Tərəfdaşda xərcləmə axını
 
-1. Tərəfdaş müştərinin QR-ını oxudur. QR tək başına heç nə xərcləməyə imkan vermir.
+1. Tərəfdaş müştərinin QR-ını oxudur. QR-ın içində `/partner?code=TOKEN` linki var: telefonun adi kamerası da paneli açır, giriş etməyibsə girişdən sonra müştəri avtomatik tapılır. Panelin skaneri və əllə yazma həm linki, həm də köhnə çılpaq tokeni qəbul edir. QR tək başına heç nə xərcləməyə imkan vermir.
 2. Məbləği yazır, 5 dəqiqəlik sorğu yaranır.
 3. Müştəri kabinetində sorğunu və məbləği görür, "Kodu göstər" basır. Kod bir dəfə göstərilir, bazada yalnız hash saxlanır.
 4. Müştəri kodu deyir, tərəfdaş daxil edir. Maksimum 5 cəhd.

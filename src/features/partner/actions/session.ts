@@ -8,6 +8,7 @@ import { createSessionClient } from '@/lib/supabase/server-client';
 
 import { getPartner } from '../auth';
 import { partnerText } from '../partner-text';
+import { readQrToken } from '../qr-token';
 
 export async function signInPartner(
   _state: FormState,
@@ -27,7 +28,8 @@ export async function signInPartner(
     return { errors: [partnerText.signIn.notPartner] };
   }
 
-  redirect('/partner');
+  const code = readQrToken(readText(form, 'code'));
+  redirect(code ? `/partner?code=${code}` : '/partner');
 }
 
 export async function signOutPartner() {

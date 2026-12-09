@@ -1,9 +1,11 @@
 import { getLocale } from 'next-intl/server';
 
 import { requireAccount } from '@/features/auth/current-account';
+import { readRequestOrigin } from '@/lib/request-origin';
 import { createServiceClient } from '@/lib/supabase/service-client';
 
 import { readBonusSummary, readCurrentRule } from '../bonus-repository';
+import { buildQrLink } from '../qr-link';
 import { readPendingRedemptions } from '../redemption-repository';
 import { BalanceSummary } from './balance-summary';
 import { HistoryList } from './history-list';
@@ -24,11 +26,12 @@ async function readQrToken(userId: string) {
 export async function BonusTab() {
   const { supabase, user } = await requireAccount();
   const locale = await getLocale();
-  const [bonus, rule, token, requests] = await Promise.all([
+  const [bonus, rule, token, requests, origin] = await Promise.all([
     readBonusSummary(supabase, user.id),
     readCurrentRule(supabase),
     readQrToken(user.id),
     readPendingRedemptions(user.id, locale),
+    readRequestOrigin(),
   ]);
 
   return (
@@ -36,7 +39,7 @@ export async function BonusTab() {
       <BalanceSummary bonus={bonus} rule={rule} />
       <RedemptionRequests initial={requests} />
       <LotList lots={bonus.lots} />
-      <QrCard token={token} />
+      <QrCard link={buildQrLink(origin, token)} />
       <HistoryList history={bonus.history} />
     </>
   );
