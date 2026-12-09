@@ -12,7 +12,8 @@ export function TourBasics({ tour, countries }: TourFormData) {
     <div className="grid gap-3 sm:grid-cols-2">
       <CountryField value={tour?.country_code} countries={countries} />
       <TextField
-        label={adminText.tour.slugAuto}
+        label={adminText.fields.slug}
+        hint={adminText.tour.slugHint}
         name="slug"
         defaultValue={tour?.slug}
       />

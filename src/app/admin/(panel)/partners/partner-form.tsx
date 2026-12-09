@@ -47,7 +47,8 @@ function PartnerFields({ partner }: { partner?: PartnerRecord }) {
       />
       <TypeField value={partner?.type} />
       <TextField
-        label={`${text.percent}. ${text.percentHint}`}
+        label={text.percent}
+        hint={text.percentHint}
         name="percent"
         type="number"
         inputMode="decimal"

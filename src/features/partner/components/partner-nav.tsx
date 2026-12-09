@@ -12,7 +12,7 @@ const links = [
 
 export function PartnerNav({ partnerName }: { partnerName: string }) {
   return (
-    <header className="sticky top-0 z-30 p-2 sm:p-3">
+    <header className="sticky top-0 z-30 p-(--frame-inset)">
       <div className="bg-ink/70 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl p-2 pl-5 text-white shadow-lg backdrop-blur-2xl backdrop-saturate-150">
         <Link href="/partner" className="text-lg font-semibold">
           {partnerName}

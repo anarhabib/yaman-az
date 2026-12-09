@@ -1,6 +1,7 @@
 {
   "common": {
     "signOut": "Çıxış",
+    "openSite": "Sayta keç",
     "save": "Yadda saxla",
     "wait": "Gözləyin…",
     "loading": "Yüklənir…",
@@ -77,7 +78,7 @@
     "country": "Ölkə",
     "hotelName": "Otelin adı",
     "hotelStars": "Ulduz (1-5)",
-    "slugAuto": "Ünvan (slug), boş qalsa başlıqdan yaranır",
+    "slugHint": "Boş qalsa başlıqdan yaranır",
     "featured": "Ana səhifədə seçilmiş tur",
     "summary": "Qısa təsvir",
     "included": "Qiymətə daxildir (hər sətirdə bir bənd)",

@@ -31,6 +31,15 @@
   --radius: 0.875rem;
   /* Room the fixed navbar takes at the top while the page is scrolled. */
   --header-clearance: 6rem;
+  /* Gap between the screen edge and the page frames (hero, footer). The navbar
+     sits one more gap inside, so its gap is equal on the top and the sides. */
+  --frame-inset: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --frame-inset: 0.75rem;
+  }
 }
 
 @theme inline {

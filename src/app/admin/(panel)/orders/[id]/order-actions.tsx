@@ -21,6 +21,7 @@ function RateField({ order, suggestedRate }: ActionsProps) {
     <div className="max-w-xs">
       <TextField
         label={label}
+        hint={adminText.orders.rateHint}
         name="rate"
         type="number"
         step="0.0001"
@@ -29,9 +30,6 @@ function RateField({ order, suggestedRate }: ActionsProps) {
         required
         defaultValue={suggestedRate}
       />
-      <p className="text-muted-foreground mt-1.5 text-sm">
-        {adminText.orders.rateHint}
-      </p>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function HeaderBar({ children }: { children: ReactNode }) {
   return (
     <header
       data-scrolled={isScrolled || undefined}
-      className="group/header ease-smooth-out pointer-events-none fixed inset-x-0 top-0 z-30 pt-5 transition-[padding] duration-300 data-scrolled:pt-2 motion-reduce:transition-none sm:pt-7 sm:data-scrolled:pt-3"
+      className="group/header ease-smooth-out pointer-events-none fixed inset-x-0 top-0 z-30 pt-[calc(var(--frame-inset)*2)] transition-[padding] duration-300 data-scrolled:pt-(--frame-inset) motion-reduce:transition-none"
     >
       {children}
     </header>
