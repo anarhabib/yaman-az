@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { TableCell, TableRow } from '@/components/ui/table';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 export type ListItem = {
   id: string;
@@ -15,6 +15,7 @@ export type ListItem = {
 type ContentRowProps = { basePath: string; item: ListItem };
 
 export function ContentRow({ basePath, item }: ContentRowProps) {
+  const adminText = useAdminText();
   const isPublished = item.status === 'published';
 
   return (

@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { saveNews } from '@/features/admin/actions/content';
 import { ArticleTexts } from '@/features/admin/components/article-texts';
 import { DeleteButton } from '@/features/admin/components/delete-button';
@@ -8,9 +8,14 @@ import { ImageUploader } from '@/features/admin/components/image-uploader';
 import { loadNews } from './load-news';
 import { NewsBasics } from './news-basics';
 
+function NewsImage({ path }: { path: string | null | undefined }) {
+  return <ImageUploader initial={path ? [path] : []} isSingle />;
+}
+
 export default async function EditNewsPage({
   params,
 }: PageProps<'/admin/news/[id]'>) {
+  const adminText = await getAdminText();
   const item = await loadNews((await params).id);
 
   return (
@@ -26,10 +31,7 @@ export default async function EditNewsPage({
           titleLabel={adminText.fields.title}
           bodyLabel={adminText.news.body}
         />
-        <ImageUploader
-          initial={item?.image_path ? [item.image_path] : []}
-          isSingle
-        />
+        <NewsImage path={item?.image_path} />
       </EditForm>
       {item && (
         <div className="mt-8">

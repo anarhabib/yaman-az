@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { createServiceClient } from '@/lib/supabase/service-client';
 
-import { adminText } from '../admin-text';
+import { getAdminText } from '../admin-text.server';
 import { requireStaff } from '../auth';
 import { describeDbError } from '../form/db-error';
 import {
@@ -21,14 +21,15 @@ export async function addBonusRule(
   _state: FormState,
   form: FormData,
 ): Promise<FormState> {
+  const adminText = await getAdminText();
   const { supabase, role } = await requireStaff();
   if (role !== 'admin') return { errors: [adminText.errors.forbidden] };
 
-  const parsed = parseRule(form);
+  const parsed = parseRule(form, adminText);
   if (!parsed.ok) return { errors: parsed.errors };
 
   const { error } = await supabase.from('bonus_rules').insert(parsed.payload);
-  if (error) return { errors: [describeDbError(error)] };
+  if (error) return { errors: [await describeDbError(error)] };
 
   revalidatePath('/admin/bonus');
 
@@ -41,10 +42,11 @@ export async function adjustBonus(
   _state: AdjustState,
   form: FormData,
 ): Promise<AdjustState> {
+  const adminText = await getAdminText();
   const staff = await requireStaff();
   if (staff.role !== 'admin') return { errors: [adminText.errors.forbidden] };
 
-  const parsed = parseAdjustment(form);
+  const parsed = parseAdjustment(form, adminText);
   if (!parsed.ok) return { errors: parsed.errors };
 
   const { error } = await createServiceClient().rpc('adjust_bonus', {
@@ -54,7 +56,7 @@ export async function adjustBonus(
     reason: parsed.payload.reason,
     request_key: parsed.payload.requestKey,
   });
-  if (error) return { errors: [describeDbError(error)] };
+  if (error) return { errors: [await describeDbError(error)] };
 
   revalidatePath(`/admin/customers/${customerId}`);
 
@@ -68,6 +70,7 @@ export async function applyOrderBonus(
   _state: FormState,
   form: FormData,
 ): Promise<FormState> {
+  const adminText = await getAdminText();
   const { user } = await requireStaff();
   const amount = parseOrderBonus(form);
   if (amount === null) return { errors: [adminText.orders.bonus.invalid] };
@@ -77,7 +80,7 @@ export async function applyOrderBonus(
     actor: user.id,
     amount,
   });
-  if (error) return { errors: [describeDbError(error)] };
+  if (error) return { errors: [await describeDbError(error)] };
 
   revalidatePath(`/admin/orders/${orderId}`);
 

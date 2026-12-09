@@ -2,13 +2,14 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { adminText } from '../admin-text';
+import { getAdminText } from '../admin-text.server';
 import { requireStaff } from '../auth';
 import { describeDbError } from '../form/db-error';
 import { isAppRole } from '../roles';
 
 // Returns an empty text on success.
 export async function changeRole(userId: string, role: string) {
+  const adminText = await getAdminText();
   const staff = await requireStaff();
   if (staff.role !== 'admin' || !isAppRole(role)) {
     return adminText.errors.forbidden;

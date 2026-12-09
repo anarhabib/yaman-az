@@ -1,0 +1,287 @@
+{
+  "common": {
+    "signOut": "Sign out",
+    "openSite": "Go to the site",
+    "save": "Save",
+    "wait": "Please wait…",
+    "loading": "Loading…",
+    "delete": "Delete",
+    "addNew": "Add new",
+    "previous": "Previous",
+    "next": "Next",
+    "search": "Search"
+  },
+  "sections": {
+    "orders": "Orders",
+    "customers": "Customers",
+    "tours": "Tours",
+    "news": "News",
+    "info": "Info",
+    "rates": "Rate",
+    "bonus": "Bonus",
+    "audit": "Log",
+    "partners": "Partners"
+  },
+  "signIn": {
+    "title": "Admin panel sign-in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "wrongCredentials": "The email or the password is wrong.",
+    "notStaff": "This account has no access to the admin panel."
+  },
+  "dashboard": {
+    "title": "Welcome",
+    "signedInAs": "You are signed in as {email}."
+  },
+  "status": {
+    "label": "Status",
+    "draft": "Draft",
+    "draftHint": "Draft (not shown on the site)",
+    "published": "Published"
+  },
+  "confirmDelete": {
+    "title": "Delete?",
+    "text": "This cannot be undone.",
+    "cancel": "Cancel"
+  },
+  "audit": {
+    "title": "Operation log (last 100)",
+    "adminOnly": "Only an admin can see the log.",
+    "time": "Time",
+    "actor": "Who",
+    "action": "Operation",
+    "table": "Table",
+    "system": "system"
+  },
+  "fields": {
+    "slug": "Address (slug)",
+    "title": "Title"
+  },
+  "info": {
+    "edit": "Edit the question",
+    "create": "New question",
+    "question": "Question",
+    "answer": "Answer",
+    "sortOrder": "Order"
+  },
+  "news": {
+    "edit": "Edit the news item",
+    "create": "New news item",
+    "body": "Text",
+    "publishedAt": "Publication date"
+  },
+  "tour": {
+    "edit": "Edit the tour",
+    "create": "New tour",
+    "hidden": "no future date, hidden on the site",
+    "country": "Country",
+    "hotelName": "Hotel name",
+    "hotelStars": "Stars (1-5)",
+    "slugHint": "Made from the title when left empty",
+    "featured": "Featured tour on the home page",
+    "summary": "Short description",
+    "included": "Included in the price (one item per line)",
+    "excluded": "Not included (one item per line)"
+  },
+  "departures": {
+    "title": "Dates and prices",
+    "add": "Add a date",
+    "start": "Start",
+    "end": "End",
+    "price": "Price",
+    "currency": "Currency"
+  },
+  "images": {
+    "title": "Photos",
+    "upload": "Upload a photo",
+    "remove": "Remove",
+    "failed": "The photo was not uploaded. JPG, PNG or WebP, at most 5 MB."
+  },
+  "languages": {
+    "az": "Azerbaijani",
+    "ru": "Russian",
+    "en": "English",
+    "fallback": "If the Russian and English texts are empty, the site shows the Azerbaijani one."
+  },
+  "rates": {
+    "title": "Rate",
+    "text": "The price filter in the catalogue is counted with this rate.",
+    "positive": "The rate must be a positive number."
+  },
+  "errors": {
+    "duplicateSlug": "This address (slug) is already used.",
+    "linked": "Data is linked to this entry, so it cannot be deleted.",
+    "constraint": "One of the values does not follow the rules.",
+    "forbidden": "You are not allowed to do this.",
+    "notSaved": "Not saved: {reason}",
+    "titleRequired": "The title in Azerbaijani must be written.",
+    "slugLatin": "The address (slug) must use Latin letters.",
+    "publishedAtRequired": "The publication date must be chosen.",
+    "sortOrderInteger": "The order must be a whole number.",
+    "departure": "Date no. {number}: check the dates and the price.",
+    "hotelRequired": "The hotel name must be written.",
+    "starsRange": "The number of stars must be 1-5.",
+    "departureHasOrders": "There are orders for this date, so the date or the tour cannot be deleted. To hide the tour, set its status to draft.",
+    "orderChanged": "The status of the order has changed already. Reload the page.",
+    "rateRequired": "The rate must be a positive number.",
+    "notAllowed": "This request is not allowed.",
+    "notEnoughBonus": "The bonus is not enough.",
+    "customerMissing": "Customer not found."
+  },
+  "orderStatus": {
+    "new": "New",
+    "confirmed": "Confirmed",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "orders": {
+    "all": "All",
+    "empty": "There are no orders.",
+    "oneCustomer": "Only the orders of one customer are shown.",
+    "showAll": "All orders",
+    "persons": "{count} people",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "account": "Account",
+    "registered": "Registered customer",
+    "guest": "Not registered",
+    "dates": "Dates",
+    "travellers": "Number of people",
+    "price": "Price",
+    "rate": "Rate",
+    "priceAzn": "In AZN",
+    "amountDue": "To pay",
+    "created": "Sent",
+    "confirm": "Confirm",
+    "rateLabel": "How many AZN is 1 {currency}?",
+    "rateHint": "The rate cannot be changed after the confirmation.",
+    "complete": "Completed",
+    "cancel": "Cancel the order",
+    "cancelTitle": "Cancel the order?",
+    "cancelText": "A cancelled order cannot be brought back.",
+    "keep": "Back",
+    "history": "Status history",
+    "received": "Order received",
+    "site": "site",
+    "bonusApplied": "Paid with bonus",
+    "bonus": {
+      "title": "Apply the customer's bonus",
+      "text": "The customer's balance: {balance}. At most: {max}. A bonus is applied to an order once.",
+      "amount": "Amount to pay with bonus (AZN)",
+      "submit": "Apply the bonus",
+      "invalid": "The amount must be more than zero (at most two digits after the comma)."
+    }
+  },
+  "customers": {
+    "search": "Name, phone or email",
+    "empty": "Customer not found.",
+    "noName": "No name",
+    "orders": "Orders: {count}",
+    "role": "Role",
+    "you": "you cannot change your own role",
+    "activeOnly": "Active only",
+    "inactive": "Disabled",
+    "deactivate": "Disable",
+    "activate": "Enable",
+    "bonus": "Bonus"
+  },
+  "roles": {
+    "customer": "Customer",
+    "partner": "Partner",
+    "manager": "Manager",
+    "admin": "Admin"
+  },
+  "bonus": {
+    "rules": {
+      "title": "Bonus rules",
+      "text": "A new rule applies only to the operations after it. Past records do not change.",
+      "earn": "Earning percentage (%)",
+      "earnHint": "Of the part of the order paid in money",
+      "maxSpend": "Part payable with bonus (%)",
+      "maxSpendHint": "At most what percentage of an order",
+      "months": "Validity (months)",
+      "monthsHint": "A whole number from 1 to 120",
+      "add": "Add a new rule",
+      "current": "Current rule",
+      "history": "History of the rules",
+      "from": "Start",
+      "invalid": "The percentages must be 0-100 and the validity 1-120 months (at most two digits after the comma)."
+    },
+    "customer": {
+      "back": "Back to customers",
+      "balance": "Balance",
+      "nextExpiry": "Next expiry",
+      "debt": "The balance is negative: a new bonus first covers the debt.",
+      "history": "History",
+      "empty": "There are no bonus operations.",
+      "time": "Time",
+      "type": "Type",
+      "amount": "Amount",
+      "reason": "Note",
+      "expiredPartNotTaken": "The expired part was not taken back",
+      "last": "The last {count} operations are shown.",
+      "types": {
+        "earn": "Earned",
+        "spend": "Spent on an order",
+        "refund": "Returned after a cancellation",
+        "expire": "Expired",
+        "clawback": "Taken back after a cancellation",
+        "adjust": "Adjustment",
+        "spendAtPartner": "Spent at a partner"
+      }
+    },
+    "adjust": {
+      "title": "Manual adjustment",
+      "text": "A positive amount adds bonus, a negative one takes it away. The customer sees the reason in their history.",
+      "amount": "Amount (AZN)",
+      "reason": "Reason (at least 3 characters)",
+      "submit": "Write the adjustment",
+      "done": "The adjustment is written.",
+      "amountInvalid": "The amount must not be zero (at most two digits after the comma).",
+      "reasonRequired": "Write the reason (at least 3 characters).",
+      "reload": "Reload the page and send again.",
+      "adminOnly": "Only an admin can make an adjustment."
+    }
+  },
+  "partners": {
+    "title": "Partners",
+    "text": "Hotels, restaurants and shops that accept the bonus. The payback percentage is set for each partner: when a bonus is spent, the percentage of that moment is kept in the request and never changes afterwards.",
+    "adminOnly": "Only an admin can manage the partners.",
+    "back": "Back to partners",
+    "newTitle": "New partner",
+    "empty": "There are no partners yet.",
+    "name": "Name",
+    "type": "Type",
+    "percent": "Payback percentage (%)",
+    "percentHint": "What share of the spent bonus Yaman pays.",
+    "active": "Active",
+    "inactive": "Disabled",
+    "activeHint": "The workers of a disabled partner cannot use the panel.",
+    "create": "Add the partner",
+    "types": {
+      "hotel": "Hotel",
+      "restaurant": "Restaurant",
+      "shop": "Shop"
+    },
+    "invalid": "Write the name (at most 80 characters), choose the type and write the percentage from 0 to 100 (at most two digits after the comma).",
+    "workers": {
+      "title": "Workers",
+      "text": "A worker must first sign up on the site. The account with the email you write gets the \"partner\" role; when the worker is removed, it becomes a customer again. A worker signs in to the partner panel at /partner.",
+      "email": "Email of the worker",
+      "add": "Add the worker",
+      "remove": "Remove",
+      "empty": "There are no workers yet.",
+      "fullName": "Name",
+      "phone": "Phone",
+      "noName": "(no name)",
+      "notFound": "No active account with this email.",
+      "notAllowed": "This account cannot be a worker: it belongs to a manager, an admin or a worker of another partner.",
+      "emailRequired": "Write the email."
+    },
+    "report": {
+      "title": "Report"
+    }
+  }
+}

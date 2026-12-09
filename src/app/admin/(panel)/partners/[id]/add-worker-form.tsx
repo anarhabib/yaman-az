@@ -1,11 +1,11 @@
 import { addPartnerWorker } from '@/features/admin/actions/partners';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextField } from '@/features/admin/components/inputs';
 
-const text = adminText.partners.workers;
-
 export function AddWorkerForm({ partnerId }: { partnerId: string }) {
+  const text = useAdminText().partners.workers;
+
   return (
     <EditForm
       action={addPartnerWorker.bind(null, partnerId)}

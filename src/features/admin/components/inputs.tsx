@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 type TextFieldProps = ComponentProps<'input'> & {
   label: string;
@@ -34,6 +34,8 @@ export function TextArea({ label, ...input }: TextAreaProps) {
 }
 
 export function StatusField({ value }: { value?: string }) {
+  const adminText = useAdminText();
+
   return (
     <Labelled label={adminText.status.label}>
       <NativeSelect name="status" defaultValue={value ?? 'draft'}>

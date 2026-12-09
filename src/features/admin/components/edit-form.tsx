@@ -10,7 +10,7 @@ import { LoaderCircle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import type { FormState } from '../actions/save';
 import { FormErrors } from './form-errors';
 
@@ -21,6 +21,7 @@ type EditFormProps = {
 };
 
 export function EditForm({ action, submitLabel, children }: EditFormProps) {
+  const adminText = useAdminText();
   const [state, send, isPending] = useActionState(action, { errors: [] });
 
   // Submitting by hand keeps what was typed when the server reports an error.

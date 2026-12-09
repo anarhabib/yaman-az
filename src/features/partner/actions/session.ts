@@ -7,13 +7,14 @@ import { readText } from '@/features/admin/form/read-form';
 import { createSessionClient } from '@/lib/supabase/server-client';
 
 import { getPartner } from '../auth';
-import { partnerText } from '../partner-text';
+import { getPartnerText } from '../partner-text.server';
 import { readQrToken } from '../qr-token';
 
 export async function signInPartner(
   _state: FormState,
   form: FormData,
 ): Promise<FormState> {
+  const partnerText = await getPartnerText();
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.signInWithPassword({
     email: readText(form, 'email'),

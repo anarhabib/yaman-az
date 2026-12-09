@@ -9,12 +9,11 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatBonus } from '@/features/bonus/format-bonus';
+import { usePanelLocale } from '@/features/panel/panel-locale';
 import { formatDateTime } from '@/utils/format';
 
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import { type ReportRow, sumReport } from '../report';
-
-const text = partnerText.report;
 
 // On a phone the table becomes a list of cards: every row is one card, and a
 // cell that has a label (data-label) shows it above its value, so the
@@ -26,6 +25,8 @@ const labelled =
 const cardRow = 'max-md:grid max-md:gap-x-3 max-md:gap-y-2 max-md:p-3';
 
 function ReportHead() {
+  const text = usePartnerText().report;
+
   return (
     <TableHeader className="max-md:sr-only">
       <TableRow>
@@ -45,14 +46,17 @@ const nameCell = `${cardCell} max-md:col-span-2 max-md:row-start-1 max-md:text-b
 const valueCell = `${cardCell} ${labelled} text-right`;
 
 function ReportLine({ row }: { row: ReportRow }) {
+  const text = usePartnerText().report;
+  const locale = usePanelLocale();
+
   return (
     <TableRow className={`${cardRow} max-md:grid-cols-[1fr_1fr_auto]`}>
       <TableCell className={timeCell}>
-        {formatDateTime(row.confirmedAt)}
+        {formatDateTime(row.confirmedAt, locale)}
       </TableCell>
       <TableCell className={nameCell}>{row.customerName}</TableCell>
       <TableCell data-label={text.amount} className={valueCell}>
-        {formatBonus(row.amount, 'az')}
+        {formatBonus(row.amount, locale)}
       </TableCell>
       <TableCell data-label={text.percent} className={valueCell}>
         {row.percent}%
@@ -61,13 +65,15 @@ function ReportLine({ row }: { row: ReportRow }) {
         data-label={text.reimbursement}
         className={`${valueCell} max-md:font-semibold`}
       >
-        {formatBonus(row.reimbursement, 'az')}
+        {formatBonus(row.reimbursement, locale)}
       </TableCell>
     </TableRow>
   );
 }
 
 function ReportTotals({ rows }: { rows: ReportRow[] }) {
+  const text = usePartnerText().report;
+  const locale = usePanelLocale();
   const total = sumReport(rows);
 
   return (
@@ -77,11 +83,11 @@ function ReportTotals({ rows }: { rows: ReportRow[] }) {
           {text.total}. {text.count.replace('{count}', String(total.count))}
         </TableCell>
         <TableCell data-label={text.amount} className={valueCell}>
-          {formatBonus(total.amount, 'az')}
+          {formatBonus(total.amount, locale)}
         </TableCell>
         <TableCell className="max-md:hidden" />
         <TableCell data-label={text.reimbursement} className={valueCell}>
-          {formatBonus(total.reimbursement, 'az')}
+          {formatBonus(total.reimbursement, locale)}
         </TableCell>
       </TableRow>
     </TableFooter>
@@ -89,6 +95,8 @@ function ReportTotals({ rows }: { rows: ReportRow[] }) {
 }
 
 export function ReportTable({ rows }: { rows: ReportRow[] }) {
+  const text = usePartnerText().report;
+
   if (rows.length === 0) {
     return <p className="text-muted-foreground">{text.empty}</p>;
   }

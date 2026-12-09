@@ -1,22 +1,30 @@
 import { applyOrderBonus } from '@/features/admin/actions/bonus';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { EditForm } from '@/features/admin/components/edit-form';
 import { TextField } from '@/features/admin/components/inputs';
 import { formatBonus } from '@/features/bonus/format-bonus';
+import { usePanelLocale } from '@/features/panel/panel-locale';
 
 import type { OrderPageData } from './load-order';
-
-const text = adminText.orders.bonus;
 
 type OrderBonusFormProps = {
   orderId: string;
   bonus: NonNullable<OrderPageData['bonus']>;
 };
 
+function describeBonus(
+  template: string,
+  bonus: OrderBonusFormProps['bonus'],
+  locale: string,
+) {
+  return template
+    .replace('{balance}', formatBonus(bonus.balance, locale))
+    .replace('{max}', formatBonus(bonus.max, locale));
+}
+
 export function OrderBonusForm({ orderId, bonus }: OrderBonusFormProps) {
-  const hint = text.text
-    .replace('{balance}', formatBonus(bonus.balance, 'az'))
-    .replace('{max}', formatBonus(bonus.max, 'az'));
+  const text = useAdminText().orders.bonus;
+  const hint = describeBonus(text.text, bonus, usePanelLocale());
 
   return (
     <section className="mt-6 flex flex-col gap-3">

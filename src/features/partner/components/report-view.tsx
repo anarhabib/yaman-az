@@ -2,7 +2,9 @@ import { Download } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-import { partnerText } from '../partner-text';
+import { usePanelLocale } from '@/features/panel/panel-locale';
+
+import { usePartnerText } from '../partner-text';
 import type { ReportRow } from '../report';
 import {
   periodQuery,
@@ -14,8 +16,6 @@ import { MonthSwitcher, PeriodCapsule } from './month-switcher';
 import { PeriodForm } from './period-form';
 import { PeriodPresets } from './period-presets';
 import { ReportTable } from './report-table';
-
-const text = partnerText.report;
 
 type ReportViewProps = {
   rows: ReportRow[];
@@ -31,15 +31,18 @@ type BarProps = Omit<ReportViewProps, 'rows'>;
 // month. Any other period is shown with its two days.
 function PeriodTitle({ period, pagePath }: Omit<BarProps, 'csvPath'>) {
   const month = wholeMonth(period);
+  const locale = usePanelLocale();
 
   return month ? (
     <MonthSwitcher month={month} pagePath={pagePath} />
   ) : (
-    <PeriodCapsule title={periodTitle(period)} />
+    <PeriodCapsule title={periodTitle(period, locale)} />
   );
 }
 
 function PeriodBar({ period, pagePath, csvPath }: BarProps) {
+  const text = usePartnerText().report;
+
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
       <PeriodTitle period={period} pagePath={pagePath} />

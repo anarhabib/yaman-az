@@ -1,6 +1,6 @@
 import { parseAmount } from '@/features/bonus/spend-limit';
 
-import { adminText } from '../admin-text';
+import type { AdminText } from '../admin-text';
 import { type ParseResult, toResult } from './parse-result';
 import { readText } from './read-form';
 
@@ -21,7 +21,10 @@ function isPartnerType(value: string): value is PartnerType {
   return (partnerTypes as readonly string[]).includes(value);
 }
 
-export function parsePartner(form: FormData): ParseResult<PartnerInput> {
+export function parsePartner(
+  form: FormData,
+  adminText: AdminText,
+): ParseResult<PartnerInput> {
   const name = readText(form, 'name');
   const type = readText(form, 'type');
   const percent = parseAmount(readText(form, 'percent'));

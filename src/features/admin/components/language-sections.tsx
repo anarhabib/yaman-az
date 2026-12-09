@@ -11,11 +11,13 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { type Locale, locales } from '@/types/tour';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 type LanguageSectionsProps = { panels: Record<Locale, ReactNode> };
 
 export function LanguageSections({ panels }: LanguageSectionsProps) {
+  const adminText = useAdminText();
+
   return (
     <Card className="gap-1 py-3">
       <CardContent>

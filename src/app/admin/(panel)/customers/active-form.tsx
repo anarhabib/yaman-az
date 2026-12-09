@@ -3,13 +3,14 @@
 import { startTransition, useActionState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { setCustomerActive } from '@/features/admin/actions/customer-active';
 import { FormErrors } from '@/features/admin/components/form-errors';
 
 type ActiveFormProps = { userId: string; isActive: boolean; name: string };
 
 export function ActiveForm({ userId, isActive, name }: ActiveFormProps) {
+  const adminText = useAdminText();
   const [error, save, isPending] = useActionState(
     () => setCustomerActive(userId, !isActive),
     '',

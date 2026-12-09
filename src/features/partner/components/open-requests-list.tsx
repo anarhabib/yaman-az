@@ -1,11 +1,11 @@
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import type { OpenRequest } from '../open-requests';
 import { AutoRefresh } from './auto-refresh';
 import { OpenRequestItem } from './open-request-item';
 
-const text = partnerText.open;
-
 export function OpenRequestsList({ requests }: { requests: OpenRequest[] }) {
+  const text = usePartnerText().open;
+
   return (
     <section className="flex flex-col gap-3">
       <AutoRefresh />

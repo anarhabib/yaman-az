@@ -1,9 +1,10 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { requireStaff } from '@/features/admin/auth';
 
 import { AuditTable } from './audit-table';
 
 export default async function AuditPage() {
+  const adminText = await getAdminText();
   const { supabase, role } = await requireStaff();
   if (role !== 'admin') return <p>{adminText.audit.adminOnly}</p>;
 

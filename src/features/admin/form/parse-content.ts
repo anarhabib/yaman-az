@@ -1,18 +1,18 @@
-import { adminText } from '../admin-text';
+import type { AdminText } from '../admin-text';
 import { parseIdentity, parseTranslations } from './parse-common';
 import { toResult } from './parse-result';
 import { readText } from './read-form';
 
-function parseArticle(form: FormData) {
+function parseArticle(form: FormData, adminText: AdminText) {
   const translations = parseTranslations(form, (locale) => ({
     body: readText(form, `body.${locale}`),
   }));
 
-  return { translations, ...parseIdentity(form, translations) };
+  return { translations, ...parseIdentity(form, translations, adminText) };
 }
 
-export function parseNews(form: FormData) {
-  const { errors, ...article } = parseArticle(form);
+export function parseNews(form: FormData, adminText: AdminText) {
+  const { errors, ...article } = parseArticle(form, adminText);
   const publishedAt = readText(form, 'publishedAt');
 
   if (!publishedAt) errors.push(adminText.errors.publishedAtRequired);
@@ -26,8 +26,8 @@ export function parseNews(form: FormData) {
   return toResult(payload, errors);
 }
 
-export function parseInfoPage(form: FormData) {
-  const { errors, ...article } = parseArticle(form);
+export function parseInfoPage(form: FormData, adminText: AdminText) {
+  const { errors, ...article } = parseArticle(form, adminText);
   const sortOrder = Number(readText(form, 'sortOrder') || 0);
 
   if (!Number.isInteger(sortOrder))

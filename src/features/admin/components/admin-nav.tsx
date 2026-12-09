@@ -3,14 +3,19 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 
-import { adminText } from '../admin-text';
+import { PanelLocaleSwitcher } from '@/features/panel/components/panel-locale-switcher';
+
+import { useAdminText } from '../admin-text';
 import { signOut } from '../actions/session';
 import { SectionLinks } from './section-links';
 
 // The admin can jump straight to the public site and sign out from here.
 function SessionActions() {
+  const adminText = useAdminText();
+
   return (
     <div className="ml-auto flex shrink-0 items-center gap-2 xl:order-last">
+      <PanelLocaleSwitcher />
       <Button
         asChild
         variant="ghost"

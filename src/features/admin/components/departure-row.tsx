@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { DepartureFields, type DepartureValue } from './departure-fields';
 
 export type { DepartureValue };
@@ -11,6 +11,8 @@ export type { DepartureValue };
 type RowProps = { value: DepartureValue; onRemove: () => void };
 
 export function DepartureRow({ value, onRemove }: RowProps) {
+  const adminText = useAdminText();
+
   return (
     <Card size="sm">
       <CardContent className="grid items-end gap-3 sm:grid-cols-5">

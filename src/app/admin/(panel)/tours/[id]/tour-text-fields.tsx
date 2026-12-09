@@ -1,4 +1,4 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { TextArea, TextField } from '@/features/admin/components/inputs';
 
 export type TourTranslation = {
@@ -11,12 +11,11 @@ export type TourTranslation = {
 
 type FieldsProps = { locale: string; text?: TourTranslation };
 
-const listFields = [
-  { key: 'included', label: adminText.tour.included },
-  { key: 'excluded', label: adminText.tour.excluded },
-] as const;
+const listFields = ['included', 'excluded'] as const;
 
 export function TourTextFields({ locale, text }: FieldsProps) {
+  const adminText = useAdminText();
+
   return (
     <>
       <TextField
@@ -29,10 +28,10 @@ export function TourTextFields({ locale, text }: FieldsProps) {
         name={`summary.${locale}`}
         defaultValue={text?.summary}
       />
-      {listFields.map(({ key, label }) => (
+      {listFields.map((key) => (
         <TextArea
           key={key}
-          label={label}
+          label={adminText.tour[key]}
           name={`${key}.${locale}`}
           defaultValue={text?.[key].join('\n')}
         />

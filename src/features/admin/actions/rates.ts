@@ -2,13 +2,14 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { adminText } from '../admin-text';
+import { getAdminText } from '../admin-text.server';
 import { requireStaff } from '../auth';
 import { describeDbError } from '../form/db-error';
 import { readText } from '../form/read-form';
 import type { FormState } from './save';
 
 export async function saveRates(_state: FormState, form: FormData) {
+  const adminText = await getAdminText();
   const { supabase } = await requireStaff();
   const rows = ['USD', 'EUR'].map((currency) => ({
     currency,
@@ -20,7 +21,7 @@ export async function saveRates(_state: FormState, form: FormData) {
   }
 
   const { error } = await supabase.from('exchange_rates').upsert(rows);
-  if (error) return { errors: [describeDbError(error)] };
+  if (error) return { errors: [await describeDbError(error)] };
 
   revalidatePath('/admin/rates');
 

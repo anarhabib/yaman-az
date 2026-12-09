@@ -7,37 +7,41 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { adminText } from '@/features/admin/admin-text';
+import { type AdminText, useAdminText } from '@/features/admin/admin-text';
 import {
   type BonusEntry,
   historySize,
 } from '@/features/bonus/bonus-repository';
 import { entryLabelKey } from '@/features/bonus/entry-label';
 import { formatBonus } from '@/features/bonus/format-bonus';
+import { usePanelLocale } from '@/features/panel/panel-locale';
 import { formatDateTime } from '@/utils/format';
 
-const text = adminText.bonus.customer;
-
-function noteOf(entry: BonusEntry) {
+function noteOf(entry: BonusEntry, text: AdminText['bonus']['customer']) {
   return entry.reason === 'expired_part_not_taken'
     ? text.expiredPartNotTaken
     : entry.reason;
 }
 
 function LedgerRow({ entry }: { entry: BonusEntry }) {
+  const text = useAdminText().bonus.customer;
+  const locale = usePanelLocale();
+
   return (
     <TableRow>
-      <TableCell>{formatDateTime(entry.createdAt)}</TableCell>
+      <TableCell>{formatDateTime(entry.createdAt, locale)}</TableCell>
       <TableCell>{text.types[entryLabelKey(entry)]}</TableCell>
       <TableCell className="text-right">
-        {formatBonus(entry.amount, 'az', true)}
+        {formatBonus(entry.amount, locale, true)}
       </TableCell>
-      <TableCell className="whitespace-normal">{noteOf(entry)}</TableCell>
+      <TableCell className="whitespace-normal">{noteOf(entry, text)}</TableCell>
     </TableRow>
   );
 }
 
 function LedgerHead() {
+  const text = useAdminText().bonus.customer;
+
   return (
     <TableHeader>
       <TableRow>
@@ -51,6 +55,8 @@ function LedgerHead() {
 }
 
 export function LedgerTable({ history }: { history: BonusEntry[] }) {
+  const text = useAdminText().bonus.customer;
+
   if (history.length === 0) {
     return <p className="text-muted-foreground">{text.empty}</p>;
   }

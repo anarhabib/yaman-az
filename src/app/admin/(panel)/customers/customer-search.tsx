@@ -2,11 +2,13 @@ import Form from 'next/form';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 
 type CustomerSearchProps = { search: string; onlyActive: boolean };
 
 export function CustomerSearch({ search, onlyActive }: CustomerSearchProps) {
+  const adminText = useAdminText();
+
   return (
     <Form
       action="/admin/customers"

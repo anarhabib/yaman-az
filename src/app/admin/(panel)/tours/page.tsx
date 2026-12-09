@@ -1,9 +1,10 @@
-import { adminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { requireStaff } from '@/features/admin/auth';
 import { ContentList } from '@/features/admin/components/content-list';
 import { getBakuToday } from '@/utils/baku-date';
 
 export default async function AdminToursPage() {
+  const adminText = await getAdminText();
   const { supabase } = await requireStaff();
   const { data, error } = await supabase
     .from('tours')

@@ -14,12 +14,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 import { lookupCustomer } from '../actions/request';
-import { partnerText } from '../partner-text';
+import { usePartnerText } from '../partner-text';
 import { readQrToken } from '../qr-token';
 import type { LookupError } from '../request-messages';
 import { QrScanner } from './qr-scanner';
-
-const text = partnerText.scan;
 
 export type FoundCustomer = {
   token: string;
@@ -74,6 +72,8 @@ function TokenInput({
   token,
   setToken,
 }: Pick<TokenFormProps, 'token' | 'setToken'>) {
+  const text = usePartnerText().scan;
+
   return (
     <Labelled label={text.manual}>
       <Input
@@ -95,6 +95,9 @@ function TokenForm({
   isPending,
   find,
 }: TokenFormProps) {
+  const text = usePartnerText().scan;
+  const partnerText = usePartnerText();
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     find(token);
@@ -124,6 +127,7 @@ type CustomerLookupProps = {
 };
 
 export function CustomerLookup({ onFound, initialCode }: CustomerLookupProps) {
+  const text = usePartnerText().scan;
   const lookup = useLookup(onFound, initialCode);
 
   return (

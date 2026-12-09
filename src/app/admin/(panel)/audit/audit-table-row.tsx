@@ -1,5 +1,6 @@
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { usePanelLocale } from '@/features/panel/panel-locale';
 import { formatDateTime } from '@/utils/format';
 
 export type AuditRow = {
@@ -12,9 +13,12 @@ export type AuditRow = {
 };
 
 export function AuditTableRow({ row }: { row: AuditRow }) {
+  const adminText = useAdminText();
+  const locale = usePanelLocale();
+
   return (
     <TableRow>
-      <TableCell>{formatDateTime(row.created_at)}</TableCell>
+      <TableCell>{formatDateTime(row.created_at, locale)}</TableCell>
       <TableCell>
         {row.actor_id?.slice(0, 8) ?? adminText.audit.system}
       </TableCell>

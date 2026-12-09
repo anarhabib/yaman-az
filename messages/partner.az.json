@@ -1,4 +1,7 @@
 {
+  "meta": {
+    "title": "Tərəfdaş | Yaman"
+  },
   "common": {
     "signOut": "Çıxış",
     "wait": "Gözləyin…"
@@ -70,7 +73,7 @@
     "failed": "Alınmadı. Bir az sonra yenidən yoxlayın."
   },
   "report": {
-    "title": "Aylıq hesabat",
+    "title": "Hesabat",
     "text": "Təsdiqlənmiş əməliyyatlar, Bakı vaxtı ilə. Ödəniləcək məbləğ əməliyyat anındakı faizlə hesablanır.",
     "previous": "Əvvəlki ay",
     "next": "Növbəti ay",
@@ -86,7 +89,7 @@
       "thisYear": "Bu il"
     },
     "csv": "CSV yüklə",
-    "empty": "Bu ayda təsdiqlənmiş əməliyyat yoxdur.",
+    "empty": "Bu dövrdə təsdiqlənmiş əməliyyat yoxdur.",
     "time": "Vaxt",
     "customer": "Müştəri",
     "amount": "Bonus (AZN)",

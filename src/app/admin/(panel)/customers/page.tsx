@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/card';
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
+import { getAdminText } from '@/features/admin/admin-text.server';
 import { Pager } from '@/features/admin/components/pager';
 import { readPage } from '@/features/admin/list-page';
 
@@ -13,6 +14,8 @@ type CustomerListProps = Pick<
 >;
 
 function CustomerList({ customers, ownId, isAdmin }: CustomerListProps) {
+  const adminText = useAdminText();
+
   if (customers.length === 0) {
     return (
       <p className="text-muted-foreground px-5 py-3">
@@ -38,6 +41,7 @@ function CustomerList({ customers, ownId, isAdmin }: CustomerListProps) {
 export default async function CustomersPage({
   searchParams,
 }: PageProps<'/admin/customers'>) {
+  const adminText = await getAdminText();
   const params = await searchParams;
   const search = typeof params.q === 'string' ? params.q.trim() : '';
   const page = readPage(params.page);

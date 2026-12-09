@@ -9,9 +9,11 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 
 export function DeleteConfirmation({ onConfirm }: { onConfirm: () => void }) {
+  const adminText = useAdminText();
+
   return (
     <>
       <AlertDialogHeader>

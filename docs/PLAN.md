@@ -17,7 +17,7 @@ Status: **təsdiq edilib (2026-12-08)**, 9-cu bölmədəki təkliflər qəbul ol
 | Framework | Next.js 16 (App Router, TypeScript strict), server render. Statik export yox |
 | Stil | Tailwind CSS 4 (`@theme` token-ləri), shadcn/ui (Radix), mobile-first |
 | Backend | Supabase: Postgres, Auth, Storage, RLS |
-| Dillər | next-intl 4: `az` (əsas), `ru`, `en` |
+| Dillər | next-intl 4: `az` (əsas, ünvanda prefikssiz), `ru`, `en`. Admin və tərəfdaş panelləri də üç dildədir: dil `panel-locale` cookie-sində saxlanır, ilkin dil `az`. Panelə daxil edilən məzmun tərcümə olunmur, yalnız interfeys dili dəyişir |
 | Routing | Tək `src/proxy.ts`: dil yönləndirməsi və Supabase sessiya yenilənməsi |
 | Test | Vitest, pgTAP (DB qaydaları), paralel sorğu testi, Playwright (əsas axınlar) |
 | Hosting | Vercel |
@@ -48,7 +48,7 @@ src/components/ui/  ortaq komponentlər
 src/lib/supabase/   server və brauzer klientləri
 src/utils/          köməkçilər
 src/types/          tiplər
-messages/           az.json, ru.json, en.json
+messages/           az.json, ru.json, en.json, admin.*.json, partner.*.json
 supabase/migrations/  sxem və funksiyalar
 supabase/tests/       pgTAP testləri
 tests/              Vitest, paralel xərcləmə, Playwright

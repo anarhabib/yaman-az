@@ -1,6 +1,6 @@
 'use client';
 
-import { adminText } from '../admin-text';
+import { useAdminText } from '../admin-text';
 import { CurrencyField } from './currency-field';
 import { TextField } from './inputs';
 
@@ -13,22 +13,20 @@ export type DepartureValue = {
 };
 
 const dateFields = [
-  {
-    name: 'departureStart',
-    label: adminText.departures.start,
-    key: 'start_date',
-  },
-  { name: 'departureEnd', label: adminText.departures.end, key: 'end_date' },
+  { name: 'departureStart', label: 'start', key: 'start_date' },
+  { name: 'departureEnd', label: 'end', key: 'end_date' },
 ] as const;
 
 export function DepartureFields({ value }: { value: DepartureValue }) {
+  const adminText = useAdminText();
+
   return (
     <>
       <input type="hidden" name="departureId" value={value.id ?? ''} />
       {dateFields.map(({ name, label, key }) => (
         <TextField
           key={name}
-          label={label}
+          label={adminText.departures[label]}
           type="date"
           name={name}
           required

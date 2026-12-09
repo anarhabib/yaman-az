@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { adminText } from '@/features/admin/admin-text';
+import { useAdminText } from '@/features/admin/admin-text';
 
 import { ActiveForm } from './active-form';
 import type { Customer } from './load-customers';
@@ -13,6 +13,7 @@ type CustomerItemProps = {
 };
 
 function CustomerLinks({ customer }: { customer: Customer }) {
+  const adminText = useAdminText();
   const orders = adminText.customers.orders.replace(
     '{count}',
     String(customer.order_count),
@@ -37,6 +38,7 @@ function CustomerLinks({ customer }: { customer: Customer }) {
 }
 
 function CustomerSummary({ customer }: { customer: Customer }) {
+  const adminText = useAdminText();
   const contacts = [customer.email, customer.phone].filter(Boolean);
 
   return (
@@ -58,6 +60,7 @@ function CustomerSummary({ customer }: { customer: Customer }) {
 }
 
 export function CustomerItem(props: CustomerItemProps) {
+  const adminText = useAdminText();
   const { customer, isAdmin, isSelf } = props;
 
   return (

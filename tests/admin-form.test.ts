@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import adminAz from '../messages/admin.az.json';
+
 import { parseNews } from '@/features/admin/form/parse-content';
 import { parseTour } from '@/features/admin/form/parse-tour';
 import { slugify } from '@/features/admin/form/slug';
@@ -35,9 +37,13 @@ describe('slugify', () => {
   });
 });
 
+function parseTourFields(fields: Record<string, string>) {
+  return parseTour(buildForm(fields), adminAz);
+}
+
 describe('parseTour', () => {
   it('builds the payload and skips empty languages', () => {
-    const result = parseTour(buildForm(tourFields));
+    const result = parseTourFields(tourFields);
 
     expect(result).toMatchObject({
       ok: true,
@@ -61,7 +67,7 @@ describe('parseTour', () => {
     ['departureCurrency', 'GBP'],
     ['departureId', '450'],
   ])('rejects a wrong %s', (name, value) => {
-    const result = parseTour(buildForm({ ...tourFields, [name]: value }));
+    const result = parseTourFields({ ...tourFields, [name]: value });
 
     expect(result.ok).toBe(false);
   });
@@ -71,7 +77,7 @@ describe('parseNews', () => {
   const fields = { 'title.az': 'Fresh news', publishedAt: '2027-01-05' };
 
   it('builds the payload', () => {
-    expect(parseNews(buildForm(fields))).toMatchObject({
+    expect(parseNews(buildForm(fields), adminAz)).toMatchObject({
       ok: true,
       payload: {
         slug: 'fresh-news',
@@ -82,7 +88,7 @@ describe('parseNews', () => {
   });
 
   it('requires a publish date', () => {
-    const result = parseNews(buildForm({ 'title.az': 'Fresh news' }));
+    const result = parseNews(buildForm({ 'title.az': 'Fresh news' }), adminAz);
 
     expect(result.ok).toBe(false);
   });
