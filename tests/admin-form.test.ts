@@ -59,6 +59,7 @@ describe('parseTour', () => {
     ['departureEnd', '2027-02-28'],
     ['departurePrice', '0'],
     ['departureCurrency', 'GBP'],
+    ['departureId', '450'],
   ])('rejects a wrong %s', (name, value) => {
     const result = parseTour(buildForm({ ...tourFields, [name]: value }));
 

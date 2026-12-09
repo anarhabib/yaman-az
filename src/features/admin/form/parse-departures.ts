@@ -20,12 +20,21 @@ export function parseDepartures(form: FormData) {
 
 type Departure = ReturnType<typeof parseDepartures>[number];
 
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function isValid(departure: Departure): boolean {
-  const { start_date: start, end_date: end, price, currency } = departure;
+  const { id, start_date: start, end_date: end, price, currency } = departure;
+  const hasKnownId = id === null || uuidPattern.test(id);
   const hasDates = Boolean(start && end) && end >= start;
   const hasPrice = Number.isFinite(price) && price > 0;
 
-  return hasDates && hasPrice && currencies.some((code) => code === currency);
+  return (
+    hasKnownId &&
+    hasDates &&
+    hasPrice &&
+    currencies.some((code) => code === currency)
+  );
 }
 
 export function checkDepartures(departures: Departure[]): string[] {

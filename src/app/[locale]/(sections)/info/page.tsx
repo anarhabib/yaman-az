@@ -2,9 +2,14 @@ import { getTranslations } from 'next-intl/server';
 
 import { PageHero } from '@/components/common/page-hero';
 import { getInfoPages } from '@/features/info/info-repository';
+import { buildSectionMetadata } from '@/features/seo/section-metadata';
 import type { Locale } from '@/types/tour';
 
 import { InfoList } from './info-list';
+
+export function generateMetadata({ params }: PageProps<'/[locale]/info'>) {
+  return buildSectionMetadata(params, 'info');
+}
 
 export default async function InfoPage({
   params,

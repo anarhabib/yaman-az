@@ -38,7 +38,7 @@ export async function createTour(page: Page, title: string) {
   await fillDeparture(page);
   await page
     .getByLabel(admin.images.upload)
-    .setInputFiles('public/photos/rome.jpg');
+    .setInputFiles('supabase/seed-data/photos/rome.jpg');
   await expect(
     page.getByRole('button', { name: admin.images.remove }),
   ).toBeVisible();
