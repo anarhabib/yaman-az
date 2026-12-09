@@ -74,6 +74,7 @@
     "text": "Təsdiqlənmiş əməliyyatlar, Bakı vaxtı ilə. Ödəniləcək məbləğ əməliyyat anındakı faizlə hesablanır.",
     "previous": "Əvvəlki ay",
     "next": "Növbəti ay",
+    "thisMonth": "Bu ay",
     "csv": "CSV yüklə",
     "empty": "Bu ayda təsdiqlənmiş əməliyyat yoxdur.",
     "time": "Vaxt",
