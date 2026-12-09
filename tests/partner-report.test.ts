@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
+import { sumReport } from '../src/features/partner/report';
+import { buildReportCsv } from '../src/features/partner/report-csv';
 import {
   currentMonth,
-  readMonth,
+  fileSuffix,
+  monthPeriod,
+  periodTitle,
+  readPeriod,
+  readPresets,
   shiftMonth,
-  sumReport,
-} from '../src/features/partner/report';
-import { buildReportCsv } from '../src/features/partner/report-csv';
+  wholeMonth,
+} from '../src/features/partner/report-period';
+
+const now = new Date('2026-12-09T08:00:00Z');
 
 const row = {
   confirmedAt: '2026-12-09T08:30:00Z',
@@ -17,14 +24,6 @@ const row = {
 };
 
 describe('report months', () => {
-  it('reads a month from the address, and falls back to this month', () => {
-    expect(readMonth('2026-02')).toBe('2026-02');
-    expect(readMonth('2026-13')).toBe(currentMonth());
-    expect(readMonth('x')).toBe(currentMonth());
-    expect(readMonth(undefined)).toBe(currentMonth());
-    expect(readMonth(['2026-02'])).toBe(currentMonth());
-  });
-
   it('moves a month across the year', () => {
     expect(shiftMonth('2026-12', 1)).toBe('2027-01');
     expect(shiftMonth('2027-01', -1)).toBe('2026-12');
@@ -35,6 +34,105 @@ describe('report months', () => {
     // 21:30 UTC is already 01:30 of the next day in Baku (UTC+4).
     expect(currentMonth(new Date('2026-12-31T21:30:00Z'))).toBe('2027-01');
     expect(currentMonth(new Date('2026-12-31T19:30:00Z'))).toBe('2026-12');
+  });
+
+  it('knows the first and the last day of a month', () => {
+    expect(monthPeriod('2026-12')).toEqual({
+      from: '2026-12-01',
+      to: '2026-12-31',
+    });
+    expect(monthPeriod('2028-02')).toEqual({
+      from: '2028-02-01',
+      to: '2028-02-29',
+    });
+    expect(monthPeriod('2026-02').to).toBe('2026-02-28');
+  });
+});
+
+describe('report period', () => {
+  it('reads two days from the address', () => {
+    const period = readPeriod({ from: '2026-09-01', to: '2026-11-30' }, now);
+
+    expect(period).toEqual({ from: '2026-09-01', to: '2026-11-30' });
+  });
+
+  it('puts the days in order when they come the wrong way round', () => {
+    const period = readPeriod({ from: '2026-11-30', to: '2026-09-01' }, now);
+
+    expect(period).toEqual({ from: '2026-09-01', to: '2026-11-30' });
+  });
+
+  it('cuts a period of more than 366 days from its start', () => {
+    const period = readPeriod({ from: '2020-01-01', to: '2026-12-09' }, now);
+
+    expect(period.to).toBe('2026-12-09');
+    expect(period.from).toBe('2025-12-09');
+  });
+
+  it('keeps one whole year, 2026, as asked', () => {
+    const year = { from: '2026-01-01', to: '2026-12-31' };
+
+    expect(readPeriod(year, now)).toEqual(year);
+  });
+});
+
+describe('report period from the address', () => {
+  it('reads the month of an older link', () => {
+    expect(readPeriod({ month: '2026-02' }, now)).toEqual({
+      from: '2026-02-01',
+      to: '2026-02-28',
+    });
+  });
+
+  it.each([
+    {},
+    { from: '2026-09-01' },
+    { from: 'x', to: 'y' },
+    { from: '2026-02-30', to: '2026-03-01' },
+    { month: '2026-13' },
+    { from: ['2026-09-01'], to: '2026-10-01' },
+  ])('falls back to this month for %j', (params) => {
+    expect(readPeriod(params, now)).toEqual(monthPeriod('2026-12'));
+  });
+});
+
+describe('report period names', () => {
+  it('knows a period that is exactly one month', () => {
+    expect(wholeMonth(monthPeriod('2026-12'))).toBe('2026-12');
+    expect(wholeMonth({ from: '2026-12-01', to: '2026-12-30' })).toBeNull();
+    expect(wholeMonth({ from: '2026-11-01', to: '2026-12-31' })).toBeNull();
+  });
+});
+
+describe('ready periods', () => {
+  it('has ready periods that end this month or this year', () => {
+    const presets = Object.fromEntries(
+      readPresets(now).map(({ key, period }) => [key, period]),
+    );
+
+    expect(presets.thisMonth).toEqual({ from: '2026-12-01', to: '2026-12-31' });
+    expect(presets.lastMonth).toEqual({ from: '2026-11-01', to: '2026-11-30' });
+    expect(presets.last3Months).toEqual({
+      from: '2026-10-01',
+      to: '2026-12-31',
+    });
+    expect(presets.thisYear).toEqual({ from: '2026-01-01', to: '2026-12-31' });
+  });
+});
+
+describe('report period names and files', () => {
+  it('names a month, and any other period by its two days', () => {
+    expect(periodTitle(monthPeriod('2026-12'))).toBe('dekabr 2026');
+    expect(periodTitle({ from: '2026-09-01', to: '2026-11-30' })).toBe(
+      '01.09.2026 – 30.11.2026',
+    );
+  });
+
+  it('names the file by the month or by the two days', () => {
+    expect(fileSuffix(monthPeriod('2026-12'))).toBe('2026-12');
+    expect(fileSuffix({ from: '2026-09-01', to: '2026-11-30' })).toBe(
+      '2026-09-01_2026-11-30',
+    );
   });
 });
 

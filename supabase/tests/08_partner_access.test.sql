@@ -1,5 +1,5 @@
 begin;
-select plan(28);
+select plan(31);
 
 -- d1 admin, d5 manager, d2 and d7 customers with bonus, d3 works for P1
 -- (pays back 100%), d4 for P2 (50%), d6 is an ordinary customer.
@@ -23,6 +23,12 @@ create function pg_temp.p2() returns uuid language sql as $$
 $$;
 create function pg_temp.month() returns date language sql as $$
   select date_trunc('month', private.baku_today())::date
+$$;
+create function pg_temp.baku_day() returns date language sql as $$
+  select private.baku_today()
+$$;
+create function pg_temp.month_end() returns date language sql as $$
+  select (pg_temp.month() + interval '1 month')::date - 1
 $$;
 
 insert into public.partners (id, name, type, reimbursement_percent) values
@@ -59,43 +65,60 @@ select pg_temp.spend(4, 7, 20);
 -- Reports
 select results_eq(
   $$ select customer_name, amount, reimbursement_percent, reimbursement
-     from public.partner_report(pg_temp.person(3), pg_temp.month()) $$,
+     from public.partner_report(pg_temp.person(3), pg_temp.month(),
+       pg_temp.month_end()) $$,
   $$ values ('Aysel M.'::text, 30.00::numeric, 100.00::numeric, 30.00::numeric) $$,
   'a partner report has its own spend and what is paid back');
 select results_eq(
   $$ select amount, reimbursement_percent, reimbursement
-     from public.partner_report(pg_temp.person(4), pg_temp.month()) $$,
+     from public.partner_report(pg_temp.person(4), pg_temp.month(),
+       pg_temp.month_end()) $$,
   $$ values (20.00::numeric, 50.00::numeric, 10.00::numeric) $$,
   'the other partner pays back half');
 select is(
   (select count(*)::int from public.partner_report(
-    pg_temp.person(3), (pg_temp.month() - interval '1 month')::date)),
+    pg_temp.person(3), (pg_temp.month() - interval '1 month')::date,
+    pg_temp.month() - 1)),
   0, 'the month before is empty');
 select is(
   (select count(*)::int from public.partner_report(
-    pg_temp.person(3), pg_temp.month() + 15)),
-  1, 'any day of the month names the month');
+    pg_temp.person(3), (pg_temp.month() - interval '2 month')::date,
+    pg_temp.month_end())),
+  1, 'a period of three months holds the spend');
+select is(
+  (select count(*)::int from public.partner_report(
+    pg_temp.person(3), pg_temp.baku_day(), pg_temp.baku_day())),
+  1, 'a period of one day holds the spend of that day');
 select is(
   (select count(*)::int from public.admin_partner_report(
-    pg_temp.p2(), pg_temp.person(1), pg_temp.month())),
+    pg_temp.p2(), pg_temp.person(1), pg_temp.month(), pg_temp.month_end())),
   1, 'an admin reads the report of any partner');
 select throws_ok(
   $$ select * from public.admin_partner_report(pg_temp.p1(), pg_temp.person(5),
-    pg_temp.month()) $$,
+    pg_temp.month(), pg_temp.month_end()) $$,
   '42501', null, 'a manager cannot');
 select throws_ok(
   $$ select * from public.admin_partner_report(pg_temp.p1(), pg_temp.person(3),
-    pg_temp.month()) $$,
+    pg_temp.month(), pg_temp.month_end()) $$,
   '42501', null, 'and neither can a partner');
 select throws_ok(
-  $$ select * from public.partner_report(pg_temp.person(2), pg_temp.month()) $$,
+  $$ select * from public.partner_report(pg_temp.person(2), pg_temp.month(),
+       pg_temp.month_end()) $$,
   '42501', null, 'a customer has no report');
+select throws_ok(
+  $$ select * from public.partner_report(pg_temp.person(3),
+    pg_temp.month() - 400, pg_temp.month()) $$,
+  'YM005', null, 'a period of more than a year is refused');
+select throws_ok(
+  $$ select * from public.partner_report(pg_temp.person(3),
+    pg_temp.month() + 1, pg_temp.month()) $$,
+  'YM005', null, 'the first day cannot come after the last');
 
 -- The percentage of a past redemption stays when the partner changes it.
 update public.partners set reimbursement_percent = 80 where id = pg_temp.p2();
 select is(
   (select reimbursement from public.partner_report(
-    pg_temp.person(4), pg_temp.month())),
+    pg_temp.person(4), pg_temp.month(), pg_temp.month_end())),
   10.00, 'a new percentage does not change a month that is over');
 
 -- The month is cut in Baku time: 21:30 UTC on the last day is already the
@@ -108,11 +131,12 @@ where partner_id = pg_temp.p1();
 alter table public.redemption_requests enable trigger keep_facts;
 select is(
   (select count(*)::int from public.partner_report(
-    pg_temp.person(3), pg_temp.month())),
+    pg_temp.person(3), pg_temp.month(), pg_temp.month_end())),
   0, 'a spend after midnight in Baku is not in the old month');
 select is(
   (select count(*)::int from public.partner_report(
-    pg_temp.person(3), (pg_temp.month() + interval '1 month')::date)),
+    pg_temp.person(3), (pg_temp.month() + interval '1 month')::date,
+    (pg_temp.month() + interval '2 month')::date - 1)),
   1, 'it is in the next month');
 
 -- Access through the Data API. The functions above set the actor for the
@@ -124,7 +148,8 @@ select throws_ok(
   $$ select count(*) from public.redemption_requests $$, '42501', null,
   'a worker cannot read the requests table');
 select throws_ok(
-  $$ select * from public.partner_report(pg_temp.person(3), pg_temp.month()) $$,
+  $$ select * from public.partner_report(pg_temp.person(3), pg_temp.month(),
+       pg_temp.month_end()) $$,
   '42501', null, 'a worker cannot call the report function with the session');
 select throws_ok(
   $$ select * from public.confirm_redemption(gen_random_uuid(),

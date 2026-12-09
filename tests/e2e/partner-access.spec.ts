@@ -91,6 +91,25 @@ test('a partner sees its own spend with the share that is paid back', async ({
   await expect(page.getByText('100%')).toBeVisible();
 });
 
+test('a worker picks any two days, or a ready period', async ({ page }) => {
+  await signInPartner(page, hotelWorker);
+  await page.goto('/partner/report');
+
+  await page.getByLabel(partner.report.from).fill('2020-01-05');
+  await page.getByLabel(partner.report.to).fill('2020-02-10');
+  await page.getByRole('button', { name: partner.report.show }).click();
+  await expect(page).toHaveURL(/from=2020-01-05&to=2020-02-10/);
+  await expect(page.getByText(partner.report.empty)).toBeVisible();
+  await expect(page.getByText('05.01.2020 – 10.02.2020')).toBeVisible();
+
+  await page
+    .getByRole('link', { name: partner.report.presets.last3Months })
+    .click();
+  await expect(page.getByText('Leyla A.').first()).toBeVisible();
+  const file = page.getByRole('link', { name: partner.report.csv });
+  await expect(file).toHaveAttribute('href', /csv\?from=\d{4}-\d{2}-01&to=/);
+});
+
 test('the report file is only for a signed-in worker', async ({ request }) => {
   expect((await request.get('/partner/report/csv')).status()).toBe(403);
 });

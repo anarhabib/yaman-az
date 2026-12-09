@@ -74,7 +74,17 @@
     "text": "Təsdiqlənmiş əməliyyatlar, Bakı vaxtı ilə. Ödəniləcək məbləğ əməliyyat anındakı faizlə hesablanır.",
     "previous": "Əvvəlki ay",
     "next": "Növbəti ay",
-    "thisMonth": "Bu ay",
+    "from": "Başlanğıc tarix",
+    "to": "Son tarix",
+    "show": "Göstər",
+    "limit": "Bir dəfəyə ən çox 366 gün seçmək olar.",
+    "presets": {
+      "label": "Hazır dövrlər",
+      "thisMonth": "Bu ay",
+      "lastMonth": "Keçən ay",
+      "last3Months": "Son 3 ay",
+      "thisYear": "Bu il"
+    },
     "csv": "CSV yüklə",
     "empty": "Bu ayda təsdiqlənmiş əməliyyat yoxdur.",
     "time": "Vaxt",

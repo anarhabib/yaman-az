@@ -1,15 +1,15 @@
 import { requirePartner } from '@/features/partner/auth';
 import { ReportView } from '@/features/partner/components/report-view';
 import { partnerText } from '@/features/partner/partner-text';
-import { readMonth } from '@/features/partner/report';
+import { readPeriod } from '@/features/partner/report-period';
 import { readPartnerReport } from '@/features/partner/report-repository';
 
 export default async function PartnerReportPage({
   searchParams,
 }: PageProps<'/partner/report'>) {
   const { user } = await requirePartner();
-  const month = readMonth((await searchParams).month);
-  const rows = await readPartnerReport(user.id, month);
+  const period = readPeriod(await searchParams);
+  const rows = await readPartnerReport(user.id, period);
 
   return (
     <>
@@ -17,7 +17,7 @@ export default async function PartnerReportPage({
       <p className="text-muted-foreground mb-5">{partnerText.report.text}</p>
       <ReportView
         rows={rows}
-        month={month}
+        period={period}
         pagePath="/partner/report"
         csvPath="/partner/report/csv"
       />
