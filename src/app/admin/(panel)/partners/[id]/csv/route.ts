@@ -1,11 +1,11 @@
 import type { NextRequest } from 'next/server';
 
 import { getStaff } from '@/features/admin/auth';
-import { readMonth } from '@/features/partner/report';
 import { csvResponse } from '@/features/partner/report-csv';
+import { fileSuffix, readPeriod } from '@/features/partner/report-period';
 import { readAdminReport } from '@/features/partner/report-repository';
 
-// The month's report of one partner, as a file. Only for an admin.
+// The report of one partner for the period, as a file. Only for an admin.
 export async function GET(
   request: NextRequest,
   { params }: RouteContext<'/admin/partners/[id]/csv'>,
@@ -13,11 +13,9 @@ export async function GET(
   const staff = await getStaff();
   if (staff?.role !== 'admin') return new Response(null, { status: 403 });
 
-  const month = readMonth(
-    request.nextUrl.searchParams.get('month') ?? undefined,
-  );
+  const period = readPeriod(Object.fromEntries(request.nextUrl.searchParams));
   const { id } = await params;
-  const rows = await readAdminReport(id, staff.user.id, month);
+  const rows = await readAdminReport(id, staff.user.id, period);
 
-  return csvResponse(rows, `yaman-partner-${month}.csv`);
+  return csvResponse(rows, `yaman-partner-${fileSuffix(period)}.csv`);
 }

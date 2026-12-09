@@ -1,39 +1,51 @@
 import { Download } from 'lucide-react';
-import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 
 import { partnerText } from '../partner-text';
-import { currentMonth, type ReportRow } from '../report';
-import { MonthSwitcher } from './month-switcher';
+import type { ReportRow } from '../report';
+import {
+  periodQuery,
+  periodTitle,
+  type ReportPeriod,
+  wholeMonth,
+} from '../report-period';
+import { MonthSwitcher, PeriodCapsule } from './month-switcher';
+import { PeriodForm } from './period-form';
+import { PeriodPresets } from './period-presets';
 import { ReportTable } from './report-table';
 
 const text = partnerText.report;
 
 type ReportViewProps = {
   rows: ReportRow[];
-  month: string;
-  // The page itself, and the file of the same month: both take ?month=.
+  period: ReportPeriod;
+  // The page itself, and the file of the same period: both take ?from=&to=.
   pagePath: string;
   csvPath: string;
 };
 
-type MonthBarProps = Omit<ReportViewProps, 'rows'>;
+type BarProps = Omit<ReportViewProps, 'rows'>;
 
-function MonthBar({ month, pagePath, csvPath }: MonthBarProps) {
+// The arrows step through months, so they show only when the period is one
+// month. Any other period is shown with its two days.
+function PeriodTitle({ period, pagePath }: Omit<BarProps, 'csvPath'>) {
+  const month = wholeMonth(period);
+
+  return month ? (
+    <MonthSwitcher month={month} pagePath={pagePath} />
+  ) : (
+    <PeriodCapsule title={periodTitle(period)} />
+  );
+}
+
+function PeriodBar({ period, pagePath, csvPath }: BarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <MonthSwitcher month={month} pagePath={pagePath} />
-      {month !== currentMonth() && (
-        <Button asChild variant="ghost">
-          <Link href={pagePath} scroll={false}>
-            {text.thisMonth}
-          </Link>
-        </Button>
-      )}
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+      <PeriodTitle period={period} pagePath={pagePath} />
       <Button asChild variant="outline" className="ml-auto">
         {/* A file, not a page: no client-side navigation. */}
-        <a href={`${csvPath}?month=${month}`} download>
+        <a href={`${csvPath}?${periodQuery(period)}`} download>
           <Download />
           {text.csv}
         </a>
@@ -42,12 +54,14 @@ function MonthBar({ month, pagePath, csvPath }: MonthBarProps) {
   );
 }
 
-// A month with an arrow to the month before and after, the lines of the month
-// and the file for a spreadsheet.
+// A period with its ready choices and two days to pick, the lines of the
+// period and the file for a spreadsheet.
 export function ReportView({ rows, ...bar }: ReportViewProps) {
   return (
     <section className="flex flex-col gap-4">
-      <MonthBar {...bar} />
+      <PeriodBar {...bar} />
+      <PeriodPresets period={bar.period} pagePath={bar.pagePath} />
+      <PeriodForm period={bar.period} pagePath={bar.pagePath} />
       <ReportTable rows={rows} />
     </section>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { adminText } from '@/features/admin/admin-text';
 import { ReportView } from '@/features/partner/components/report-view';
-import { readMonth } from '@/features/partner/report';
+import { readPeriod } from '@/features/partner/report-period';
 import { readAdminReport } from '@/features/partner/report-repository';
 
 import { PartnerForm } from '../partner-form';
@@ -49,8 +49,8 @@ export default async function PartnerPage({
   if (!loaded) return <p>{text.adminOnly}</p>;
 
   const { partner, workers, adminId } = loaded;
-  const month = readMonth((await searchParams).month);
-  const rows = await readAdminReport(partner.id, adminId, month);
+  const period = readPeriod(await searchParams);
+  const rows = await readAdminReport(partner.id, adminId, period);
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,7 +65,7 @@ export default async function PartnerPage({
         <h2 className="text-xl">{text.report.title}</h2>
         <ReportView
           rows={rows}
-          month={month}
+          period={period}
           pagePath={`/admin/partners/${partner.id}`}
           csvPath={`/admin/partners/${partner.id}/csv`}
         />

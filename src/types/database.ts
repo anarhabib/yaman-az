@@ -616,7 +616,7 @@ isOneToOne: false
 { Args: { "actor": string,"amount": number,"reason": string,"request_key": string,"target_user": string }; Returns: number
                            },
 "admin_partner_report":
-{ Args: { "actor": string,"month_start": string,"target": string }; Returns: {
+{ Args: { "actor": string,"from_day": string,"target": string,"to_day": string }; Returns: {
               "amount": number,"confirmed_at": string,"customer_name": string,"reimbursement": number,"reimbursement_percent": number
             }[]
                            },
@@ -673,7 +673,7 @@ isOneToOne: false
             }[]
                            },
 "partner_report":
-{ Args: { "actor": string,"month_start": string }; Returns: {
+{ Args: { "actor": string,"from_day": string,"to_day": string }; Returns: {
               "amount": number,"confirmed_at": string,"customer_name": string,"reimbursement": number,"reimbursement_percent": number
             }[]
                            },
