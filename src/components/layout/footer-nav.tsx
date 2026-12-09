@@ -8,7 +8,7 @@ export function FooterNav() {
   const translate = useTranslations('nav');
 
   return (
-    <ul>
+    <ul className="flex flex-wrap justify-center gap-x-6">
       {navItems.map((item) => (
         <li key={item.href}>
           <Link

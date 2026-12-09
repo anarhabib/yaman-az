@@ -1,21 +1,18 @@
-import { useTranslations } from 'next-intl';
-
 import { FooterContacts } from './footer-contacts';
 import { FooterNav } from './footer-nav';
 import { PhotoCredits } from './photo-credits';
 
 export function SiteFooter() {
-  const translate = useTranslations('contact');
-
   return (
     <footer className="mt-20 p-2 sm:p-3">
       <div className="bg-ink overflow-hidden rounded-3xl pt-12 text-white">
-        <div className="wrap grid gap-8 md:grid-cols-[2fr_1fr_1fr]">
-          <div>
+        <div className="wrap flex flex-col items-center gap-8 text-center">
+          {/* Phones: all in the middle. Wider: name and links in a row, the
+              icons under them in the middle. */}
+          <div className="flex w-full flex-col items-center gap-6 md:flex-row md:justify-between">
             <p className="text-3xl font-medium">Yaman Shop &amp; Travel</p>
-            <p className="mt-2 text-white/70">{translate('addressValue')}</p>
+            <FooterNav />
           </div>
-          <FooterNav />
           <FooterContacts />
         </div>
         <PhotoCredits />
