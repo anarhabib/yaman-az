@@ -7,8 +7,13 @@ import { TourGrid } from '@/features/tours/components/tour-grid';
 import { getCountryCodes } from '@/features/tours/country-codes';
 import { filterTours } from '@/features/tours/filters';
 import { parseTourFilters } from '@/features/tours/parse-filters';
+import { buildSectionMetadata } from '@/features/seo/section-metadata';
 import { getRates } from '@/features/tours/rates-repository';
 import { getTours } from '@/features/tours/tour-repository';
+
+export function generateMetadata({ params }: PageProps<'/[locale]/tours'>) {
+  return buildSectionMetadata(params, 'tours');
+}
 
 export default async function ToursPage({
   searchParams,

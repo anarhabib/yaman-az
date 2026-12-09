@@ -1,11 +1,16 @@
 import { getTranslations } from 'next-intl/server';
 
 import { Hero } from '@/components/layout/hero';
+import { buildHomeMetadata } from '@/features/seo/section-metadata';
 import { SearchForm } from '@/features/tours/components/search-form';
 import { getCountryCodes } from '@/features/tours/country-codes';
 import { getTours } from '@/features/tours/tour-repository';
 
 import { HomeHighlights } from './home-highlights';
+
+export function generateMetadata({ params }: PageProps<'/[locale]'>) {
+  return buildHomeMetadata(params);
+}
 
 export default async function HomePage() {
   const translate = await getTranslations('home');
