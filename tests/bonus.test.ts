@@ -35,6 +35,8 @@ describe('parseAmount', () => {
   it('reads dots and commas', () => {
     expect(parseAmount('12.5')).toBe(12.5);
     expect(parseAmount(' 12,50 ')).toBe(12.5);
+    expect(parseAmount('120.50')).toBe(120.5);
+    expect(parseAmount('1 120,50')).toBe(1120.5);
   });
 
   it('refuses text and fractions of a qəpik', () => {

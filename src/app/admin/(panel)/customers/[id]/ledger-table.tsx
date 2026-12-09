@@ -12,6 +12,7 @@ import {
   type BonusEntry,
   historySize,
 } from '@/features/bonus/bonus-repository';
+import { entryLabelKey } from '@/features/bonus/entry-label';
 import { formatBonus } from '@/features/bonus/format-bonus';
 import { formatDateTime } from '@/utils/format';
 
@@ -27,7 +28,7 @@ function LedgerRow({ entry }: { entry: BonusEntry }) {
   return (
     <TableRow>
       <TableCell>{formatDateTime(entry.createdAt)}</TableCell>
-      <TableCell>{text.types[entry.type]}</TableCell>
+      <TableCell>{text.types[entryLabelKey(entry)]}</TableCell>
       <TableCell className="text-right">
         {formatBonus(entry.amount, 'az', true)}
       </TableCell>

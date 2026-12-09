@@ -56,7 +56,7 @@ tests/              Vitest, paralel xərcləmə, Playwright
 
 ## 5. Verilənlər bazası sxemi
 
-Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; bonus cədvəlləri və `customer_qr` də miqrasiyalarla yaradılıb; tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; bonus cədvəlləri, `customer_qr` və tərəfdaş cədvəlləri də miqrasiyalarla yaradılıb.
 
 ### İstifadəçilər
 
@@ -123,8 +123,8 @@ Qəbul edilmiş təfərrüatlar (05):
 | Cədvəl | Əsas sahələr |
 |---|---|
 | `partners` | name, type: hotel / restaurant / shop, reimbursement_percent, is_active |
-| `partner_members` | partner_id, user_id |
-| `redemption_requests` | partner_id, customer_id, amount, code_hash, expires_at, attempts, status, reimbursement_percent (həmin anın), idempotency_key (unikal) |
+| `partner_members` | user_id (açar: işçi bir tərəfdaşa aiddir), partner_id |
+| `redemption_requests` | partner_id, customer_id, created_by, amount, code_hash (duzlu), code_shown_at, expires_at, attempts (≤5), status: pending / confirmed / cancelled / expired / locked, reimbursement_percent (sorğu yaranan anın), idempotency_key (unikal), confirmed_at |
 | `admin_audit_log` | actor_id, action, entity, entity_id, before, after. Yalnız əlavə olunur |
 
 Aylıq hesabat təsdiqlənmiş `redemption_requests` əsasında görünüş və CSV ixracıdır.

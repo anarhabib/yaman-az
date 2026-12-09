@@ -6,13 +6,16 @@ import { refreshSession } from './lib/supabase/refresh-session';
 
 const handleLocale = createIntlMiddleware(routing);
 
-// The admin panel has one language, so it skips the locale routing.
+// The admin and partner panels have one language, so they skip the locale
+// routing.
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isPanel = ['/admin', '/partner'].some(
+    (panel) => pathname === panel || pathname.startsWith(`${panel}/`),
+  );
 
   return refreshSession(request, (current) =>
-    isAdmin ? NextResponse.next({ request: current }) : handleLocale(current),
+    isPanel ? NextResponse.next({ request: current }) : handleLocale(current),
   );
 }
 

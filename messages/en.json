@@ -215,7 +215,8 @@
         "refund": "Returned from a cancelled order",
         "expire": "Expired",
         "clawback": "Taken back after an order was cancelled",
-        "adjust": "Adjustment"
+        "adjust": "Adjustment",
+        "spendAtPartner": "Spent at a partner"
       },
       "expiredPartNotTaken": "The expired part of the bonus was not taken back, because it was already gone."
     },
@@ -245,6 +246,22 @@
         "notEnough": "Your bonus balance is not enough.",
         "unavailable": "The order has changed. Reload the page.",
         "failed": "Something went wrong. Try again in a moment."
+      }
+    },
+    "redemption": {
+      "title": "A partner asks for your bonus",
+      "text": "A partner wants to spend some of your bonus. Check the amount and, if you agree, show the code and say it to the partner. Never give the code for a request you do not know.",
+      "request": "{partner}: {amount}",
+      "show": "Show the code",
+      "wait": "Please wait…",
+      "codeLabel": "Your confirmation code",
+      "codeText": "Say the code to the partner only. It is shown once and is lost if you reload the page; the partner then has to make a new request.",
+      "codeShown": "The code was shown already. If you lost it, ask the partner for a new request.",
+      "timeLeft": "Time left: {time}",
+      "errors": {
+        "expired": "The request has expired or was cancelled.",
+        "shown": "The code was shown already. Ask the partner for a new request.",
+        "failed": "It did not work. Please try again in a moment."
       }
     }
   },

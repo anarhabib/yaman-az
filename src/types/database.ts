@@ -82,6 +82,12 @@ isOneToOne: false
       referencedRelation: "orders"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "bonus_ledger_redemption_id_fkey"
+      columns: ["redemption_id"]
+isOneToOne: false
+      referencedRelation: "redemption_requests"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "bonus_ledger_rule_id_fkey"
       columns: ["rule_id"]
 isOneToOne: false
@@ -327,6 +333,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"partner_members": {
+                  Row: {
+                    "created_at": string,"partner_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"partner_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"partner_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "partner_members_partner_id_fkey"
+      columns: ["partner_id"]
+isOneToOne: false
+      referencedRelation: "partners"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "partner_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "partner_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"partners": {
+                  Row: {
+                    "created_at": string,"id": string,"is_active": boolean,"name": string,"reimbursement_percent": number,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"name": string,"reimbursement_percent"?: number,"type": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"reimbursement_percent"?: number,"type"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"payments": {
                   Row: {
                     "amount": number,"created_at": string,"id": string,"order_id": string,"provider": string,"provider_ref": string,"status": string
@@ -360,6 +412,50 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"redemption_requests": {
+                  Row: {
+                    "amount": number,"attempts": number,"code_hash": string | null,"code_shown_at": string | null,"confirmed_at": string | null,"created_at": string,"created_by": string,"customer_id": string,"expires_at": string,"id": string,"idempotency_key": string,"partner_id": string,"reimbursement_percent": number,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"attempts"?: number,"code_hash"?: string | null,"code_shown_at"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_id": string,"expires_at"?: string,"id"?: string,"idempotency_key": string,"partner_id": string,"reimbursement_percent": number,"status"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"attempts"?: number,"code_hash"?: string | null,"code_shown_at"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_id"?: string,"expires_at"?: string,"id"?: string,"idempotency_key"?: string,"partner_id"?: string,"reimbursement_percent"?: number,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "redemption_requests_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "redemption_requests_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "redemption_requests_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "redemption_requests_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "redemption_requests_partner_id_fkey"
+      columns: ["partner_id"]
+isOneToOne: false
+      referencedRelation: "partners"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"tour_departures": {
                   Row: {
@@ -513,13 +609,24 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "adjust_bonus":
+            "add_partner_member":
+{ Args: { "actor": string,"member_email": string,"target_partner": string }; Returns: string
+                           },
+"adjust_bonus":
 { Args: { "actor": string,"amount": number,"reason": string,"request_key": string,"target_user": string }; Returns: number
+                           },
+"admin_partner_report":
+{ Args: { "actor": string,"month_start": string,"target": string }; Returns: {
+              "amount": number,"confirmed_at": string,"customer_name": string,"reimbursement": number,"reimbursement_percent": number
+            }[]
                            },
 "apply_order_bonus":
 { Args: { "actor": string,"amount": number,"target": string }; Returns: undefined
                            },
 "cancel_order":
+{ Args: { "actor": string,"target": string }; Returns: undefined
+                           },
+"cancel_redemption":
 { Args: { "actor": string,"target": string }; Returns: undefined
                            },
 "complete_order":
@@ -528,8 +635,16 @@ isOneToOne: false
 "confirm_order":
 { Args: { "actor": string,"rate"?: number,"target": string }; Returns: undefined
                            },
+"confirm_redemption":
+{ Args: { "actor": string,"code": string,"target": string }; Returns: {
+              "outcome": string,"tries_left": number
+            }[]
+                           },
 "create_order":
 { Args: { "payload": Json }; Returns: string
+                           },
+"create_redemption":
+{ Args: { "actor": string,"amount": number,"lookup_token": string,"request_key": string }; Returns: string
                            },
 "expire_bonuses":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -541,6 +656,39 @@ isOneToOne: false
 { Args: { "only_active"?: boolean,"search"?: string }; Returns: {
               "created_at": string,"email": string,"full_name": string,"id": string,"is_active": boolean,"order_count": number,"phone": string,"role": Database["public"]['Enums']["app_role"]
             }[]
+                           },
+"list_partner_members":
+{ Args: { "target": string }; Returns: {
+              "added_at": string,"email": string,"full_name": string,"phone": string,"user_id": string
+            }[]
+                           },
+"partner_context":
+{ Args: { "actor": string }; Returns: {
+              "name": string,"partner_id": string,"type": string
+            }[]
+                           },
+"partner_lookup":
+{ Args: { "actor": string,"lookup_token": string }; Returns: {
+              "available": number,"customer_name": string
+            }[]
+                           },
+"partner_report":
+{ Args: { "actor": string,"month_start": string }; Returns: {
+              "amount": number,"confirmed_at": string,"customer_name": string,"reimbursement": number,"reimbursement_percent": number
+            }[]
+                           },
+"partner_requests":
+{ Args: { "actor": string }; Returns: {
+              "amount": number,"code_shown": boolean,"customer_name": string,"expires_at": string,"id": string,"tries_left": number
+            }[]
+                           },
+"pending_redemptions":
+{ Args: { "actor": string }; Returns: {
+              "amount": number,"code_shown": boolean,"expires_at": string,"id": string,"partner_name": string
+            }[]
+                           },
+"remove_partner_member":
+{ Args: { "actor": string,"target_user": string }; Returns: undefined
                            },
 "renew_customer_qr":
 { Args: { "actor": string }; Returns: string
@@ -556,6 +704,9 @@ isOneToOne: false
                            },
 "set_customer_active":
 { Args: { "active": boolean,"actor": string,"target": string }; Returns: undefined
+                           },
+"show_redemption_code":
+{ Args: { "actor": string,"target": string }; Returns: string
                            }
           }
           Enums: {
