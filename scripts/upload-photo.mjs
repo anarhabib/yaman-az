@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { assertOk } from './admin-client.mjs';
 
 export async function uploadPhoto(client, fileName) {
-  const file = new URL(`../public/photos/${fileName}`, import.meta.url);
+  const file = new URL(
+    `../supabase/seed-data/photos/${fileName}`,
+    import.meta.url,
+  );
   const path = `sample/${fileName}`;
   const uploaded = await client.storage
     .from('tour-images')
