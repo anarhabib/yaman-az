@@ -37,6 +37,122 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"bonus_accounts": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bonus_accounts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "bonus_accounts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bonus_ledger": {
+                  Row: {
+                    "actor_id": string | null,"amount": number,"created_at": string,"expires_at": string | null,"id": number,"idempotency_key": string,"order_id": string | null,"reason": string | null,"redemption_id": string | null,"rule_id": number | null,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"amount": number,"created_at"?: string,"expires_at"?: string | null,"id"?: never,"idempotency_key": string,"order_id"?: string | null,"reason"?: string | null,"redemption_id"?: string | null,"rule_id"?: number | null,"type": string,"user_id": string
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"amount"?: number,"created_at"?: string,"expires_at"?: string | null,"id"?: never,"idempotency_key"?: string,"order_id"?: string | null,"reason"?: string | null,"redemption_id"?: string | null,"rule_id"?: number | null,"type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bonus_ledger_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_ledger_rule_id_fkey"
+      columns: ["rule_id"]
+isOneToOne: false
+      referencedRelation: "bonus_rules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_ledger_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "bonus_ledger_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bonus_lot_consumptions": {
+                  Row: {
+                    "amount": number,"id": number,"ledger_id": number,"lot_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"id"?: never,"ledger_id": number,"lot_id": number
+                  }
+                  Update: {
+                    "amount"?: number,"id"?: never,"ledger_id"?: number,"lot_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bonus_lot_consumptions_ledger_id_fkey"
+      columns: ["ledger_id"]
+isOneToOne: false
+      referencedRelation: "bonus_ledger"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_lot_consumptions_ledger_id_fkey"
+      columns: ["ledger_id"]
+isOneToOne: false
+      referencedRelation: "bonus_lots"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_lot_consumptions_lot_id_fkey"
+      columns: ["lot_id"]
+isOneToOne: false
+      referencedRelation: "bonus_ledger"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_lot_consumptions_lot_id_fkey"
+      columns: ["lot_id"]
+isOneToOne: false
+      referencedRelation: "bonus_lots"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bonus_rules": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"earn_percent": number,"effective_from": string,"id": number,"max_spend_percent": number,"valid_months": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"earn_percent": number,"effective_from"?: string,"id"?: never,"max_spend_percent": number,"valid_months": number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"earn_percent"?: number,"effective_from"?: string,"id"?: never,"max_spend_percent"?: number,"valid_months"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"countries": {
                   Row: {
                     "code": string,"region": string
@@ -169,6 +285,12 @@ isOneToOne: false
       foreignKeyName: "orders_customer_id_fkey"
       columns: ["customer_id"]
 isOneToOne: false
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "orders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
@@ -201,14 +323,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"full_name": string,"id": string,"locale": string,"phone": string | null
+                    "created_at": string,"full_name": string,"id": string,"is_active": boolean,"locale": string,"phone": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"full_name"?: string,"id": string,"locale"?: string,"phone"?: string | null
+                    "created_at"?: string,"full_name"?: string,"id": string,"is_active"?: boolean,"locale"?: string,"phone"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"full_name"?: string,"id"?: string,"locale"?: string,"phone"?: string | null
+                    "created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"locale"?: string,"phone"?: string | null
                   }
                   Relationships: [
                     
@@ -309,6 +431,12 @@ isOneToOne: false
       foreignKeyName: "user_roles_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: true
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "user_roles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
@@ -316,10 +444,56 @@ isOneToOne: true
                 }
           }
           Views: {
-            [_ in never]: never
+            "bonus_balances": {
+                  Row: {
+                    "balance": number | null,"next_expiry": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "balance"?: never,"next_expiry"?: never,"user_id"?: string | null
+                         }
+                        Update: {
+                           "balance"?: never,"next_expiry"?: never,"user_id"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                },"bonus_lots": {
+                  Row: {
+                    "created_at": string,"expires_at": string | null,"granted": number,"id": number,"is_expired": boolean | null,"order_id": string | null,"remaining": number | null,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "bonus_ledger_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bonus_ledger_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "bonus_balances"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "bonus_ledger_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
-            "cancel_order":
+            "adjust_bonus":
+{ Args: { "actor": string,"amount": number,"reason": string,"request_key": string,"target_user": string }; Returns: number
+                           },
+"apply_order_bonus":
+{ Args: { "actor": string,"amount": number,"target": string }; Returns: undefined
+                           },
+"cancel_order":
 { Args: { "actor": string,"target": string }; Returns: undefined
                            },
 "complete_order":
@@ -331,9 +505,12 @@ isOneToOne: true
 "create_order":
 { Args: { "payload": Json }; Returns: string
                            },
+"expire_bonuses":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "list_customers":
-{ Args: { "search"?: string }; Returns: {
-              "created_at": string,"email": string,"full_name": string,"id": string,"order_count": number,"phone": string,"role": Database["public"]['Enums']["app_role"]
+{ Args: { "only_active"?: boolean,"search"?: string }; Returns: {
+              "created_at": string,"email": string,"full_name": string,"id": string,"is_active": boolean,"order_count": number,"phone": string,"role": Database["public"]['Enums']["app_role"]
             }[]
                            },
 "save_info_page":
@@ -344,6 +521,9 @@ isOneToOne: true
                            },
 "save_tour":
 { Args: { "payload": Json }; Returns: string
+                           },
+"set_customer_active":
+{ Args: { "active": boolean,"actor": string,"target": string }; Returns: undefined
                            }
           }
           Enums: {

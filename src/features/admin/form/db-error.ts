@@ -7,6 +7,9 @@ const messages: Record<string, string> = {
   '42501': adminText.errors.forbidden,
   YM003: adminText.errors.orderChanged,
   YM004: adminText.errors.rateRequired,
+  YM005: adminText.errors.notAllowed,
+  YM006: adminText.errors.notEnoughBonus,
+  YM007: adminText.errors.customerMissing,
 };
 
 export function describeDbError(error: { code?: string; message: string }) {

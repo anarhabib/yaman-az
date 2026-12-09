@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { adminText } from '@/features/admin/admin-text';
 
+import { ActiveForm } from './active-form';
 import type { Customer } from './load-customers';
 import { RoleForm } from './role-form';
 
@@ -22,6 +23,11 @@ function CustomerSummary({ customer }: { customer: Customer }) {
     <div className="min-w-0">
       <p className="font-medium break-words">
         {customer.full_name || adminText.customers.noName}
+        {!customer.is_active && (
+          <span className="bg-muted ml-2 rounded px-2 py-0.5 text-xs">
+            {adminText.customers.inactive}
+          </span>
+        )}
       </p>
       <p className="text-muted-foreground text-sm break-all">
         {contacts.join(' · ')}
@@ -48,11 +54,18 @@ export function CustomerItem(props: CustomerItemProps) {
         </p>
       )}
       {isAdmin && !isSelf && (
-        <RoleForm
-          userId={customer.id}
-          role={customer.role}
-          name={customer.email}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <RoleForm
+            userId={customer.id}
+            role={customer.role}
+            name={customer.email}
+          />
+          <ActiveForm
+            userId={customer.id}
+            isActive={customer.is_active}
+            name={customer.email}
+          />
+        </div>
       )}
     </li>
   );

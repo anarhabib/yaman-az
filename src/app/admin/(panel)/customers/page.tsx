@@ -41,13 +41,17 @@ export default async function CustomersPage({
   const params = await searchParams;
   const search = typeof params.q === 'string' ? params.q.trim() : '';
   const page = readPage(params.page);
-  const found = await loadCustomers(search, page);
-  const query: Record<string, string> = search ? { q: search } : {};
+  const onlyActive = params.active === '1';
+  const found = await loadCustomers({ search, onlyActive }, page);
+  const query: Record<string, string> = {
+    ...(search && { q: search }),
+    ...(onlyActive && { active: '1' }),
+  };
 
   return (
     <>
       <h1 className="mb-5 text-3xl">{adminText.sections.customers}</h1>
-      <CustomerSearch search={search} />
+      <CustomerSearch search={search} onlyActive={onlyActive} />
       <Card className="py-2">
         <CustomerList {...found} />
       </Card>

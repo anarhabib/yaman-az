@@ -4,9 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { adminText } from '@/features/admin/admin-text';
 
-export function CustomerSearch({ search }: { search: string }) {
+type CustomerSearchProps = { search: string; onlyActive: boolean };
+
+export function CustomerSearch({ search, onlyActive }: CustomerSearchProps) {
   return (
-    <Form action="/admin/customers" className="mb-4 flex gap-2">
+    <Form
+      action="/admin/customers"
+      className="mb-4 flex flex-wrap items-center gap-2"
+    >
       <Input
         key={search}
         type="search"
@@ -16,6 +21,16 @@ export function CustomerSearch({ search }: { search: string }) {
         placeholder={adminText.customers.search}
         className="max-w-sm"
       />
+      <label className="flex min-h-11 items-center gap-2 text-sm">
+        <input
+          key={String(onlyActive)}
+          type="checkbox"
+          name="active"
+          value="1"
+          defaultChecked={onlyActive}
+        />
+        {adminText.customers.activeOnly}
+      </label>
       <Button>{adminText.common.search}</Button>
     </Form>
   );

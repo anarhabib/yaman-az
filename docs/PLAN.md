@@ -56,7 +56,7 @@ tests/              Vitest, paralel xərcləmə, Playwright
 
 ## 5. Verilənlər bazası sxemi
 
-Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; `customer_qr`, bonus və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
+Pul sahələri `numeric(12,2)`. Bütün cədvəllərdə RLS var. `profiles`, `user_roles`, "Məzmun" cədvəlləri və `admin_audit_log` miqrasiyalarla yaradılıb; bonus cədvəlləri də miqrasiyalarla yaradılıb; `customer_qr` və tərəfdaş cədvəlləri hələ plandır (onlarda `id` və `created_at` olacaq).
 
 ### İstifadəçilər
 
@@ -109,6 +109,14 @@ Status yalnız `confirm_order`, `complete_order`, `cancel_order` funksiyaları i
 | `bonus_lot_consumptions` | ledger_id, lot_id, amount (işarəli): hansı xərc hansı bonusdan çıxıb |
 
 Görünüşlər (`security_invoker`): `bonus_lots` (hər bonusun qalığı və bitmə tarixi), `bonus_balances` (ledger-dən hesablanır).
+
+Qəbul edilmiş təfərrüatlar (05):
+- Müsbət sətir (earn, refund, müsbət adjust) "bonus"dur və öz bitmə tarixi var; mənfi sətir hansı bonusdan nə çıxdığını `bonus_lot_consumptions`-da yazır. `bonus_ledger.rule_id` qazanmada hansı qaydanın işlədiyini göstərir.
+- Ləğvdə xərclənmiş bonus **yeni bonus sətirləri** kimi qayıdır (hər mənbə bonus üçün bir sətir): bitmə tarixi gələcəkdədirsə saxlanır, keçibsə +30 gün.
+- Geri alınanda (clawback) bonusdan birinci bitən çıxılır. Əgər bonus çatmırsa, çatmayan hissə borc qalır və sonradan gələn hər yeni bonus əvvəlcə borcu örtür; borc ilə xərclənə bilən bonus eyni anda olmur. Qazanılmış bonusun artıq bitmiş (yandırılmış və ya yandırılmamış) hissəsi geri alınmır, çünki müştəri onu onsuz da itirib; geri alma sətri bunu `reason = 'expired_part_not_taken'` ilə qeyd edir (hamısı bitibsə, məbləği 0 olan sətir yazılır).
+- `bonus_balances.balance` vaxtı keçmiş bonusu saymır (cron işləməmiş olsa da) və mənfi ola bilər.
+- `apply_order_bonus`-u menecer, admin və ya sifarişin öz sahibi olan müştəri çağırır (server giriş etmiş istifadəçinin id-sini `actor` kimi verir); sifariş `new` və ya `confirmed`, hesabı olan müştəri, bir sifarişə bir dəfə; `adjust_bonus` yalnız admin (səbəb və `request_key` məcburidir).
+- Bonus tarixçəsi və ya sifarişi olan müştəri silinmir, admin onu deaktiv edir (`profiles.is_active`, `set_customer_active`): giriş bağlanır, sessiyalar silinir, tarixçə qalır, geri aktiv etmək olar. Müştəri siyahısında "yalnız aktivlər" süzgəci var. `expire_bonuses` hər gün 00:05-də (Bakı) pg_cron ilə işləyir.
 
 ### Tərəfdaşlar
 
